@@ -88,7 +88,6 @@ pkg update && pkg upgrade
 | Install a tool | `pkg install <tool-name>` |
 | Remove a tool | `pkg uninstall <tool-name>` |
 
-**tvpkg** is an interactive terminal UI for browsing, installing, and removing Termux Reaper packages. The standard `pkg` commands remain fully supported.
 
 ### Remove the repository
 
