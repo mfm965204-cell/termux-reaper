@@ -116,7 +116,6 @@ if [ "$SILENT_MODE" = false ]; then
     echo -e "  • Download and install the GPG key"
     echo -e "  • Configure package management"
     echo -e "  • Update your package list"
-    echo -e "  • Install tvpkg (Termux Reaper package manager)${RESET}"
 fi
 
 check_install_x11_repo
@@ -129,12 +128,8 @@ run_command "Downloading GPG key" "curl -sL https://github.com/mfm965204-cell/te
 
 run_command "Updating package repositories" "apt update -y"
 
-run_command "Installing tvpkg (Termux Reaper package manager)" "apt install tvpkg -y"
 
 print_header "${GREEN}🎉 Termux Reaper Repository Setup Complete! 🎉${RESET}"
 echo -e "${INFO} You can now install packages from the Termux Reaper repository."
-echo -e "${INFO} Launch the Termux Reaper package manager anytime with:${RESET}"
-echo -e "${CYAN}  tvpkg     # interactive TUI${RESET}"
-echo -e "${CYAN}  tvp       # alias for tvpkg${RESET}"
 echo -e "${INFO} Install tools with:  pkg install <tool-name>${RESET}"
 echo -e "\n${INFO} Thank you for using Termux Reaper repository!${RESET}"
