@@ -1,0 +1,16 @@
+Package: laudacode
+Version: 0.13.6
+Architecture: all
+Maintainer: Error
+Depends: curl, tar
+Section: ai
+Priority: optional
+Homepage: https://github.com/Anon4You/Laudacode
+Description: Tiny, fast AI coding agent built for Termux on Android
+ LaudaCode is a single ~7 MB Rust binary built Android-first, with no
+ Node.js runtime and no OpenSSL. It reads your project, edits files,
+ runs commands and fetches web docs using any OpenAI-compatible API
+ (OpenAI, OpenRouter, Groq, DeepSeek, Together, Ollama, LM Studio,
+ and more). Supports approval modes, colored diffs, image input,
+ streaming responses, 17 built-in themes, session persistence,
+ checkpoints, branching, MCP tools, LSP diagnostics, and slash commands.

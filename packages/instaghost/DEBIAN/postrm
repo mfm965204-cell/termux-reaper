@@ -1,0 +1,12 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+GREEN='\033[0;32m'
+NC='\033[0m'
+
+echo -e "${GREEN}Removing InstaGhost...${NC}"
+
+python -m pip uninstall -y instaghost >/dev/null 2>&1 || true
+rm -f "$PREFIX/bin/instaghost" "$PREFIX/bin/instaghost-web" "$PREFIX/bin/instaghost-bot"
+
+echo -e "${GREEN}InstaGhost removed. Saved sessions and downloads were kept.${NC}"
+exit 0

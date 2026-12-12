@@ -1,0 +1,9 @@
+Package: phoneinfo
+Version: 1.0.1
+Maintainer: Error
+Architecture: all
+Depends: termux-tools,termux-exec,figlet,jq
+Installed-Size: 36
+Section: recon
+Description: Phone number lookup tool for termux
+

@@ -1,0 +1,9 @@
+Package: iplookup
+Version: 1.0.0
+Architecture: all
+Maintainer: Error
+Depends: termux-exec,termux-tools,figlet,toilet,pv
+Installed-Size: 36
+Section: recon
+Description: Ip address info gethering script..
+

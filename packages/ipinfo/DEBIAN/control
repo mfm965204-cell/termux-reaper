@@ -1,0 +1,8 @@
+Package: ipinfo
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Installed-Size: 48
+Depends: python,python-pip,termux-exec,termux-tools
+Section: recon
+Description: Ip address information gathering tool for termux 

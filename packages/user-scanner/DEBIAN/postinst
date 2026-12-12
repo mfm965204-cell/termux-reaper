@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+set -e
+
+echo "Installing user-scanner..."
+pip install --extra-index-url https://termux-user-repository.github.io/pypi/ --prefer-binary user-scanner==1.5.2.6
+echo "user-scanner installed successfully."
+exit 0

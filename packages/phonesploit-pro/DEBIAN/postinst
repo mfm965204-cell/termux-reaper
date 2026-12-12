@@ -1,0 +1,55 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+VERSION="2.4"
+
+INSTALL_DIR="$PREFIX/share/phonesploitpro"
+LAUNCHER="$PREFIX/bin/phonesploit"
+
+echo "[*] Installing PhoneSploit Pro v${VERSION}..."
+
+[ -d "$INSTALL_DIR" ] && rm -rf "$INSTALL_DIR"
+
+curl -fsSL -o "$TMPDIR/phonesploit-pro.tar.gz" "https://github.com/AzeemIdrisi/PhoneSploit-Pro/archive/refs/tags/v${VERSION}.tar.gz" || {
+    echo "[!] Download failed. Check:"
+    echo "    1. Internet connection"
+    exit 1
+}
+
+SHA256="3c1e1b7f1fa8903a69b216efb1a09de153582b8b707143c90def1dae82e41b65"
+if ! printf '%s  %s\n' "$SHA256" "$TMPDIR/phonesploit-pro.tar.gz" | sha256sum -c - >/dev/null; then
+    echo "checksum mismatch: $TMPDIR/phonesploit-pro.tar.gz" >&2
+    rm -f "$TMPDIR/phonesploit-pro.tar.gz"
+    exit 1
+fi
+file "$TMPDIR/phonesploit-pro.tar.gz" | grep -q gzip || {
+    echo "[!] Downloaded file is not gzip."
+    rm -f "$TMPDIR/phonesploit-pro.tar.gz"
+    exit 1
+}
+
+mkdir -p "$INSTALL_DIR"
+tar -xzf "$TMPDIR/phonesploit-pro.tar.gz" -C "$INSTALL_DIR" --strip-components=1
+rm -f "$TMPDIR/phonesploit-pro.tar.gz"
+
+echo "[*] Installing Python dependencies..."
+pip install --extra-index-url https://termux-user-repository.github.io/pypi/ --prefer-binary -r "$INSTALL_DIR/requirements.txt" || {
+    echo "[!] Dependency install failed"
+    exit 1
+}
+
+echo "[*] Creating launcher..."
+cat > "$LAUNCHER" <<'EOF'
+#!/data/data/com.termux/files/usr/bin/bash
+cd "$PREFIX/share/phonesploitpro"
+exec python phonesploitpro.py "$@"
+EOF
+
+chmod +x "$LAUNCHER" || {
+    echo "[!] Launcher creation failed"
+    exit 1
+}
+
+echo -e "\n[✓] PhoneSploit Pro installed!"
+echo "  Usage:"
+echo "    phonesploit           # Interactive mode"
+echo "  Note: Requires USB debugging enabled on target device"

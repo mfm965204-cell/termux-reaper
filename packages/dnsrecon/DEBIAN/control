@@ -1,0 +1,11 @@
+Package: dnsrecon
+Version: 1.7.0
+Architecture: all
+Maintainer: Error
+Depends: git, python
+Section: recon
+Priority: optional
+Homepage: https://github.com/darkoperator/dnsrecon
+Description: DNS enumeration tool
+ dnsrecon performs subdomain enumeration, SPF/DKIM/TXT record
+ discovery, zone transfers, reverse lookups, and DNS brute forcing.

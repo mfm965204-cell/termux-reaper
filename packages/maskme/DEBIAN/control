@@ -1,0 +1,7 @@
+Package: maskme
+Version: 1.0.0
+Maintainer: Error
+Architecture: all
+Section: security
+Description: Give a Mask to Phishing URL like a PRO
+Installed-Size: 32

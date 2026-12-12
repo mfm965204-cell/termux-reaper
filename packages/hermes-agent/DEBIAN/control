@@ -1,0 +1,11 @@
+Package: hermes-agent
+Version: 1.0.0
+Architecture: all
+Maintainer: Error
+Depends: python, curl, clang, rust, make, pkg-config, libffi, openssl, python-psutil, python-pillow, python-cryptography, file, termux-tools, libheif
+Section: ai
+Priority: optional
+Homepage: https://github.com/NousResearch/hermes-agent
+Description: AI-powered coding assistant and workflow automation tool
+ Hermes Agent is an autonomous AI agent designed to assist with coding,
+ research, and complex task automation through natural language commands.

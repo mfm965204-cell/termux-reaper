@@ -1,0 +1,9 @@
+Package: vedic
+Version: 3.1.1
+Architecture: all
+Maintainer: Error
+Depends: git, rust, clang, make, cmake
+Section: devel
+Priority: optional
+Homepage: https://github.com/vedic-lang/vedic
+Description: World's first Sanskrit programming language

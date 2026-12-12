@@ -9,6 +9,51 @@
     "homepage": "https://github.com/Anon4You/5LUser"
   },
   {
+    "name": "9router",
+    "version": "0.5.123",
+    "section": "ai",
+    "title": "Smart gateway between your tools and 60+ AI providers",
+    "description": "9Router provides a smart 3‑tier fallback system to maximize your AI subscriptions across providers (Cursor, Claude Code, Codex, Cline, Copilot…). Includes built‑in RTK and Caveman that save 20–65% of tokens, keeping you coding even when limits are hit.",
+    "depends": "npm",
+    "homepage": "https://9router.com/"
+  },
+  {
+    "name": "adassault",
+    "version": "0.0.4",
+    "section": "security",
+    "title": "Active Directory penetration testing tool",
+    "description": "ADAssault is a Ruby gem for pentesting Active Directory environments, complementing tools like NetExec. It provides various modules and utilities for AD reconnaissance and exploitation.",
+    "depends": "ruby, build-essential",
+    "homepage": "https://noraj.github.io/ADAssault/"
+  },
+  {
+    "name": "aliens-eye",
+    "version": "2.12.0",
+    "section": "recon",
+    "title": "AI-powered OSINT username scanner",
+    "description": "Scans 800+ social media and web platforms for a username using AI-assisted correlation, with optional Playwright browser support.",
+    "depends": "python, python-pip, build-essential",
+    "homepage": "https://github.com/arxhr007/Aliens_eye"
+  },
+  {
+    "name": "amass",
+    "version": "5.1.3",
+    "section": "recon",
+    "title": "In-depth Attack Surface Mapping and Asset Discovery",
+    "description": "Amass performs network mapping of attack surfaces and external asset discovery using open source information gathering and active reconnaissance techniques.",
+    "depends": "curl, tar",
+    "homepage": "https://owasp.org/www-project-amass/"
+  },
+  {
+    "name": "andrax",
+    "version": "5-2",
+    "section": "security",
+    "title": "Android Penetration Testing OS (rootless)",
+    "description": "Andrax is a complete penetration testing environment for Android, packaged as a proot-based rootless OS. Includes hundreds of tools for security auditing, reverse engineering, and network analysis.",
+    "depends": "proot, tar, axel",
+    "homepage": "https://gitlab.com/crk-mythical/andrax-hackers-platform-v5-2"
+  },
+  {
     "name": "android-cmake",
     "version": "4.1.2-1",
     "section": "android",
@@ -27,6 +72,15 @@
     "homepage": "https://github.com/HomuHomu833/android-ndk-custom"
   },
   {
+    "name": "androvirus",
+    "version": "3.0",
+    "section": "security",
+    "title": "Android penetration testing framework (USE RESPONSIBLY)",
+    "description": "AndroVirus is a security assessment tool designed for authorized penetration testing and educational purposes only. The tool can be used to demonstrate phishing vulnerabilities in Android systems. WARNING: This tool is capable of compromising Android devices when malicious links are delivered. Use only on systems you own or have explicit permission to test. The maintainer assumes no responsibility for unauthorized or illegal use.",
+    "depends": "curl, git, php, cloudflared",
+    "homepage": "https://github.com/Anon4You/AndroVirus.git"
+  },
+  {
     "name": "antigravity-cli",
     "version": "1.5.27-1",
     "section": "ai",
@@ -34,6 +88,60 @@
     "description": "Antigravity CLI provides real‑time code suggestions. This package downloads the official Linux ARM64 or x86_64 binary, applies memory patches on ARM64, and runs it inside the Termux glibc environment.",
     "depends": "curl, clang, python, glibc",
     "homepage": "https://antigravity.google/"
+  },
+  {
+    "name": "anubis",
+    "version": "1.4.0",
+    "section": "recon",
+    "title": "Subdomain enumeration and information gathering tool",
+    "description": "Anubis is a subdomain enumeration and information gathering tool. It collates data from sources including HackerTarget, DNSDumpster, VirusTotal, Shodan, and more.",
+    "depends": "python, python-pip",
+    "homepage": "https://github.com/jonluca/Anubis"
+  },
+  {
+    "name": "bad-pdf",
+    "version": "1.1",
+    "section": "security",
+    "title": "Create malicious PDFs to steal NTLM hashes from Windows",
+    "description": "Bad-PDF generates PDF files that exploit a Checkpoint‑disclosed vulnerability to force NTLM (NTLMv1/NTLMv2) authentication attempts from Windows machines. Works on all PDF readers and often evades EDR/endpoint solutions. Use with Responder to capture the hashes for authorised security testing.",
+    "depends": "curl, python, termux-tools",
+    "homepage": "https://github.com/deepzec/Bad-Pdf"
+  },
+  {
+    "name": "bitb-framework",
+    "version": "1.2",
+    "section": "security",
+    "title": "Phishing technique that simulates a browser window within the browser to spoof a legitimate domain.",
+    "description": "Phishing technique that simulates a browser window within the browser to spoof a legitimate domain.",
+    "depends": "php, git, python, curl, wget",
+    "homepage": "https://github.com/surya-dev-singh/BITB-framwork"
+  },
+  {
+    "name": "blackbird",
+    "version": "1.0",
+    "section": "recon",
+    "title": "OSINT tool for username and email searches across 600+ platforms",
+    "description": "Blackbird is a powerful OSINT tool that combines fast username and email searches with free AI-powered profiling. It includes smart filters, PDF/CSV exports, and fully automated analysis from a single CLI.",
+    "depends": "git, python, python-pip, sed, python-pillow",
+    "homepage": "https://github.com/p1ngul1n0/blackbird"
+  },
+  {
+    "name": "blackbox-framework",
+    "version": "2.0",
+    "section": "security",
+    "title": "A Python-based network analysis and exploitation toolkit",
+    "description": "Blackbox is a modular security tool for network scanning, exploitation, and post-exploitation. It requires Python 2 and supports multiple attack vectors.",
+    "depends": "python2",
+    "homepage": "https://github.com/jothatron/blackbox"
+  },
+  {
+    "name": "bloodyad",
+    "version": "2.5.7",
+    "section": "security",
+    "title": "Active Directory privilege escalation framework",
+    "description": "BloodyAD performs LDAP operations against Active Directory domain controllers for authorized privilege escalation testing. It supports cleartext, pass-the-hash, pass-the-ticket, and certificate authentication, and can run through a SOCKS proxy. No root required.",
+    "depends": "python, python-pip, python-cryptography",
+    "homepage": "https://github.com/CravateRouge/bloodyAD"
   },
   {
     "name": "blutter",
@@ -45,6 +153,33 @@
     "homepage": "https://github.com/dedshit/blutter-termux"
   },
   {
+    "name": "byakugan",
+    "version": "1.0.5",
+    "section": "recon",
+    "title": "Advanced footprinting tool for Termux",
+    "description": "Byakugan is a powerful footprinting tool designed exclusively for Termux that tracks exact locations with military-grade precision. Use only for authorized security testing and educational purposes. Unauthorized tracking may violate privacy laws.",
+    "depends": "curl, git, php, cloudflared, jq, figlet",
+    "homepage": "https://github.com/Anon4You/Byakugan.git"
+  },
+  {
+    "name": "cctvip",
+    "version": "1.0.0",
+    "section": "recon",
+    "title": "A collection of open cctv camera ip",
+    "description": "A collection of open cctv camera ip",
+    "depends": "python,python-pip,figlet",
+    "homepage": ""
+  },
+  {
+    "name": "claude-code",
+    "version": "2.1.340-1",
+    "section": "ai",
+    "title": "Claude Code - AI coding assistant by Anthropic",
+    "description": "Claude Code is an AI-powered coding assistant from Anthropic. This package downloads and installs the official binary release with a glibc wrapper for Termux compatibility.",
+    "depends": "glibc, clang, curl, tar",
+    "homepage": "https://github.com/anthropics/claude-code"
+  },
+  {
     "name": "cloudflare-gui",
     "version": "1.0",
     "section": "tunnel",
@@ -52,6 +187,96 @@
     "description": "Graphical interface for creating and managing Cloudflare tunnels. Features one-click tunnel creation with automatic URL copying.",
     "depends": "cloudflared, python, python-pip, python-tkinter",
     "homepage": "https://github.com/Keyaru-code/Cloudflare-GUI"
+  },
+  {
+    "name": "copilot-cli",
+    "version": "1.0.124-1",
+    "section": "ai",
+    "title": "GitHub Copilot CLI (glibc version)",
+    "description": "GitHub Copilot CLI brings AI-powered assistance to your terminal. This package uses the glibc build and includes a wrapper to run inside Termux's glibc environment.",
+    "depends": "git, gh, glibc, clang, python, curl, tar, patchelf",
+    "homepage": "https://github.com/github/copilot-cli"
+  },
+  {
+    "name": "craft-anything",
+    "version": "0.7.0",
+    "section": "security",
+    "title": "Reverse-engineering engine and AI-assisted rebuild CLI",
+    "description": "Craft Anything is a pure-Rust reverse-engineering engine with tools for websites, native apps, games, and more. It can inspect a target and use a coding agent to rebuild it. This package installs the prebuilt craft-anything-cli command and MCP server using Termux's glibc environment. The native desktop GUI is not included.",
+    "depends": "glibc, curl, tar",
+    "homepage": "https://github.com/storytold/craft-anything"
+  },
+  {
+    "name": "cutter",
+    "version": "2.5.0",
+    "section": "security",
+    "title": "Free and open-source reverse engineering platform powered by rizin",
+    "description": "Cutter is a Qt GUI for the rizin reverse engineering framework. It provides graph view, disassembly, debugging, and scripting in a desktop interface. Requires Termux:X11 to display the GUI.",
+    "depends": "rizin, qt5-qtbase, qt5-qtsvg, qt5-qttools, cmake, ninja, clang, pkg-config, curl, tar",
+    "homepage": "https://cutter.re"
+  },
+  {
+    "name": "dark-phish",
+    "version": "2.3.0",
+    "section": "security",
+    "title": "Powerful Phishing Tool with 50+ templates",
+    "description": "Dark-Phish is a comprehensive phishing framework offering over 50 ready‑to‑use templates (e.g., Facebook, Instagram, Netflix). It includes an interactive setup menu, automated ngrok tunnel creation, and real‑time credential logging via local web server.",
+    "depends": "git, php, python, python-tkinter, openssh, npm",
+    "homepage": "https://github.com/Cyber-Anonymous/Dark-Phish"
+  },
+  {
+    "name": "darkcrawler",
+    "version": "2.0",
+    "section": "recon",
+    "title": "CLI tool to crawl .onion sites and generate threat reports",
+    "description": "DarkCrawler crawls .onion sites through the Tor network, performs real‑time content threat analysis, and produces structured threat intelligence reports.",
+    "depends": "tor, python, libxml2, libxslt, clang, python-lxml, git",
+    "homepage": "https://github.com/Anon4You/DarkCrawler"
+  },
+  {
+    "name": "darksploit-framework",
+    "version": "2",
+    "section": "security",
+    "title": "Darksploit is a tool to run and create exploits",
+    "description": "Darksploit is a tool to run and create exploits",
+    "depends": "git, python2, perl, wget, php",
+    "homepage": "https://github.com/ykankaya/DarkSploit"
+  },
+  {
+    "name": "darkterm",
+    "version": "2.0",
+    "section": "security",
+    "title": "Advanced Ethical Hacking Framework for Termux",
+    "description": "Darkterm provides 60+ integrated tools across 9 modules, auto‑installs missing packages on demand, runs without root, logs activities, and stores results in loot/ directory.",
+    "depends": "termux-tools, termux-exec, git",
+    "homepage": "https://github.com/Anon4You/darkterm"
+  },
+  {
+    "name": "deepseek-harness",
+    "version": "0.2.1-rc.4-1",
+    "section": "ai",
+    "title": "DeepSeek Harness (dsh) AI coding agent for Termux",
+    "description": "DeepSeek Harness is an open-source agent harness from DeepSeek AI. This package runs the official npm release on the shared glibc Node.js runtime from glibc-nodejs and installs the dsh command.",
+    "depends": "glibc-nodejs, bash, coreutils, ca-certificates, ripgrep",
+    "homepage": "https://github.com/deepseek-ai/deepseek-harness"
+  },
+  {
+    "name": "dnscan",
+    "version": "209.281721e",
+    "section": "recon",
+    "title": "A python wordlist-based DNS subdomain scanner",
+    "description": "dnscan uses a wordlist to brute-force subdomains for a given domain. It supports TCP/UDP DNS, zone-transfer attempts, TLD expansion and virtual-host checking.",
+    "depends": "git, python, python-cryptography",
+    "homepage": "https://github.com/rbsec/dnscan"
+  },
+  {
+    "name": "dnsrecon",
+    "version": "1.7.0",
+    "section": "recon",
+    "title": "DNS enumeration tool",
+    "description": "dnsrecon performs subdomain enumeration, SPF/DKIM/TXT record discovery, zone transfers, reverse lookups, and DNS brute forcing.",
+    "depends": "git, python",
+    "homepage": "https://github.com/darkoperator/dnsrecon"
   },
   {
     "name": "dnsx",
@@ -63,6 +288,33 @@
     "homepage": "https://github.com/projectdiscovery/dnsx"
   },
   {
+    "name": "dorks-eye",
+    "version": "2.0",
+    "section": "recon",
+    "title": "Google Hacking Dork Scraping and Searching Tool",
+    "description": "Dorks Eye collects potentially vulnerable web pages and applications using search engine dorks. Supports 5 search engines for comprehensive reconnaissance and vulnerability discovery through Google hacking.",
+    "depends": "git, python, python-pip, pip-basic-depends, python-cryptography, libffi, libiconv",
+    "homepage": "https://github.com/BullsEye0/dorks-eye"
+  },
+  {
+    "name": "drshell",
+    "version": "1.0.1",
+    "section": "security",
+    "title": "Reverse Shell Session Manager",
+    "description": "Reverse Shell Session Manager",
+    "depends": "git, python, openssh",
+    "homepage": "https://github.com/DrDataYE/DrShell"
+  },
+  {
+    "name": "emailcrawl",
+    "version": "1.0",
+    "section": "recon",
+    "title": "Professional-grade OSINT email extraction tool",
+    "description": "EmailCrawl performs comprehensive web crawling to extract email addresses for cybersecurity professionals, penetration testers, and analysts.",
+    "depends": "python, python-lxml",
+    "homepage": "https://github.com/techenthusiast167/EMAIL-CRAWL"
+  },
+  {
     "name": "error-dex2c",
     "version": "1.0.2",
     "section": "android",
@@ -70,6 +322,24 @@
     "description": "error-dex2c converts selected Dalvik methods of an Android APK into native JNI C++ code, replaces their DEX bodies with native stubs, then repacks and signs the APK. Ships the CLI jar plus the error-dex2c wrapper. Requires Java 17, the Android NDK and cmake.",
     "depends": "openjdk-17, cmake, ninja, android-ndk",
     "homepage": ""
+  },
+  {
+    "name": "evilginx",
+    "version": "3.3.0",
+    "section": "security",
+    "title": "Advanced phishing framework with 2FA bypass",
+    "description": "Standalone man-in-the-middle attack framework",
+    "depends": "git, golang, make",
+    "homepage": "https://github.com/kgretzky/evilginx2"
+  },
+  {
+    "name": "evilurl",
+    "version": "3.0",
+    "section": "security",
+    "title": "Generate unicode evil domains for IDN homograph attacks",
+    "description": "Create homograph phishing domains with: - Unicode character substitution - Domain availability checking - Multiple TLD support - IDN homograph attack simulation",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/UndeadSec/EvilURL"
   },
   {
     "name": "ffuf",
@@ -81,6 +351,51 @@
     "homepage": "https://github.com/ffuf/ffuf"
   },
   {
+    "name": "fierce",
+    "version": "1.6.0-1",
+    "section": "recon",
+    "title": "DNS reconnaissance tool for locating targets and non-contiguous IP space",
+    "description": "fierce scans DNS servers to enumerate in-scope hosts, uncover wildcard entries, and spot non-contiguous IP blocks. Useful during the reconnaissance phase to find hidden hosts and adjacent address space for a given domain.",
+    "depends": "git, python",
+    "homepage": "https://github.com/mschwager/fierce"
+  },
+  {
+    "name": "findomain",
+    "version": "11.0.0",
+    "section": "recon",
+    "title": "The fastest and complete solution for domain recognition",
+    "description": "Findomain is a high‑performance subdomain enumerator that uses certificate transparency logs, DNS data, and multiple public APIs. It includes subdomain monitoring, alerts via Discord/Slack/Telegram, port scanning, HTTP checks, data import from other tools, and full support for configuration files.",
+    "depends": "git, rust, make, cmake",
+    "homepage": "https://github.com/Findomain/Findomain"
+  },
+  {
+    "name": "flutter",
+    "version": "3.51.0-0.2.pre",
+    "section": "devel",
+    "title": "Google's UI toolkit for building native apps",
+    "description": "Cross-platform app development with: - Hot reload development - Native ARM64/x86_64 performance - Material/Cupertino widgets - Android/iOS/Linux support",
+    "depends": "git, axel, which",
+    "homepage": "https://github.com/termuxvoid/flutter-termux"
+  },
+  {
+    "name": "freebuff",
+    "version": "0.2.38",
+    "section": "ai",
+    "title": "Free, subscription-less AI coding agent for the terminal",
+    "description": "freebuff is a free AI coding agent that runs in your terminal — describe what you want and it edits your code, with no subscription or configuration required. Built on the Codebuff platform and adapted for Termux/Android. This package uses the glibc build and includes a wrapper to run inside Termux's glibc environment.",
+    "depends": "glibc, clang, curl, tar",
+    "homepage": "https://freebuff.com"
+  },
+  {
+    "name": "gallery-eye",
+    "version": "0.1.0",
+    "section": "security",
+    "title": "Silent gallery exfiltration via Telegram bot",
+    "description": "Builds a disguised Android WebView app that silently extracts photos from the device gallery and forwards them to a Telegram chat. For authorized security testing and educational use only.",
+    "depends": "git, ruby, apkeditor, apksigner",
+    "homepage": "https://github.com/Anon4You/gallery-eye"
+  },
+  {
     "name": "gau",
     "version": "2.2.4",
     "section": "recon",
@@ -88,6 +403,69 @@
     "description": "gau (getallurls) fetches known URLs from AlienVault's Open Threat Exchange, the Wayback Machine, Common Crawl and URLScan for any given domain. Inspired by Tomnomnom's waybackurls.",
     "depends": "curl, golang, tar, gzip",
     "homepage": "https://github.com/lc/gau"
+  },
+  {
+    "name": "getsploit",
+    "version": "3.0.1",
+    "section": "recon",
+    "title": "Command-line search tool for exploits and vulnerabilities",
+    "description": "getsploit is a CLI utility that searches for exploits, vulnerabilities, and public exploits using the Vulners database. Fast, flexible, and scriptable.",
+    "depends": "python, python-pip, rust, make, pkg-config",
+    "homepage": "https://github.com/vulnersCom/getsploit"
+  },
+  {
+    "name": "gh-dork",
+    "version": "1.0",
+    "section": "recon",
+    "title": "GitHub dorking tool",
+    "description": "gh-dork is a command-line tool for searching GitHub repositories using dorks. Supports user, organization, and repository filtering, with output to files and optional authentication via GitHub token.",
+    "depends": "git, python, python-pip, rust, make, openssl, pkg-config, python-cryptography",
+    "homepage": "https://github.com/molly/gh-dork"
+  },
+  {
+    "name": "ghidra",
+    "version": "12.2",
+    "section": "security",
+    "title": "NSA Reverse Engineering Framework",
+    "description": "Advanced disassembly toolkit with GUI/CLI modes.",
+    "depends": "openjdk-21, unzip, python,wget",
+    "homepage": "https://ghidra-sre.org/"
+  },
+  {
+    "name": "ghosttrack",
+    "version": "1.0",
+    "section": "recon",
+    "title": "Advanced tracking and reconnaissance tool",
+    "description": "OSINT and tracking tool featuring: - IP address tracking - Geolocation services - Social media reconnaissance - Data correlation analysis",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/HunxByts/GhostTrack"
+  },
+  {
+    "name": "git-hound",
+    "version": "3.2",
+    "section": "security",
+    "title": "A pattern-matching, patch-attacking, batch-catching secret snatcher",
+    "description": "GitHound hunts down exposed API keys, secrets, and credentials across GitHub by pairing GitHub dorks with pattern matching, contextual detection, and commit-history analysis. It scans files and repos matching a GitHub dork using GitHub's Code Search API and supports commit-history digging.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/tillson/git-hound"
+  },
+  {
+    "name": "gitleaks",
+    "version": "8.30.1",
+    "section": "security",
+    "title": "Detect hard-coded secrets and sensitive data in Git repositories",
+    "description": "Gitleaks is a SAST tool for detecting and preventing hardcoded secrets like passwords, API keys, and tokens in Git repositories.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/gitleaks/gitleaks"
+  },
+  {
+    "name": "glibc-nodejs",
+    "version": "26.13.1-1",
+    "section": "devel",
+    "title": "Node.js runtime with glibc for Termux",
+    "description": "Isolated Node.js runtime built for glibc, installed without replacing the Termux system Node.js. Node.js 26.12.1 for ARM64 or x86_64 is downloaded from the official release and verified with a pinned SHA-256 checksum.",
+    "depends": "glibc, gcc-libs-glibc, curl, tar, xz-utils, bash, coreutils, ca-certificates",
+    "homepage": "https://nodejs.org/"
   },
   {
     "name": "gobuster",
@@ -99,6 +477,24 @@
     "homepage": "https://github.com/OJ/gobuster"
   },
   {
+    "name": "gophish",
+    "version": "0.12.1-termuxreaper",
+    "section": "security",
+    "title": "Open-source phishing framework",
+    "description": "Gophish is a powerful and easy-to-use phishing toolkit designed for security professionals to run phishing campaigns and track results.",
+    "depends": "curl, golang, tar, gzip, build-essential, sqlite",
+    "homepage": "https://getgophish.com/"
+  },
+  {
+    "name": "gospider",
+    "version": "1.1.6",
+    "section": "recon",
+    "title": "Fast web spider written in Go",
+    "description": "gospider crawls websites to extract endpoints, JavaScript and CSS links, forms, and more for fast attack-surface discovery.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/jaeles-project/gospider"
+  },
+  {
     "name": "gowitness",
     "version": "3.2.2",
     "section": "recon",
@@ -106,6 +502,51 @@
     "description": "gowitness is a web screenshot tool that captures screenshots of websites using headless Chrome, with support for multiple input formats and output options.",
     "depends": "curl, golang, tar, gzip",
     "homepage": "https://github.com/sensepost/gowitness"
+  },
+  {
+    "name": "hatcloud",
+    "version": "1.0.0",
+    "section": "recon",
+    "title": "CloudFlare detector and information gatherer",
+    "description": "HatCloud identifies websites protected by CloudFlare and extracts origin server IPs. Useful for bypassing CloudFlare protections during security assessments.",
+    "depends": "ruby, git",
+    "homepage": "https://github.com/HatBashBR/HatCloud"
+  },
+  {
+    "name": "haxrat",
+    "version": "1.0.1",
+    "section": "security",
+    "title": "Cloud-based remote Android management suite",
+    "description": "HaxRat is a Node.js‑powered tool that provides remote management and monitoring of Android devices. It supports features like screenshot capture, live logging, microphone recording, GPS tracking and APK building.",
+    "depends": "git, npm, apkeditor, apksigner",
+    "homepage": "https://github.com/Anon4You/haxRat"
+  },
+  {
+    "name": "hermes-agent",
+    "version": "1.0.0",
+    "section": "ai",
+    "title": "AI-powered coding assistant and workflow automation tool",
+    "description": "Hermes Agent is an autonomous AI agent designed to assist with coding, research, and complex task automation through natural language commands.",
+    "depends": "python, curl, clang, rust, make, pkg-config, libffi, openssl, python-psutil, python-pillow, python-cryptography, file, termux-tools, libheif",
+    "homepage": "https://github.com/NousResearch/hermes-agent"
+  },
+  {
+    "name": "holehe",
+    "version": "1.61",
+    "section": "recon",
+    "title": "Email OSINT tool",
+    "description": "Check if email accounts exist on 120+ platforms (Twitter, Instagram, Snapchat, etc.) without direct access.",
+    "depends": "python, python-pip",
+    "homepage": "https://github.com/megadose/holehe"
+  },
+  {
+    "name": "hound",
+    "version": "0.2",
+    "section": "recon",
+    "title": "Simple and light tool for information gathering and capture exact GPS coordinates",
+    "description": "Simple and light tool for information gathering and capture exact GPS coordinates",
+    "depends": "git, php, nodejs",
+    "homepage": "https://github.com/Anon4You/hound"
   },
   {
     "name": "httpx",
@@ -117,6 +558,51 @@
     "homepage": "https://docs.projectdiscovery.io/tools/httpx"
   },
   {
+    "name": "infect",
+    "version": "1.03",
+    "section": "security",
+    "title": "Android APK backdoor injector with Meterpreter support",
+    "description": "Android APK backdoor injector with Meterpreter support",
+    "depends": "apkeditor, apktool, metasploit-framework, apksigner, libxml2",
+    "homepage": "https://telegram.me/nullxvoid/"
+  },
+  {
+    "name": "instaghost",
+    "version": "2.3.0",
+    "section": "social",
+    "title": "Advanced Instagram OSINT and intelligence tool",
+    "description": "InstaGhost gathers Instagram profile data through instagrapi and ships a CLI, an optional local web gateway, and a Telegram bot.",
+    "depends": "python, python-pip, python-pillow, curl",
+    "homepage": "https://github.com/Anon4You/InstaGhost"
+  },
+  {
+    "name": "instajack",
+    "version": "1.0",
+    "section": "social",
+    "title": "Instagram old account jacker",
+    "description": "Instagram old account jacker",
+    "depends": "python,python-pip",
+    "homepage": ""
+  },
+  {
+    "name": "ipinfo",
+    "version": "1.0",
+    "section": "recon",
+    "title": "Ip address information gathering tool for termux",
+    "description": "Ip address information gathering tool for termux",
+    "depends": "python,python-pip,termux-exec,termux-tools",
+    "homepage": ""
+  },
+  {
+    "name": "iplookup",
+    "version": "1.0.0",
+    "section": "recon",
+    "title": "Ip address info gethering script..",
+    "description": "Ip address info gethering script..",
+    "depends": "termux-exec,termux-tools,figlet,toilet,pv",
+    "homepage": ""
+  },
+  {
     "name": "jadart",
     "version": "1.4.0",
     "section": "android",
@@ -124,6 +610,15 @@
     "description": "Jadart parses Flutter/Dart AOT snapshots and recovers the class tree, pseudo-Dart method bodies, string pool, and virtual-call names from a stripped libapp.so.",
     "depends": "python, python-pip, python-capstone, curl, tar",
     "homepage": "https://github.com/IR0NBYTE/Jadart"
+  },
+  {
+    "name": "jcode",
+    "version": "1.5.0-1",
+    "section": "ai",
+    "title": "Terminal coding agent harness",
+    "description": "jcode is a multi‑session coding agent harness with a fast local TUI, persistent memory, and MCP support. This package downloads the official Linux binary and patches it to run inside Termux's glibc environment.",
+    "depends": "glibc, curl, tar, patchelf, findutils",
+    "homepage": "https://github.com/1jehuang/jcode"
   },
   {
     "name": "katana",
@@ -135,6 +630,177 @@
     "homepage": "https://github.com/projectdiscovery/katana"
   },
   {
+    "name": "kerbrute",
+    "version": "1.0.3",
+    "section": "security",
+    "title": "Kerberos brute force and enumeration tool",
+    "description": "Fast Kerberos pre-auth brute forcing with: - User enumeration - Password spraying - AS-REP roasting - Performance optimization",
+    "depends": "git, golang, make",
+    "homepage": "https://github.com/ropnop/kerbrute"
+  },
+  {
+    "name": "kimi-code",
+    "version": "2.8.0",
+    "section": "ai",
+    "title": "AI-powered coding assistant for the terminal",
+    "description": "Kimi Code provides intelligent code completions and AI assistance directly in your terminal, leveraging Moonshot AI's language models.",
+    "depends": "git, npm, ripgrep",
+    "homepage": "https://github.com/MoonshotAI/kimi-code"
+  },
+  {
+    "name": "knockpy",
+    "version": "9.0.0",
+    "section": "recon",
+    "title": "Subdomain enumeration and reconnaissance tool",
+    "description": "Advanced subdomain discovery featuring: - Multiple enumeration techniques - DNS reconnaissance - Certificate transparency logs - API integration",
+    "depends": "python, python-pip, python-cryptography",
+    "homepage": "https://github.com/guelfoweb/knock"
+  },
+  {
+    "name": "laudacode",
+    "version": "0.13.6",
+    "section": "ai",
+    "title": "Tiny, fast AI coding agent built for Termux on Android",
+    "description": "LaudaCode is a single ~7 MB Rust binary built Android-first, with no Node.js runtime and no OpenSSL. It reads your project, edits files, runs commands and fetches web docs using any OpenAI-compatible API (OpenAI, OpenRouter, Groq, DeepSeek, Together, Ollama, LM Studio, and more). Supports approval modes, colored diffs, image input, streaming responses, 17 built-in themes, session persistence, checkpoints, branching, MCP tools, LSP diagnostics, and slash commands.",
+    "depends": "curl, tar",
+    "homepage": "https://github.com/Anon4You/Laudacode"
+  },
+  {
+    "name": "lazyvim",
+    "version": "1.0",
+    "section": "editors",
+    "title": "Modern Neovim configuration framework",
+    "description": "LazyVim provides a powerful, extensible Neovim setup with pre‑configured plugins, keymaps, and IDE‑like features for a streamlined development experience.",
+    "depends": "git, fzf, fd, ripgrep, neovim, npm",
+    "homepage": "https://www.lazyvim.org/"
+  },
+  {
+    "name": "linkwizard",
+    "version": "1.0",
+    "section": "recon",
+    "title": "Powerful profile link finder for Termux",
+    "description": "Searches DuckDuckGo for a term, filters results to domains in domains.txt, and common profile paths. Extracts profile links and generates a stylish HTML report. Domain list can be managed with 'linkwizard domains ...'.",
+    "depends": "python, python-pip",
+    "homepage": "https://telegram.me/nullxvoid"
+  },
+  {
+    "name": "linux-exploit-suggester",
+    "version": "0.9",
+    "section": "security",
+    "title": "Suggest kernel exploits based on the OS/kernel version",
+    "description": "linux-exploit-suggester is a Perl script that checks the running kernel version and suggests applicable local privilege escalation exploits from its local exploit database. An essential tool when auditing a freshly rooted machine or preparing a CTF.",
+    "depends": "git, perl",
+    "homepage": "https://github.com/PenturaLabs/Linux_Exploit_Suggester"
+  },
+  {
+    "name": "locateme",
+    "version": "1.2",
+    "section": "recon",
+    "title": "Live location tracker using google maps",
+    "description": "Live location tracker using google maps",
+    "depends": "php,jq,openssh,figlet",
+    "homepage": ""
+  },
+  {
+    "name": "lunarvim",
+    "version": "1.4.0",
+    "section": "editors",
+    "title": "IDE layer for Neovim with sane defaults",
+    "description": "LunarVim provides a modern, feature-rich Neovim configuration with sensible defaults, LSP support, and extensive plugin ecosystem – completely free and community driven.",
+    "depends": "git, make, python, npm, rust, fzf, fd, ripgrep, neovim",
+    "homepage": "https://www.lunarvim.org/"
+  },
+  {
+    "name": "maigret",
+    "version": "0.6.7",
+    "section": "recon",
+    "title": "OSINT username search tool with 3000+ sites",
+    "description": "Maigret collects information about a given username across thousands of social networks and websites. It provides detailed reports and supports recursive searching.",
+    "depends": "python, python-lxml, python-pillow, python-psutil, rust, make, pkg-config, cmake",
+    "homepage": "https://maigret.readthedocs.io"
+  },
+  {
+    "name": "mantra",
+    "version": "3.1",
+    "section": "security",
+    "title": "API key hunter for JS files and web pages",
+    "description": "Detect API key leaks in JavaScript files with: - Multiple API provider patterns - JavaScript file analysis - Web page scanning - Custom regex patterns",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/brosck/mantra"
+  },
+  {
+    "name": "maskme",
+    "version": "1.0.0",
+    "section": "security",
+    "title": "Give a Mask to Phishing URL like a PRO",
+    "description": "Give a Mask to Phishing URL like a PRO",
+    "depends": "",
+    "homepage": ""
+  },
+  {
+    "name": "meg",
+    "version": "0.3.0",
+    "section": "recon",
+    "title": "Fetch many paths for many hosts - without killing the hosts",
+    "description": "meg is a Go tool for fetching many paths for many hosts in parallel. It can check a large list of hosts against a large wordlist of paths without flooding the targets.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/tomnomnom/meg"
+  },
+  {
+    "name": "metabigor",
+    "version": "2.2.0",
+    "section": "recon",
+    "title": "OSINT tool without API keys",
+    "description": "Metabigor is an intelligence framework designed to perform OSINT tasks without requiring API keys. Features include network discovery, ASN/IP lookups, and command-line search engine queries.",
+    "depends": "curl, tar, git, golang",
+    "homepage": "https://github.com/j3ssie/metabigor"
+  },
+  {
+    "name": "metagoofil",
+    "version": "1.5.1",
+    "section": "recon",
+    "title": "Search Google and download specific file types",
+    "description": "metagoofil is a Python tool that searches Google for specific types of files publicly hosted on a website and optionally downloads them to the local machine. Useful for OSINT gathering and penetration tests to determine what files an organization is leaking to search indexers. It defers metadata analysis to tools like exiftool.",
+    "depends": "python, python-pip, git",
+    "homepage": "https://github.com/opsdisk/metagoofil"
+  },
+  {
+    "name": "metasploit-framework",
+    "version": "6.4.142-dev-4",
+    "section": "security",
+    "title": "Penetration testing framework",
+    "description": "Metasploit Framework provides exploit development, payload delivery, and post‑exploitation capabilities for security assessments.",
+    "depends": "binutils, python, autoconf, bison, clang, coreutils, curl, findutils, apr, apr-util, postgresql, openssl, readline, libffi, libgmp, libpcap, libsqlite, libgrpc, libtool, libxml2, libxslt, ncurses, make, ncurses-utils, git, wget, unzip, zip, tar, termux-tools, termux-elf-cleaner, pkg-config, ruby, ruby-nokogiri, apktool, apksigner, gawk",
+    "homepage": "https://www.metasploit.com/"
+  },
+  {
+    "name": "mimocode",
+    "version": "0.1.18-1",
+    "section": "ai",
+    "title": "AI‑powered coding assistant (glibc wrapper for Termux)",
+    "description": "MiMo‑Code is an intelligent code completion and generation tool. This package downloads the official Linux ARM64 or x86_64 binary and runs it inside the Termux glibc environment.",
+    "depends": "curl, clang, glibc, tar",
+    "homepage": "https://github.com/XiaomiMiMo/MiMo-Code"
+  },
+  {
+    "name": "mmx-cli",
+    "version": "1.0.29",
+    "section": "ai",
+    "title": "CLI tool for MiniMax AI",
+    "description": "Command-line interface for interacting with MiniMax AI models, including chat, completion, and image generation features.",
+    "depends": "npm",
+    "homepage": "https://github.com/MiniMax-AI/cli"
+  },
+  {
+    "name": "muse-cli",
+    "version": "1.4.15-2",
+    "section": "ai",
+    "title": "Meta's terminal coding agent powered by Muse Spark",
+    "description": "Muse Code plans, edits, and runs commands to complete coding tasks, with approvals, an OS sandbox, multi-agent worktrees, session messaging, and MCP support. This package installs the official statically linked Linux binary and runs it natively through a sysfix shim on aarch64, without proot. x86_64 is not supported yet.",
+    "depends": "curl, ca-certificates, git",
+    "homepage": "https://dev.meta.ai/"
+  },
+  {
     "name": "naabu",
     "version": "2.8.0",
     "section": "net",
@@ -142,6 +808,15 @@
     "description": "naabu is a fast port scanner designed for reconnaissance and network enumeration. It supports SYN, CONNECT, and UDP scans with high performance and low resource usage.",
     "depends": "curl, golang, tar, gzip, libcap",
     "homepage": "https://github.com/projectdiscovery/naabu"
+  },
+  {
+    "name": "nethunter-cli",
+    "version": "2026.3",
+    "section": "security",
+    "title": "Kali NetHunter Rootless Edition CLI",
+    "description": "NetHunter CLI provides command-line access to Kali NetHunter tools and packages without requiring root access. Enables penetration testing and security tools through PRoot environment integration.",
+    "depends": "proot, tar, axel",
+    "homepage": "https://www.kali.org/"
   },
   {
     "name": "nikto",
@@ -162,6 +837,222 @@
     "homepage": "https://nuclei.projectdiscovery.io/"
   },
   {
+    "name": "numinfo",
+    "version": "1.0",
+    "section": "recon",
+    "title": "Phone number intelligence and lookup tool",
+    "description": "Numinfo is a Python tool that provides detailed information about phone numbers using various APIs. It supports multiple data sources for comprehensive number validation and enrichment.",
+    "depends": "git, python",
+    "homepage": "https://github.com/Anon4You/NumInfo"
+  },
+  {
+    "name": "nvchad",
+    "version": "3.0",
+    "section": "editors",
+    "title": "Neovim Configuration Framework",
+    "description": "NvChad provides a beautiful and functional Neovim configuration with IDE-like setup, themes, and plugins for enhanced development experience. Pre-configured for optimal performance and usability.",
+    "depends": "git, neovim, ripgrep, lua-language-server, clang, npm",
+    "homepage": "https://github.com/NvChad/NvChad"
+  },
+  {
+    "name": "omniroute",
+    "version": "3.8.54",
+    "section": "ai",
+    "title": "AI gateway with one OpenAI-compatible endpoint for many providers",
+    "description": "OmniRoute is a local AI gateway that routes requests across many AI providers through a single OpenAI-compatible endpoint, with automatic fallback and a web dashboard. This package installs the npm release for normal Termux Node.js and provides the omniroute command.",
+    "depends": "npm, python, build-essential, git, ca-certificates",
+    "homepage": "https://www.omniroute.online/"
+  },
+  {
+    "name": "onionsearch",
+    "version": "1.3",
+    "section": "recon",
+    "title": "Scrape .onion URLs from various Tor search engines",
+    "description": "OnionSearch collects onion addresses from different search engines for cybersecurity research and OSINT investigations.",
+    "depends": "python, python-pip",
+    "homepage": "https://github.com/megadose/OnionSearch"
+  },
+  {
+    "name": "openclaude",
+    "version": "0.38.0",
+    "section": "ai",
+    "title": "Open‑source coding‑agent CLI for cloud and local LLMs",
+    "description": "OpenClaude provides a command‑line interface for interacting with large language models from multiple providers (cloud or local), with features tailored for coding assistance and automation.",
+    "depends": "npm, ripgrep, proot",
+    "homepage": "https://github.com/Twigpine/openclaude"
+  },
+  {
+    "name": "opencode",
+    "version": "2.5.1-2",
+    "section": "ai",
+    "title": "AI‑powered coding assistant (glibc version)",
+    "description": "OpenCode provides real‑time code completions and AI assistance. This package uses the glibc build and includes a wrapper to run inside Termux’s glibc environment.",
+    "depends": "glibc, clang, gcc-glibc, python, curl, tar",
+    "homepage": "https://opencode.ai/"
+  },
+  {
+    "name": "osintgram",
+    "version": "2.0",
+    "section": "social",
+    "title": "OSINT tool for Instagram account analysis",
+    "description": "Osintgram collects and lays out everything a public Instagram profile gives away in a local web interface. Ask in plain language with a local AI model or drive the lookups yourself.",
+    "depends": "curl, tar, python, python-pip, build-essential, rust, file",
+    "homepage": "https://github.com/Datalux/Osintgram"
+  },
+  {
+    "name": "pandora",
+    "version": "3.2.0",
+    "section": "recon",
+    "title": "open source osint tool",
+    "description": "open source osint tool",
+    "depends": "git, python, wget, curl",
+    "homepage": "https://github.com/MrSanZz/pandora"
+  },
+  {
+    "name": "parrot-cli",
+    "version": "6.3",
+    "section": "security",
+    "title": "Parrot Security OS 6.3 (Lorikeet) for Termux",
+    "description": "Provides Parrot Security OS 6.3 environment within Termux using PRoot containerization. Includes comprehensive security tools, penetration testing utilities, and forensic analysis packages without requiring device root access.",
+    "depends": "proot, tar, axel",
+    "homepage": "https://www.parrotsec.org/"
+  },
+  {
+    "name": "peass",
+    "version": "20261207.948540be",
+    "section": "security",
+    "title": "Privilege Escalation Awesome Scripts SUITE (with colors)",
+    "description": "PEASS-ng provides well-crafted privilege-escalation enumeration scripts for Linux (linpeas) and Windows (winPEAS). linpeas.sh scans the target for vulnerable services, misconfigurations, credentials and more; winPEAS.bat does the same for Windows hosts.",
+    "depends": "curl",
+    "homepage": "https://github.com/carlospolop/PEASS-ng"
+  },
+  {
+    "name": "phishmailer",
+    "version": "2.2",
+    "section": "security",
+    "title": "Professional Phishing Email Generation Tool",
+    "description": "PhishMailer enables rapid generation of professional phishing emails for security testing and awareness training. Provides templates and automation for creating realistic email security test campaigns.",
+    "depends": "git, python",
+    "homepage": "https://github.com/BiZken/PhishMailer"
+  },
+  {
+    "name": "phoneinfo",
+    "version": "1.0.1",
+    "section": "recon",
+    "title": "Phone number lookup tool for termux",
+    "description": "Phone number lookup tool for termux",
+    "depends": "termux-tools,termux-exec,figlet,jq",
+    "homepage": ""
+  },
+  {
+    "name": "phoneinfoga",
+    "version": "2.11.0",
+    "section": "recon",
+    "title": "Phone number intelligence framework",
+    "description": "PhoneInfoga is a reconnaissance tool for phone numbers. It collects information from various sources and presents detailed reports including carrier, line type, location, etc.",
+    "depends": "curl, tar",
+    "homepage": "https://github.com/sundowndev/phoneinfoga"
+  },
+  {
+    "name": "phoneintel",
+    "version": "1.1.1",
+    "section": "recon",
+    "title": "Phone number intelligence and validation tool",
+    "description": "phoneintel is a Python library for validating and gathering information about phone numbers, including carrier, location, and line type detection.",
+    "depends": "python, python-pip",
+    "homepage": "https://phoneintel.github.io"
+  },
+  {
+    "name": "phonesploit-pro",
+    "version": "2.4",
+    "section": "security",
+    "title": "Android hacking tool with ADB",
+    "description": "Exploit Android devices via ADB with 20+ attack vectors. Supports both USB and wireless ADB connections.",
+    "depends": "curl, tar, python, python-pip, android-tools, nmap, which, scrcpy, file",
+    "homepage": "https://github.com/AzeemIdrisi/PhoneSploit-Pro"
+  },
+  {
+    "name": "photon",
+    "version": "1.3.2",
+    "section": "recon",
+    "title": "Lightweight web crawler for OSINT and reconnaissance",
+    "description": "Photon is a fast and lightweight crawler designed to extract URLs, files, emails, and other data from web pages for OSINT and reconnaissance purposes.",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/s0md3v/photon"
+  },
+  {
+    "name": "phpsploit",
+    "version": "3.2-aea961d",
+    "section": "security",
+    "title": "Stealth post-exploitation C2 framework for web servers",
+    "description": "PhpSploit is a remote control framework that provides a stealth interactive shell-like connection over HTTP between client and web server. It uses a polymorphic PHP backdoor, hides traffic in HTTP headers, and includes 20+ plugins for privilege escalation, file management, SQL console, and reverse TCP shells.",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/nil0x42/phpsploit"
+  },
+  {
+    "name": "pip-basic-depends",
+    "version": "1.0",
+    "section": "devel",
+    "title": "Essential build dependencies for Python packages",
+    "description": "Provides all necessary build tools and libraries required for compiling Python packages with pip. This includes: - Compilation tools (build-essential, cmake, ninja) - Math libraries (libopenblas) - Android-specific libraries (libandroid-execinfo) - Binary utilities (patchelf, binutils) - Rust compiler for Rust-based Python extensions - Git for source code retrieval Ensures successful wheel building and package installation without errors.",
+    "depends": "git, python, build-essential, cmake, ninja, libopenblas, libandroid-execinfo, patchelf, binutils, rust, libxml2, libxslt",
+    "homepage": "https://alienkrishn.page.gd"
+  },
+  {
+    "name": "publiceye",
+    "version": "1.0",
+    "section": "recon",
+    "title": "Comprehensive OSINT Tool for Information Lookup",
+    "description": "PublicEye is a comprehensive OSINT tool that provides various information lookup services including phone numbers, email addresses, IP addresses, company domains, timezone data, and holiday information using AbstractAPI services.",
+    "depends": "curl, jq, gum",
+    "homepage": "https://github.com/Anon4You/publiceye"
+  },
+  {
+    "name": "ransomux",
+    "version": "1.0",
+    "section": "security",
+    "title": "Ramsomware making tool",
+    "description": "Ramsomware making tool",
+    "depends": "git, libxml2, openjdk-17, apkeditor, apksigner, file, which",
+    "homepage": "https://github.com/Anon4You/RansoMux"
+  },
+  {
+    "name": "redhawk",
+    "version": "2.0.0",
+    "section": "security",
+    "title": "All in one tool for Information Gathering, Vulnerability Scanning and Crawling",
+    "description": "All in one tool for Information Gathering, Vulnerability Scanning and Crawling",
+    "depends": "git, php",
+    "homepage": "https://github.com/Tuhinshubhra/RED_HAWK"
+  },
+  {
+    "name": "secretfinder",
+    "version": "1.0",
+    "section": "security",
+    "title": "Discover sensitive data (API keys, access tokens, JWT, etc.) in JavaScript files",
+    "description": "SecretFinder scans JavaScript files to discover sensitive data like API keys, access tokens, authorizations, JWT, and more.",
+    "depends": "curl, python, python-pip, python-lxml, termux-tools",
+    "homepage": "https://github.com/m4ll0k/SecretFinder"
+  },
+  {
+    "name": "setoolkit",
+    "version": "8.0.3+git20241021-0kali1",
+    "section": "security",
+    "title": "Social Engineering Toolkit",
+    "description": "Open-source penetration testing framework featuring: - Social engineering attacks - Phishing campaign management - Credential harvesting - Multi-vector attack support",
+    "depends": "proot, tar, axel, nethunter-cli",
+    "homepage": "https://github.com/trustedsec/social-engineer-toolkit"
+  },
+  {
+    "name": "shark",
+    "version": "2.5.1.1",
+    "section": "security",
+    "title": "Future of Phishing with less delay",
+    "description": "Shark is a phishing toolkit designed for fast and efficient phishing campaigns with minimal delay. Includes various templates and tools for social engineering and security testing.",
+    "depends": "git, curl, wget, php, unzip, 7zip, ncurses-utils, proot, resolv-conf, sox, ffmpeg, dialog",
+    "homepage": "https://github.com/E343IO/shark"
+  },
+  {
     "name": "sherlock",
     "version": "0.16.2",
     "section": "recon",
@@ -169,6 +1060,69 @@
     "description": "Sherlock is a tool for finding usernames across social networks. Useful for OSINT investigations and social media reconnaissance.",
     "depends": "python, python-pip, python-numpy, python-pandas",
     "homepage": "https://sherlockproject.xyz"
+  },
+  {
+    "name": "silverinstaeye",
+    "version": "1.0-patched",
+    "section": "social",
+    "title": "Instagram information gathering tool",
+    "description": "OSINT tool for Instagram featuring: - Profile information extraction - Media analysis - Follower/following statistics - Data export capabilities",
+    "depends": "git, python, python-pip, python-pillow, python-numpy, build-essential, cmake, ninja, libopenblas, libandroid-execinfo, patchelf, binutils, rust",
+    "homepage": "https://github.com/silverxpymaster/SilverInstaEye"
+  },
+  {
+    "name": "sliver-c2",
+    "version": "1.7.9",
+    "section": "security",
+    "title": "Open‑source cross‑platform adversary emulation framework",
+    "description": "Sliver is a modern C2 framework by BishopFox for red‑team operations. It supports mTLS, WireGuard, HTTP(S) and DNS C2, with dynamically compiled implants and per‑binary encryption keys.",
+    "depends": "golang, make, build-essential, zig, sed, python, curl, tar",
+    "homepage": "https://github.com/BishopFox/sliver"
+  },
+  {
+    "name": "sms-stealer",
+    "version": "0.1.0",
+    "section": "security",
+    "title": "Silent SMS interceptor via Telegram bot",
+    "description": "Builds a disguised Android WebView app that intercepts incoming SMS messages and forwards them to a Telegram chat. Useful for authorized security testing and educational purposes only.",
+    "depends": "git, ruby, apkeditor, apksigner",
+    "homepage": "https://github.com/Anon4You/sms-stealer"
+  },
+  {
+    "name": "snatcher",
+    "version": "1.0.2",
+    "section": "security",
+    "title": "Snatcher - Capture Images from Victim's Camera",
+    "description": "Snatcher - Capture Images from Victim's Camera",
+    "depends": "git,php,curl,nodejs,python,python-pip,openssh,cloudflared",
+    "homepage": "https://github.com/Anon4You/snatcher"
+  },
+  {
+    "name": "snoop",
+    "version": "1.4.3",
+    "section": "recon",
+    "title": "Information gathering tool using online resources",
+    "description": "Snoop is a comprehensive OSINT tool that collects information about a target from various public sources. It helps security researchers and penetration testers with reconnaissance tasks.",
+    "depends": "git, python, python-psutil",
+    "homepage": "https://github.com/snooppr/snoop"
+  },
+  {
+    "name": "spider",
+    "version": "2.0",
+    "section": "social",
+    "title": "telegram autoreport script",
+    "description": "telegram autoreport script",
+    "depends": "python,python-pip",
+    "homepage": ""
+  },
+  {
+    "name": "sploitscan",
+    "version": "0.14.3",
+    "section": "recon",
+    "title": "Exploit Intelligence Gathering and Analysis Tool",
+    "description": "SploitScan automates the process of searching and analyzing exploit information from various sources. Provides comprehensive vulnerability intelligence and exploit database integration.",
+    "depends": "python, python-pip, pip-basic-depends",
+    "homepage": "https://github.com/xaitax/SploitScan"
   },
   {
     "name": "sqlmap",
@@ -180,6 +1134,24 @@
     "homepage": "https://sqlmap.org/"
   },
   {
+    "name": "storm-breaker",
+    "version": "1.0",
+    "section": "security",
+    "title": "Social Engineering Toolkit",
+    "description": "Advanced phishing tool with: - Multiple attack vectors - Credential harvesting - Automated payload generation",
+    "depends": "git, python, python-psutil, php",
+    "homepage": "https://github.com/ultrasecurity/Storm-Breaker"
+  },
+  {
+    "name": "subcat",
+    "version": "1.6.1",
+    "section": "recon",
+    "title": "Lightning-fast Passive Subdomain Discovery Tool",
+    "description": "subcat is a high-performance passive subdomain enumeration tool designed for security professionals and bug bounty hunters. Provides rapid discovery and categorization of subdomains using multiple data sources and intelligence gathering techniques.",
+    "depends": "python, python-pip",
+    "homepage": "https://github.com/duty1g/subcat"
+  },
+  {
     "name": "subfinder",
     "version": "2.17.0",
     "section": "recon",
@@ -189,6 +1161,87 @@
     "homepage": "https://github.com/projectdiscovery/subfinder"
   },
   {
+    "name": "subjack",
+    "version": "3.1.0",
+    "section": "security",
+    "title": "Subdomain Takeover tool written in Go",
+    "description": "Automated subdomain takeover detection featuring: - Multiple service provider support - Fingerprint-based detection - Concurrent scanning - Custom configuration support",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/haccer/subjack"
+  },
+  {
+    "name": "subzy",
+    "version": "1.2.1",
+    "section": "security",
+    "title": "Subdomain takeover vulnerability scanner",
+    "description": "Automated subdomain takeover detection featuring: - Multiple service provider support - Concurrent scanning - Custom fingerprint database - JSON output format",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/PentestPad/subzy"
+  },
+  {
+    "name": "takeover",
+    "version": "0.2",
+    "section": "security",
+    "title": "Subdomain takeover detection tool",
+    "description": "takeover is a subdomain takeover vulnerability scanner that detects if domains are vulnerable to takeover by checking for known unclaimed services and cloud providers.",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/edoardottt/takeover"
+  },
+  {
+    "name": "termsploit",
+    "version": "2.1.0",
+    "section": "security",
+    "title": "Pentesting framework for Termux",
+    "description": "Pentesting framework for Termux",
+    "depends": "python, python-pip, python-cryptography, golang, make, curl, tar, qpdf, dnsutils, whois",
+    "homepage": "https://github.com/Anon4You/termsploit-framework"
+  },
+  {
+    "name": "termux-ai",
+    "version": "4.0",
+    "section": "ai",
+    "title": "Interactive AI Assistant for Termux",
+    "description": "Your AI companion in Termux with support for 10+ AI providers, 50+ image generation models, and interactive command-line interface. Provides comprehensive AI capabilities directly within Termux terminal.",
+    "depends": "curl, gum, tgpt",
+    "homepage": "https://github.com/Anon4You/Termux-Ai"
+  },
+  {
+    "name": "the-theif",
+    "version": "2.1",
+    "section": "security",
+    "title": "A tool that can hijack cookies and transmit them to Telegram using the API.",
+    "description": "A tool that can hijack cookies and transmit them to Telegram using the API.",
+    "depends": "apksigner,apkeditor,python",
+    "homepage": ""
+  },
+  {
+    "name": "theharvester",
+    "version": "4.11.1",
+    "section": "recon",
+    "title": "E-mail, Subdomain, and Name Harvester",
+    "description": "theHarvester is a tool for gathering e-mails, subdomains, hosts, employee names, open ports and banners from different public sources like search engines, PGP key servers, and SHODAN database.",
+    "depends": "proot, tar, axel, nethunter-cli",
+    "homepage": "https://github.com/laramies/theHarvester"
+  },
+  {
+    "name": "thezoo",
+    "version": "0.60",
+    "section": "security",
+    "title": "A repository of live malware samples",
+    "description": "Malware analysis and research platform featuring: - Live malware samples - Research documentation - Analysis tools - Educational resources",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/ytisf/theZoo"
+  },
+  {
+    "name": "tookie-osint",
+    "version": "4.2.2.3",
+    "section": "recon",
+    "title": "OSINT tool for username search across platforms",
+    "description": "Tookie-OSINT is a reconnaissance tool that searches for usernames across hundreds of social media and online platforms. It supports multi-threading, proxy, and various output formats.",
+    "depends": "git, python, python-pip, termux-tools",
+    "homepage": "https://github.com/Alfredredbird/tookie-osint"
+  },
+  {
     "name": "trufflehog",
     "version": "3.100.1",
     "section": "security",
@@ -196,5 +1249,149 @@
     "description": "TruffleHog scans Git repositories, file systems, and other sources to detect accidentally exposed secrets, API keys, passwords, and other sensitive data using entropy analysis and regex patterns.",
     "depends": "curl, golang, tar, gzip",
     "homepage": "https://github.com/trufflesecurity/trufflehog"
+  },
+  {
+    "name": "ttt",
+    "version": "1.14.0",
+    "section": "editors",
+    "title": "Terminal-based code editor with syntax highlighting",
+    "description": "TTT (Terminal Text Tool) is a single-binary terminal editor with multi-cursor editing, file explorer, workspace search, Git integration, LSP support, themes, and Lua plugins. Termux Reaper builds it for every Termux architecture.",
+    "depends": "git, ripgrep, curl, tar, gzip",
+    "homepage": "https://github.com/termuxvoid/ttt-termux"
+  },
+  {
+    "name": "user-scanner",
+    "version": "1.5.2.6",
+    "section": "recon",
+    "title": "2-in-1 Email & Username OSINT suite",
+    "description": "Analyzes 205+ scan vectors (100+ email / 105+ username) for security research, investigations, and digital footprinting.",
+    "depends": "python, python-pip",
+    "homepage": "https://github.com/kaifcodec/user-scanner"
+  },
+  {
+    "name": "utim-cli",
+    "version": "2.6.7",
+    "section": "ai",
+    "title": "UTIM CLI — AI-powered unified terminal intelligence manager",
+    "description": "UTIM is a CLI tool that provides AI-assisted terminal workflows. This package installs the npm version via @emend-ai/utim.",
+    "depends": "python, npm",
+    "homepage": "https://github.com/emend-ai/utim"
+  },
+  {
+    "name": "vedic",
+    "version": "3.1.1",
+    "section": "devel",
+    "title": "World's first Sanskrit programming language",
+    "description": "World's first Sanskrit programming language",
+    "depends": "git, rust, clang, make, cmake",
+    "homepage": "https://github.com/vedic-lang/vedic"
+  },
+  {
+    "name": "venom",
+    "version": "1.0.3",
+    "section": "security",
+    "title": "An automated phishing tool for absolute beginners",
+    "description": "An automated phishing tool for absolute beginners",
+    "depends": "git,curl,php,openssh,nodejs,cloudflared",
+    "homepage": "https://github.com/Anon4You/venom/"
+  },
+  {
+    "name": "vulnx",
+    "version": "2.1.0",
+    "section": "recon",
+    "title": "Modern CLI for exploring vulnerability data with powerful search, filtering, and analysis capabilities.",
+    "description": "vulnx is a command-line tool for searching and analyzing vulnerability data (CVEs) using advanced filters like severity, vendor, product, CVSS score, KEV status, and PoC availability.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/projectdiscovery/vulnx"
+  },
+  {
+    "name": "wacli",
+    "version": "0.28.0",
+    "section": "social",
+    "title": "Command-line tool for WhatsApp chat management",
+    "description": "wacli is a CLI utility for interacting with WhatsApp chats, including exporting, searching, and analyzing chat histories.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://wacli.sh/"
+  },
+  {
+    "name": "waybackurls",
+    "version": "0.1.0",
+    "section": "recon",
+    "title": "Fetch known URLs from Wayback Machine archives",
+    "description": "Extract historical URLs from Wayback Machine with: - Domain-based URL discovery - Subdomain enumeration - Timestamp filtering - JSON output support",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/tomnomnom/waybackurls"
+  },
+  {
+    "name": "webinfo",
+    "version": "3.0",
+    "section": "recon",
+    "title": "Website information gathering",
+    "description": "Website information gathering",
+    "depends": "curl,openssl-tool,dnsutils,nmap,whois,traceroute",
+    "homepage": "https://github.com/Anon4You/webinfo/"
+  },
+  {
+    "name": "websploit",
+    "version": "4.0.5",
+    "section": "security",
+    "title": "Advanced MITM framework.",
+    "description": "Advanced MITM framework.",
+    "depends": "python, python-pip, git, python-numpy",
+    "homepage": "https://github.com/The404Hacking/websploit"
+  },
+  {
+    "name": "weeman",
+    "version": "1.7.1",
+    "section": "security",
+    "title": "HTTP server for phishing in python2",
+    "description": "HTTP server for phishing in python2",
+    "depends": "python2,git",
+    "homepage": "https://github.com/evait-security/weeman"
+  },
+  {
+    "name": "whatbreach",
+    "version": "0.3.0",
+    "section": "recon",
+    "title": "OSINT tool to discover email breaches",
+    "description": "WhatBreach simplifies discovering which breaches an email address has been found in. It can download databases, pastes, and search domains for further investigation.",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/Ekultek/WhatBreach"
+  },
+  {
+    "name": "whatsapp-cli",
+    "version": "1.3.3",
+    "section": "social",
+    "title": "Standalone CLI for WhatsApp using multidevice protocol",
+    "description": "whatsapp-cli provides a command-line interface for WhatsApp, outputting structured JSON for automation, AI integration, data analysis, and custom applications.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/vicentereig/whatsapp-cli"
+  },
+  {
+    "name": "xbomber",
+    "version": "2.0.0",
+    "section": "security",
+    "title": "A High-Performance SMS Bombing Tool for Educational Testing",
+    "description": "XBomber is a lightweight Python script designed to test the resilience of SMS gateways by sending a high volume of messages. It is optimized for the Termux environment on Android, providing a portable solution for security researchers and penetration testers.",
+    "depends": "git, python, curl",
+    "homepage": "https://github.com/Anon4You/XBomber"
+  },
+  {
+    "name": "zackattack",
+    "version": "0.1.1",
+    "section": "security",
+    "title": "NTLM authentication relaying toolkit",
+    "description": "ZackAttack is a toolset for relaying NTLM authentication, unveiled at DEF CON 20. Supports NTLMv2, custom rogue HTTP and SMB servers, relay to LDAP and Exchange Web Services, a SOCKS proxy, rule-based actions, and guided payloads to trigger auto-authentication. Note: the SMB (445) and HTTP (80) relay servers need root to bind privileged ports; the admin GUI and SOCKS proxy work without it.",
+    "depends": "git, ruby, libsqlite, pkg-config, build-essential",
+    "homepage": "https://github.com/urbanesec/ZackAttack"
+  },
+  {
+    "name": "zen-c",
+    "version": "1.0",
+    "section": "devel",
+    "title": "High-level Systems Programming Language compiling to C",
+    "description": "Zen-C is a modern systems programming language that compiles to human-readable GNU C/C11. Provides type inference, pattern matching, generics, traits, async/await, and manual memory management with RAII while maintaining 100% C ABI compatibility.",
+    "depends": "git, make, clang, llvm",
+    "homepage": "https://github.com/z-libs/Zen-C"
   }
 ]

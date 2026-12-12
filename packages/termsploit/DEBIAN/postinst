@@ -1,0 +1,48 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+VERSION="2.1.0"
+SHA256="298979da88188637e6e7db8f21c7ad0daf2c8050156b6a6c38a6ebdbab84752b"
+ROOT="$PREFIX/opt/termsploit"
+BUILD_DIR="$TMPDIR/termsploit-build"
+
+rm -rf "$BUILD_DIR"
+mkdir -p "$BUILD_DIR/src"
+cd "$BUILD_DIR"
+
+curl -fsSL -o src.tar.gz "https://github.com/Anon4You/termsploit-framework/archive/refs/tags/v${VERSION}.tar.gz"
+if ! printf '%s  %s\n' "$SHA256" "src.tar.gz" | sha256sum -c - >/dev/null; then
+    echo "checksum mismatch: src.tar.gz" >&2
+    rm -rf "$BUILD_DIR"
+    exit 1
+fi
+tar -xzf src.tar.gz -C src --strip-components=1
+cd src
+
+echo "Installing Python extras..."
+python -m pip install phonenumbers dnspython pypdf paramiko prompt_toolkit || \
+    echo "warning: some Python extras failed; core still works"
+
+if command -v go >/dev/null 2>&1; then
+    echo "Building Go tools..."
+    make build || echo "warning: Go build failed; Python fallbacks will be used"
+fi
+
+rm -rf "$ROOT"
+mkdir -p "$ROOT"
+cp -a . "$ROOT/"
+
+mkdir -p "$PREFIX/bin"
+cat > "$PREFIX/bin/tsfconsole" <<'EOF'
+#!/data/data/com.termux/files/usr/bin/bash
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+export TSF_ROOT="$PREFIX/opt/termsploit"
+export PYTHONPATH="$TSF_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m tsf "$@"
+EOF
+chmod 755 "$PREFIX/bin/tsfconsole"
+
+cd / && rm -rf "$BUILD_DIR"
+
+echo "termsploit ${VERSION} installed. Run 'tsfconsole'."
+exit 0

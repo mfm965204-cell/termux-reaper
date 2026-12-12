@@ -1,0 +1,11 @@
+Package: instaghost
+Version: 2.3.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-pillow, curl
+Section: social
+Priority: optional
+Homepage: https://github.com/Anon4You/InstaGhost
+Description: Advanced Instagram OSINT and intelligence tool
+ InstaGhost gathers Instagram profile data through instagrapi and ships
+ a CLI, an optional local web gateway, and a Telegram bot.

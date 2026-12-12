@@ -1,0 +1,12 @@
+Package: phonesploit-pro
+Version: 2.4
+Architecture: all
+Maintainer: Error
+Depends: curl, tar, python, python-pip, android-tools, nmap, which, scrcpy, file
+Recommends: metasploit-framework
+Section: security
+Priority: optional
+Homepage: https://github.com/AzeemIdrisi/PhoneSploit-Pro
+Description: Android hacking tool with ADB
+ Exploit Android devices via ADB with 20+ attack vectors.
+ Supports both USB and wireless ADB connections.

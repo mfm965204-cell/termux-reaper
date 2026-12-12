@@ -1,0 +1,50 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+VERSION="0.13.6"
+ARCH=$(uname -m)
+
+case "$ARCH" in
+    aarch64)
+        SHA256="c7347167c8496a386cebf36b34d4fa91484f3606ca243274074e27286a39056c"
+        TARGET="aarch64-linux-android"
+        ;;
+    armv7l|armv8l)
+        SHA256="69398530c5c303cd753602cd5b8a0a8ad28eec684c8e85f8aab39c267f0d90fc"
+        TARGET="armv7-linux-androideabi"
+        ;;
+    i686)
+        SHA256="84aaded67324c38b2dcc867b98c33abaf9ce116c599afcb94f46b237890fa6c7"
+        TARGET="i686-linux-android"
+        ;;
+    x86_64)
+        SHA256="be00aa8f4e8e0841a2a302f7e30eb675a1706ddcf550f49c9e328900b97a0c6a"
+        TARGET="x86_64-linux-android"
+        ;;
+    *)
+        echo "Unsupported architecture: $ARCH" >&2
+        exit 1
+        ;;
+esac
+
+DEST="$PREFIX/bin/laudacode"
+TMP_DIR="$TMPDIR/laudacode-build"
+ARCHIVE="laudacode-v${VERSION}-${TARGET}.tar.gz"
+
+rm -rf "$TMP_DIR" 2>/dev/null || true
+mkdir -p "$TMP_DIR"
+
+curl -fL --progress-bar --show-error -o "$TMP_DIR/$ARCHIVE" "https://github.com/Anon4You/Laudacode/releases/download/v${VERSION}/${ARCHIVE}"
+if ! printf '%s  %s\n' "$SHA256" "$TMP_DIR/$ARCHIVE" | sha256sum -c - >/dev/null; then
+    echo "checksum mismatch: $TMP_DIR/$ARCHIVE" >&2
+    rm -f "$TMP_DIR/$ARCHIVE"
+    exit 1
+fi
+tar -xzf "$TMP_DIR/$ARCHIVE" -C "$TMP_DIR"
+
+install -Dm755 "$TMP_DIR/laudacode" "$DEST"
+
+cd / && rm -rf "$TMP_DIR"
+
+echo "laudacode installed. Run 'laudacode'"
+exit 0

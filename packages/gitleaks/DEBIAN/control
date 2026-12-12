@@ -1,0 +1,11 @@
+Package: gitleaks
+Version: 8.30.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: security
+Priority: optional
+Homepage: https://github.com/gitleaks/gitleaks
+Description: Detect hard-coded secrets and sensitive data in Git repositories
+ Gitleaks is a SAST tool for detecting and preventing hardcoded secrets
+ like passwords, API keys, and tokens in Git repositories.

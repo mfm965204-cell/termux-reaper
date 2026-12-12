@@ -1,0 +1,16 @@
+Package: flutter
+Version: 3.51.0-0.2.pre
+Architecture: all
+Maintainer: Error
+Pre-Depends: x11-repo
+Depends: git, axel, which
+Recommends: android-sdk
+Section: devel
+Priority: optional
+Homepage: https://github.com/termuxvoid/flutter-termux
+Description: Google's UI toolkit for building native apps
+ Cross-platform app development with:
+ - Hot reload development
+ - Native ARM64/x86_64 performance
+ - Material/Cupertino widgets
+ - Android/iOS/Linux support

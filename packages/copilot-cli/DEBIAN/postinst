@@ -1,0 +1,67 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+PREFIX=${PREFIX:-/data/data/com.termux/files/usr}
+VERSION="1.0.124"
+ARCH=$(uname -m)
+case "$ARCH" in
+    aarch64)
+        SHA256="907e281424fec5e6cf892a814aef4389a997cf329a36252aed2e7accc4ff0c4a"
+        TARFILE="copilot-linux-arm64.tar.gz"
+        LD_SO="ld-linux-aarch64.so.1"
+        ;;
+    x86_64)
+        SHA256="144d5c25764c14ee4b43ce821da5078952e126be15bcdc5ccb67d13f04a2e080"
+        TARFILE="copilot-linux-x64.tar.gz"
+        LD_SO="ld-linux-x86-64.so.2"
+        ;;
+    *)
+        echo "Unsupported architecture: $ARCH" >&2
+        exit 1
+        ;;
+esac
+DOWNLOAD_URL="https://github.com/github/copilot-cli/releases/download/v${VERSION}/${TARFILE}"
+
+SHARE_DIR="$PREFIX/share/copilot-cli"
+BIN_DIR="$PREFIX/bin"
+LOADER="$PREFIX/glibc/lib/$LD_SO"
+REAL_BIN="$SHARE_DIR/copilot-cli.real"
+LIB_PATH="$PREFIX/glibc/lib"
+
+# Create directories
+mkdir -p "$SHARE_DIR" "$BIN_DIR"
+
+# Download and extract
+echo "Downloading copilot-cli ${VERSION}..."
+curl -fL --progress-bar --show-error -o "$TMPDIR/copilot-cli.tar.gz" "$DOWNLOAD_URL"
+if ! printf '%s  %s\n' "$SHA256" "$TMPDIR/copilot-cli.tar.gz" | sha256sum -c - >/dev/null; then
+    echo "checksum mismatch: $TMPDIR/copilot-cli.tar.gz" >&2
+    rm -f "$TMPDIR/copilot-cli.tar.gz"
+    exit 1
+fi
+tar -xzf "$TMPDIR/copilot-cli.tar.gz" -C "$SHARE_DIR"
+rm -f "$TMPDIR/copilot-cli.tar.gz"
+if [ ! -f "$SHARE_DIR/copilot" ]; then
+    echo "Error: copilot binary not found after extraction." >&2
+    exit 1
+fi
+mv "$SHARE_DIR/copilot" "$REAL_BIN"
+chmod +x "$REAL_BIN"
+
+# Patch the interpreter/rpath so the CLI can re-exec itself directly. Running
+# through ld.so makes process.execPath the loader, which breaks self-spawn.
+patchelf --set-interpreter "$LOADER" --set-rpath "$LIB_PATH" "$REAL_BIN"
+
+cat > "$BIN_DIR/copilot" << EOF
+#!/data/data/com.termux/files/usr/bin/bash
+unset LD_PRELOAD LD_LIBRARY_PATH
+export COPILOT_AUTO_UPDATE=false
+export GODEBUG=netdns=cgo
+export SSL_CERT_FILE="$PREFIX/etc/tls/cert.pem"
+exec "$REAL_BIN" "\$@"
+EOF
+chmod +x "$BIN_DIR/copilot"
+
+echo "copilot $VERSION installed successfully."
+echo "Run 'copilot' or 'gh copilot' to start."
+exit 0

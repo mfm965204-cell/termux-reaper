@@ -1,0 +1,10 @@
+Package: ghidra
+Version: 12.2
+Architecture: all
+Maintainer: Error
+Depends: openjdk-21, unzip, python,wget
+Section: security
+Priority: optional
+Homepage: https://ghidra-sre.org/
+Description: NSA Reverse Engineering Framework
+ Advanced disassembly toolkit with GUI/CLI modes.

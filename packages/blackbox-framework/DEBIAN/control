@@ -1,0 +1,11 @@
+Package: blackbox-framework
+Version: 2.0
+Architecture: all
+Maintainer: Error
+Depends: python2
+Section: security
+Priority: optional
+Homepage: https://github.com/jothatron/blackbox
+Description: A Python-based network analysis and exploitation toolkit
+ Blackbox is a modular security tool for network scanning, exploitation,
+ and post-exploitation. It requires Python 2 and supports multiple attack vectors.

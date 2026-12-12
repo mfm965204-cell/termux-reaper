@@ -1,0 +1,9 @@
+Package: termsploit
+Version: 2.1.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-cryptography, golang, make, curl, tar, qpdf, dnsutils, whois
+Installed-Size: 1
+Section: security
+Homepage: https://github.com/Anon4You/termsploit-framework
+Description: Pentesting framework for Termux

@@ -1,0 +1,14 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+pip install --extra-index-url https://termux-user-repository.github.io/pypi/ --prefer-binary --no-binary curl_cffi curl_cffi --force-reinstall
+pip install --extra-index-url https://termux-user-repository.github.io/pypi/ --prefer-binary maigret==0.6.7
+
+echo "maigret installed successfully."
+echo ""
+echo "Usage examples:"
+echo "  maigret username"
+echo "  maigret username -o json"
+echo "  maigret username -a  # Show all results"
+echo "  maigret username --recursive  # Follow found accounts"
+exit 0

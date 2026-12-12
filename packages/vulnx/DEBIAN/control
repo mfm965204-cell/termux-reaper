@@ -1,0 +1,12 @@
+Package: vulnx
+Version: 2.1.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/projectdiscovery/vulnx
+Description: Modern CLI for exploring vulnerability data with powerful search, filtering, and analysis capabilities.
+ vulnx is a command-line tool for searching and analyzing vulnerability data
+ (CVEs) using advanced filters like severity, vendor, product, CVSS score,
+ KEV status, and PoC availability.

@@ -1,0 +1,8 @@
+Package: instajack
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: python,python-pip
+Installed-Size: 1
+Section: social
+Description: Instagram old account jacker
