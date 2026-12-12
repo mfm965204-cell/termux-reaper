@@ -1,0 +1,40 @@
+name: Refresh package list JSON
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'packages/**'
+      - 'scripts/gen-packages-json.py'
+      - '.github/workflows/packages-json.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate assets/packages.json
+        run: python3 scripts/gen-packages-json.py
+
+      - name: Commit if it changed
+        run: |
+          git config user.name "Error"
+          git config user.email "ebsnl070@gmail.com"
+          git add assets/packages.json
+          if git diff --cached --quiet; then
+            echo "packages.json already up to date"
+          else
+            git commit -m "chore: refresh assets/packages.json"
+            git push
+          fi

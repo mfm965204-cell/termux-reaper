@@ -1,0 +1,20 @@
+[
+  {
+    "name": "antigravity-cli",
+    "version": "1.5.27-1",
+    "section": "ai",
+    "title": "AI‑powered coding assistant (glibc wrapper for Termux)",
+    "description": "Antigravity CLI provides real‑time code suggestions. This package downloads the official Linux ARM64 or x86_64 binary, applies memory patches on ARM64, and runs it inside the Termux glibc environment.",
+    "depends": "curl, clang, python, glibc",
+    "homepage": "https://antigravity.google/"
+  },
+  {
+    "name": "blutter",
+    "version": "1.0",
+    "section": "android",
+    "title": "Flutter/Dart Binary Analysis and Reverse Engineering",
+    "description": "blutter is a tool for analyzing and reverse engineering Flutter/Dart binaries. Provides capabilities for extracting information and analyzing compiled Flutter applications.",
+    "depends": "git, python, python-pip, cmake, ninja, build-essential, pkg-config, libicu, capstone, fmt, radare2",
+    "homepage": "https://github.com/dedshit/blutter-termux"
+  }
+]
