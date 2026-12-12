@@ -6,7 +6,7 @@ Version: 1
 Architectures: all
 Description: termuxreaper repository
 Suite: termuxreaper
-Date: Sat, 12 Dec 2026 13:10:50 UTC
+Date: Sat, 12 Dec 2026 13:11:13 UTC
 Components: main
 MD5Sum:
  df77366bc8250ff74cee917eecd08242 1727 main/binary-all/Packages
@@ -30,15 +30,15 @@ SHA512:
  cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e 0 main/Contents-all
 -----BEGIN PGP SIGNATURE-----
 
-iQGzBAEBCAAdFiEEcabr3qEBFadFfO1RQ1FE80inWtcFAmsdR9sACgkQQ1FE80in
-Wtc2OgwAkAq8HsJyPNLeP2qyXqn2CHgdGwUkvkoGMP7EQwC2s1d8Vc/BjWVWLKrO
-FMA10TfZbFg2lxhNtaw2fDQ9jS4siljqcxNtLQPUW8WUUzdrdWxbqBT5MocgBsQH
-jt4R30nL79rEvNllvkVVBVTmKh+aXW5dyMQswci2ei+IfTzBoVjcLLjTHoNN12Gt
-cDtMuX+WTFEpSS53yYIu1R/X7tzeH45/z4tGN0RZjN8kjhssrdp6Pj6GL9mkxhbO
-E7JQpTqu5taMdS4r3rpJ0He3noaVI/fkMQ7rqinLyvFZHHbaqTRuuHIKeM5h1U2N
-pXAYJV7zRtDqs1tSjzo7ARq0dMS30seaxO+i01GDI1V0fafxFYPLUhExQzd62nRL
-2ZKpDwiZzfIc/ULP7keXYXl0/LpnplEa035yIO5z+SNPAy53tAlDxFjPa8p4I7mS
-mw6lxM4x4NxMUUIfaQLrgVPaCac5DbIXuf/uXpZU9+fL/N0y4U+zOAmOkaWKIfPC
-fkUSyria
-=FXY9
+iQGzBAEBCAAdFiEEcabr3qEBFadFfO1RQ1FE80inWtcFAmsdR/EACgkQQ1FE80in
+WtdzXgv9HRzquly5Fi3UAHfqJbiHkNPvFKZNk6pW7jJeITubIs3uqapGFRqCluVr
+t1NPzUMdLDXjs10wUC4Arv/MyVYAWVutTUmsDFvq6sShyWr1YDnQub9dwFtexPBM
+2qKsUyKkr68KjuHLjurXi15sPAGf6XDBhn0Tbg9+MNXXizKuB7lsbqpiVIkviyJY
+NuotOym3k8KE+AiwwwDV3w0h2n9Me8NeiuXGD9i0DHTckTKVuO2ZE1ytPmH1gUUd
+XqmZccsXnNdh1K779iXBrk26amK+Ls99u03pM0KUWn3qVCRoWmfa5ksuyUK/8Snl
+Qj47sfmNPRi5+O5xZQvXeCtNiChareOlHk5/KqUOCVL9Or2xH/wGzOD/77IDvfbt
+/7o66FY+NlISUUGzp0oOIAobLvLiWaGle5tcJFFjsxeAmPlGrnCQovFP6Cv3SVF4
+tSH0xcZeUO0OAE+33s9KPCqL03APnmKs2Jodiw2LmPhbua2GywJA6WcvTykzm2tf
+wIkVLZsn
+=RLDn
 -----END PGP SIGNATURE-----
