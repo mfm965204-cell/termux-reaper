@@ -58,7 +58,7 @@
 curl -fsSL https://github.com/mfm965204-cell/termux-reaper/raw/main/install.sh | bash
 ```
 
-The installer adds the signed APT source and GPG key, refreshes the package lists, enables the X11 and glibc repositories used by some tools, and installs **tvpkg** (`tvp`), the Termux Reaper package manager.
+The installer adds the signed APT source and GPG key, refreshes the package lists, enables the X11 and glibc repositories used by some tools.
 
 > [!WARNING]
 > Piping a remote script to `bash` executes it immediately. If you want to inspect it first, review [`install.sh`](https://github.com/mfm965204-cell/termux-reaper/blob/main/install.sh) before running it.
@@ -87,7 +87,6 @@ pkg update && pkg upgrade
 | Search the catalog | `pkg search <term>` |
 | Install a tool | `pkg install <tool-name>` |
 | Remove a tool | `pkg uninstall <tool-name>` |
-| Open the Termux Reaper TUI | `tvpkg` or `tvp` |
 
 **tvpkg** is an interactive terminal UI for browsing, installing, and removing Termux Reaper packages. The standard `pkg` commands remain fully supported.
 
