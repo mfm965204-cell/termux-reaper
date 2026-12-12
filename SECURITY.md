@@ -14,7 +14,7 @@ Some packages are dual-use security tools. Use them only on devices, accounts, a
 
 ## Report a Security Issue
 
-Report sensitive issues through [GitHub Issues](https://github.com/termuxreaper/repo/issues) or the repository's private security advisory page. No response time is guaranteed.
+Report sensitive issues through [GitHub Issues](https://github.com/mfm965204-cell/termux-reaper/issues) or the repository's private security advisory page. No response time is guaranteed.
 
 ## Legal
 

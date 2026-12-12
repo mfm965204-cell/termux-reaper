@@ -1,19 +1,19 @@
 <div align="center">
-  <a href="https://github.com/termuxreaper/repo">
+  <a href="https://github.com/mfm965204-cell/termux-reaper">
     <img alt="Termux Reaper" height="170" src="img/termuxreaper_logo.png">
     <h1>Termux Reaper APT Repository</h1>
   </a>
   <p><b>An independent third-party Termux software repository for Android, AI, and reverse-engineering tools</b></p>
 
   <div>
-    <a href="https://github.com/termuxreaper/repo/stargazers">
-      <img src="https://img.shields.io/github/stars/termuxreaper/repo?style=for-the-badge&logo=github&color=ffd700&labelColor=0d1117" alt="GitHub Stars">
+    <a href="https://github.com/mfm965204-cell/termux-reaper/stargazers">
+      <img src="https://img.shields.io/github/stars/mfm965204-cell/termux-reaper?style=for-the-badge&logo=github&color=ffd700&labelColor=0d1117" alt="GitHub Stars">
     </a>
-    <a href="https://github.com/termuxreaper/repo/blob/main/LICENSE">
+    <a href="https://github.com/mfm965204-cell/termux-reaper/blob/main/LICENSE">
       <img src="https://img.shields.io/badge/License-BSD_3--Clause-blue?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License">
     </a>
-    <a href="https://github.com/termuxreaper/repo/issues">
-      <img src="https://img.shields.io/github/issues/termuxreaper/repo?style=for-the-badge&logo=github&color=orange&labelColor=0d1117" alt="GitHub Issues">
+    <a href="https://github.com/mfm965204-cell/termux-reaper/issues">
+      <img src="https://img.shields.io/github/issues/mfm965204-cell/termux-reaper?style=for-the-badge&logo=github&color=orange&labelColor=0d1117" alt="GitHub Issues">
     </a>
   </div>
 </div>
@@ -27,7 +27,7 @@
 > [!IMPORTANT]
 > This is a community project, not an official Termux repository. Packages are maintained on a best-effort basis. Review what a package does before installing it.
 >
-> Do not report Termux Reaper package issues to the official Termux project. They do not maintain this repository, so the report will not reach the right maintainers and only wastes everyone's time. Use [GitHub Issues](https://github.com/termuxreaper/repo/issues) instead.
+> Do not report Termux Reaper package issues to the official Termux project. They do not maintain this repository, so the report will not reach the right maintainers and only wastes everyone's time. Use [GitHub Issues](https://github.com/mfm965204-cell/termux-reaper/issues) instead.
 
 ## Contents
 
@@ -55,13 +55,13 @@
 ### 1. Add the repository
 
 ```bash
-curl -fsSL https://github.com/termuxreaper/repo/raw/main/install.sh | bash
+curl -fsSL https://github.com/mfm965204-cell/termux-reaper/raw/main/install.sh | bash
 ```
 
 The installer adds the signed APT source and GPG key, refreshes the package lists, enables the X11 and glibc repositories used by some tools, and installs **tvpkg** (`tvp`), the Termux Reaper package manager.
 
 > [!WARNING]
-> Piping a remote script to `bash` executes it immediately. If you want to inspect it first, review [`install.sh`](https://github.com/termuxreaper/repo/blob/main/install.sh) before running it.
+> Piping a remote script to `bash` executes it immediately. If you want to inspect it first, review [`install.sh`](https://github.com/mfm965204-cell/termux-reaper/blob/main/install.sh) before running it.
 
 ### 2. Install a tool
 
@@ -94,7 +94,7 @@ pkg update && pkg upgrade
 ### Remove the repository
 
 ```bash
-curl -fsSL https://github.com/termuxreaper/repo/raw/main/uninstall.sh | bash
+curl -fsSL https://github.com/mfm965204-cell/termux-reaper/raw/main/uninstall.sh | bash
 ```
 
 This removes the Termux Reaper APT source and signing key. Packages you have already installed are left untouched.
@@ -149,7 +149,7 @@ Some packages are dual-use security tools. Use them only on devices, accounts, a
 - **Is this repository safe?** No package is guaranteed safe. Read the package script and upstream source, and test unfamiliar tools in isolation.
 - **Is it legal to use these tools?** Only for authorized security research and testing. Unauthorized access or interception is illegal.
 - **How often are packages updated?** As upstream releases are verified and issues are handled; there is no fixed schedule. Security-relevant fixes are prioritized.
-- **Can I request a new tool?** Yes. Open an issue on [GitHub](https://github.com/termuxreaper/repo/issues).
+- **Can I request a new tool?** Yes. Open an issue on [GitHub](https://github.com/mfm965204-cell/termux-reaper/issues).
 - **Does this replace the official Termux repositories?** No. It is an additional source for tools that are not available upstream.
 - **Does it work on the Play Store version of Termux?** No. Install Termux from F-Droid or GitHub.
 
@@ -165,14 +165,13 @@ Some packages are dual-use security tools. Use them only on devices, accounts, a
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
-- **Tool requests and bug reports:** [GitHub Issues](https://github.com/termuxreaper/repo/issues).
-- **Package changes:** keep the APT definition in this repository and the matching PKGBUILD in [pacman-repo](https://github.com/termuxreaper/pacman-repo) in sync.
+- **Tool requests and bug reports:** [GitHub Issues](https://github.com/mfm965204-cell/termux-reaper/issues).
 - **Security reports:** follow [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
 ## Support
 
-- GitHub: [termuxreaper/repo](https://github.com/termuxreaper/repo)
-- Issues: [github.com/termuxreaper/repo/issues](https://github.com/termuxreaper/repo/issues)
+- GitHub: [mfm965204-cell/termux-reaper](https://github.com/mfm965204-cell/termux-reaper)
+- Issues: [github.com/mfm965204-cell/termux-reaper/issues](https://github.com/mfm965204-cell/termux-reaper/issues)
 
 ## License
 

@@ -123,9 +123,9 @@ check_install_x11_repo
 check_glibc_repo
 
 run_command "Creating repository directory" "mkdir -p \$PREFIX/etc/apt/sources.list.d"
-run_command "Adding Termux Reaper repository" "echo 'deb [arch=all] https://termuxreaper.github.io/repo termuxreaper main' > \$PREFIX/etc/apt/sources.list.d/termuxreaper.list"
+run_command "Adding Termux Reaper repository" "echo 'deb [arch=all] https://mfm965204-cell.github.io/termux-reaper termuxreaper main' > \$PREFIX/etc/apt/sources.list.d/termuxreaper.list"
 
-run_command "Downloading GPG key" "curl -sL https://github.com/termuxreaper/repo/raw/main/assets/termuxreaper.gpg -o \$PREFIX/etc/apt/trusted.gpg.d/termuxreaper.gpg"
+run_command "Downloading GPG key" "curl -sL https://github.com/mfm965204-cell/termux-reaper/raw/main/assets/termuxreaper.gpg -o \$PREFIX/etc/apt/trusted.gpg.d/termuxreaper.gpg"
 
 run_command "Updating package repositories" "apt update -y"
 
