@@ -109,18 +109,32 @@ The full, always-current list is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 
 ### Packages
 
-| Tool | Package | Category | Description |
-| :--- | :--- | :--- | :--- |
-| **Antigravity CLI** | `antigravity-cli` | AI | AI-powered coding assistant (glibc wrapper for Termux). |
-| **Blutter** | `blutter` | Android / reverse engineering | Flutter/Dart binary analysis and reverse engineering. |
+AI tools may require accounts or API keys, may send data to third-party providers, and can produce incorrect output. Review generated code before running it. The full list with versions lives in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 
-### AI tools
-
-AI tools may require accounts or API keys, may send data to third-party providers, and can produce incorrect output. Review generated code before running it.
-
-| Package | Description |
-| :--- | :--- |
-| **antigravity-cli** | Antigravity CLI - AI coding assistant (glibc wrapper for Termux) |
+| Package | Category | Description |
+| :--- | :--- | :--- |
+| `antigravity-cli` | AI Tools | AI‑powered coding assistant (glibc wrapper for Termux) |
+| `android-cmake` | Android | Custom CMake 4.1.2 and Ninja for Termux (aarch64 and x86_64) |
+| `android-ndk` | Android | Android NDK r30 for Termux (aarch64 and x86_64) |
+| `blutter` | Android | Flutter/Dart Binary Analysis and Reverse Engineering |
+| `error-dex2c` | Android | Dalvik bytecode to native C++ converter (dex2c) |
+| `jadart` | Android | Flutter APK decompiler for Termux |
+| `ffuf` | Web Security | Fast web fuzzer written in Go |
+| `gobuster` | Web Security | Directory/file & DNS busting tool written in Go |
+| `nikto` | Web Security | Comprehensive web server scanner |
+| `nuclei` | Web Security | Fast and customizable vulnerability scanner |
+| `sqlmap` | Web Security | Automatic SQL Injection and Database Takeover Tool |
+| `dnsx` | Reconnaissance | Fast DNS toolkit for reconnaissance |
+| `gau` | Reconnaissance | Fetch known URLs from AlienVault OTX, Wayback Machine, Common Crawl |
+| `gowitness` | Reconnaissance | Web screenshot utility using headless Chrome |
+| `httpx` | Reconnaissance | Fast and Multi-Purpose HTTP Toolkit by ProjectDiscovery |
+| `katana` | Reconnaissance | Fast, passive and active web crawler |
+| `sherlock` | Reconnaissance | Hunt down social media accounts by username |
+| `subfinder` | Reconnaissance | Fast passive subdomain enumeration tool |
+| `naabu` | Networking | Fast port scanner written in Go |
+| `trufflehog` | Secrets & Code Security | Find leaked credentials and secrets in code and data |
+| `5luser` | Social & OSINT | get unlimited 5 letters instagram unused usernames |
+| `cloudflare-gui` | Tunnels | Stylish GUI for Cloudflare Tunnels |
 
 ## How packages work
 

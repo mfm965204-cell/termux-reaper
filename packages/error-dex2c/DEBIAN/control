@@ -1,0 +1,12 @@
+Package: error-dex2c
+Version: 1.0.2
+Architecture: all
+Maintainer: Error
+Depends: openjdk-17, cmake, ninja, android-ndk
+Section: android
+Priority: optional
+Description: Dalvik bytecode to native C++ converter (dex2c)
+ error-dex2c converts selected Dalvik methods of an Android APK into
+ native JNI C++ code, replaces their DEX bodies with native stubs, then
+ repacks and signs the APK. Ships the CLI jar plus the error-dex2c
+ wrapper. Requires Java 17, the Android NDK and cmake.

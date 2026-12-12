@@ -1,5 +1,32 @@
 [
   {
+    "name": "5luser",
+    "version": "1.0",
+    "section": "social",
+    "title": "get unlimited 5 letters instagram unused usernames",
+    "description": "get unlimited 5 letters instagram unused usernames",
+    "depends": "git, python, python-pip",
+    "homepage": "https://github.com/Anon4You/5LUser"
+  },
+  {
+    "name": "android-cmake",
+    "version": "4.1.2-1",
+    "section": "android",
+    "title": "Custom CMake 4.1.2 and Ninja for Termux (aarch64 and x86_64)",
+    "description": "Custom-built CMake and Ninja for Android SDK/NDK builds. Downloads the matching Termux build and extracts it to $PREFIX/opt/android-cmake/4.1.2.",
+    "depends": "axel, xz-utils, ca-certificates",
+    "homepage": "https://github.com/HomuHomu833/cmake-custom"
+  },
+  {
+    "name": "android-ndk",
+    "version": "30.0.16248370",
+    "section": "android",
+    "title": "Android NDK r30 for Termux (aarch64 and x86_64)",
+    "description": "Custom-built Android NDK r30 with LLVM and ndk-build. Downloads the matching Termux build and extracts it to $PREFIX/opt/android-ndk.",
+    "depends": "axel, xz-utils, ca-certificates",
+    "homepage": "https://github.com/HomuHomu833/android-ndk-custom"
+  },
+  {
     "name": "antigravity-cli",
     "version": "1.5.27-1",
     "section": "ai",
@@ -16,5 +43,158 @@
     "description": "blutter is a tool for analyzing and reverse engineering Flutter/Dart binaries. Provides capabilities for extracting information and analyzing compiled Flutter applications.",
     "depends": "git, python, python-pip, cmake, ninja, build-essential, pkg-config, libicu, capstone, fmt, radare2",
     "homepage": "https://github.com/dedshit/blutter-termux"
+  },
+  {
+    "name": "cloudflare-gui",
+    "version": "1.0",
+    "section": "tunnel",
+    "title": "Stylish GUI for Cloudflare Tunnels",
+    "description": "Graphical interface for creating and managing Cloudflare tunnels. Features one-click tunnel creation with automatic URL copying.",
+    "depends": "cloudflared, python, python-pip, python-tkinter",
+    "homepage": "https://github.com/Keyaru-code/Cloudflare-GUI"
+  },
+  {
+    "name": "dnsx",
+    "version": "1.3.1",
+    "section": "recon",
+    "title": "Fast DNS toolkit for reconnaissance",
+    "description": "High-performance DNS utility featuring: - DNS resolution and enumeration - Multiple query types (A, AAAA, CNAME, etc.) - Wildcard detection - Mass DNS lookups",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/projectdiscovery/dnsx"
+  },
+  {
+    "name": "error-dex2c",
+    "version": "1.0.2",
+    "section": "android",
+    "title": "Dalvik bytecode to native C++ converter (dex2c)",
+    "description": "error-dex2c converts selected Dalvik methods of an Android APK into native JNI C++ code, replaces their DEX bodies with native stubs, then repacks and signs the APK. Ships the CLI jar plus the error-dex2c wrapper. Requires Java 17, the Android NDK and cmake.",
+    "depends": "openjdk-17, cmake, ninja, android-ndk",
+    "homepage": ""
+  },
+  {
+    "name": "ffuf",
+    "version": "2.3.0",
+    "section": "web",
+    "title": "Fast web fuzzer written in Go",
+    "description": "ffuf is a fast web fuzzer that allows flexible and efficient directory and parameter brute‑forcing with various input methods.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/ffuf/ffuf"
+  },
+  {
+    "name": "gau",
+    "version": "2.2.4",
+    "section": "recon",
+    "title": "Fetch known URLs from AlienVault OTX, Wayback Machine, Common Crawl",
+    "description": "gau (getallurls) fetches known URLs from AlienVault's Open Threat Exchange, the Wayback Machine, Common Crawl and URLScan for any given domain. Inspired by Tomnomnom's waybackurls.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/lc/gau"
+  },
+  {
+    "name": "gobuster",
+    "version": "3.8.2",
+    "section": "web",
+    "title": "Directory/file & DNS busting tool written in Go",
+    "description": "Fast directory and file brute-forcing tool featuring: - Multiple busting modes (dir, dns, vhost) - Concurrent threading - Multiple extension support - Output formatting",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/OJ/gobuster"
+  },
+  {
+    "name": "gowitness",
+    "version": "3.2.2",
+    "section": "recon",
+    "title": "Web screenshot utility using headless Chrome",
+    "description": "gowitness is a web screenshot tool that captures screenshots of websites using headless Chrome, with support for multiple input formats and output options.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/sensepost/gowitness"
+  },
+  {
+    "name": "httpx",
+    "version": "1.13.1",
+    "section": "recon",
+    "title": "Fast and Multi-Purpose HTTP Toolkit by ProjectDiscovery",
+    "description": "httpx is a lightning-fast HTTP client that allows running multiple probes using retryablehttp library. It is designed for security professionals to efficiently analyze web assets with various checks and validations. Features: - Multiple protocol support (HTTP/HTTPS) - Customizable probes and filters - Fast and reliable HTTP client - Title and technology detection - Integration with ProjectDiscovery workflow",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://docs.projectdiscovery.io/tools/httpx"
+  },
+  {
+    "name": "jadart",
+    "version": "1.4.0",
+    "section": "android",
+    "title": "Flutter APK decompiler for Termux",
+    "description": "Jadart parses Flutter/Dart AOT snapshots and recovers the class tree, pseudo-Dart method bodies, string pool, and virtual-call names from a stripped libapp.so.",
+    "depends": "python, python-pip, python-capstone, curl, tar",
+    "homepage": "https://github.com/IR0NBYTE/Jadart"
+  },
+  {
+    "name": "katana",
+    "version": "1.9.0",
+    "section": "recon",
+    "title": "Fast, passive and active web crawler",
+    "description": "katana is a next-generation crawling and spidering framework designed for speed and efficiency. It supports standard and headless crawling, form filling, and JavaScript rendering.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/projectdiscovery/katana"
+  },
+  {
+    "name": "naabu",
+    "version": "2.8.0",
+    "section": "net",
+    "title": "Fast port scanner written in Go",
+    "description": "naabu is a fast port scanner designed for reconnaissance and network enumeration. It supports SYN, CONNECT, and UDP scans with high performance and low resource usage.",
+    "depends": "curl, golang, tar, gzip, libcap",
+    "homepage": "https://github.com/projectdiscovery/naabu"
+  },
+  {
+    "name": "nikto",
+    "version": "2.6.1",
+    "section": "web",
+    "title": "Comprehensive web server scanner",
+    "description": "Nikto performs comprehensive tests against web servers for dangerous files, outdated servers, and vulnerabilities. Supports SSL, proxies, and multiple IDS evasion techniques.",
+    "depends": "perl, git, openssl, openssl-tool, clang, make, cmake, curl, pkg-config",
+    "homepage": "https://github.com/sullo/nikto"
+  },
+  {
+    "name": "nuclei",
+    "version": "3.11.1",
+    "section": "web",
+    "title": "Fast and customizable vulnerability scanner",
+    "description": "nuclei is used to send requests across targets based on a template leading to zero false positives and providing fast scanning for known paths. It is built with simplicity in mind.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://nuclei.projectdiscovery.io/"
+  },
+  {
+    "name": "sherlock",
+    "version": "0.16.2",
+    "section": "recon",
+    "title": "Hunt down social media accounts by username",
+    "description": "Sherlock is a tool for finding usernames across social networks. Useful for OSINT investigations and social media reconnaissance.",
+    "depends": "python, python-pip, python-numpy, python-pandas",
+    "homepage": "https://sherlockproject.xyz"
+  },
+  {
+    "name": "sqlmap",
+    "version": "1.10.11",
+    "section": "web",
+    "title": "Automatic SQL Injection and Database Takeover Tool",
+    "description": "sqlmap is an open source penetration testing tool that automates the process of detecting and exploiting SQL injection flaws and taking over of database servers. It comes with a powerful detection engine, many niche features for the ultimate penetration tester, and a broad range of switches including database fingerprinting, data fetching, accessing underlying file system, and executing commands on the operating system via out-of-band connections. Features: - Full support for multiple database systems - Six SQL injection techniques - Database and OS fingerprinting - Data extraction and file system access - Command execution and out-of-band connections",
+    "depends": "python, python-pip",
+    "homepage": "https://sqlmap.org/"
+  },
+  {
+    "name": "subfinder",
+    "version": "2.17.0",
+    "section": "recon",
+    "title": "Fast passive subdomain enumeration tool",
+    "description": "Subfinder is a subdomain discovery tool that uses passive sources (certificate transparency, DNS data, search engines, etc.) to find valid subdomains for a target domain.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/projectdiscovery/subfinder"
+  },
+  {
+    "name": "trufflehog",
+    "version": "3.100.1",
+    "section": "security",
+    "title": "Find leaked credentials and secrets in code and data",
+    "description": "TruffleHog scans Git repositories, file systems, and other sources to detect accidentally exposed secrets, API keys, passwords, and other sensitive data using entropy analysis and regex patterns.",
+    "depends": "curl, golang, tar, gzip",
+    "homepage": "https://github.com/trufflesecurity/trufflehog"
   }
 ]

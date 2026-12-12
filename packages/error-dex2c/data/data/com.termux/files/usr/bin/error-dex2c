@@ -1,0 +1,10 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+PREFIX=${PREFIX:-/data/data/com.termux/files/usr}
+JAR="$PREFIX/share/error-dex2c/error-dex2c.jar"
+
+[ -f "$JAR" ] || { echo "error-dex2c: $JAR not found. Reinstall the package." >&2; exit 1; }
+command -v java >/dev/null 2>&1 || { echo "error-dex2c: java not found. Run: pkg install openjdk-17" >&2; exit 1; }
+
+exec java -jar "$JAR" "$@"

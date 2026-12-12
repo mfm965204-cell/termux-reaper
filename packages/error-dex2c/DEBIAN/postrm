@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+PREFIX=${PREFIX:-/data/data/com.termux/files/usr}
+rm -rf "$PREFIX/share/error-dex2c"
+rm -f "$PREFIX/bin/error-dex2c"
+echo "error-dex2c removed"
+exit 0

@@ -1,0 +1,26 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+VERSION="1.9.0"
+BUILD_DIR="$TMPDIR/katana-build"
+
+rm -rf "$BUILD_DIR"
+mkdir -p "$BUILD_DIR"
+cd "$BUILD_DIR"
+
+curl -fsSL -o src.tar.gz "https://github.com/projectdiscovery/katana/archive/refs/tags/v${VERSION}.tar.gz"
+SHA256="d5b3d4f6facb1f6c0e888f031d46ac0d383d42906e1bcdbeb3305fca1695a405"
+if ! printf '%s  %s\n' "$SHA256" "src.tar.gz" | sha256sum -c - >/dev/null; then
+    echo "checksum mismatch: src.tar.gz" >&2
+    rm -f "src.tar.gz"
+    exit 1
+fi
+tar -xzf src.tar.gz --strip-components=1
+
+go build -trimpath -ldflags "-w -s" -o katana ./cmd/katana
+install -Dm755 katana "$PREFIX/bin/katana"
+
+cd / && rm -rf "$BUILD_DIR"
+
+echo "katana installed. Run 'katana'"
+exit 0

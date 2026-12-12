@@ -1,0 +1,26 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+VERSION="2.8.0"
+BUILD_DIR="$TMPDIR/naabu-build"
+
+rm -rf "$BUILD_DIR"
+mkdir -p "$BUILD_DIR"
+cd "$BUILD_DIR"
+
+curl -fsSL -o src.tar.gz "https://github.com/projectdiscovery/naabu/archive/refs/tags/v${VERSION}.tar.gz"
+SHA256="8cb095524a70f4d53ec9446aa240725e203b5a295f378952a4ab52a86adf5a4f"
+if ! printf '%s  %s\n' "$SHA256" "src.tar.gz" | sha256sum -c - >/dev/null; then
+    echo "checksum mismatch: src.tar.gz" >&2
+    rm -f "src.tar.gz"
+    exit 1
+fi
+tar -xzf src.tar.gz --strip-components=1
+
+go build -trimpath -ldflags "-w -s" -o naabu ./cmd/naabu
+install -Dm755 naabu "$PREFIX/bin/naabu"
+
+cd / && rm -rf "$BUILD_DIR"
+
+echo "naabu installed. Run 'naabu'"
+exit 0
