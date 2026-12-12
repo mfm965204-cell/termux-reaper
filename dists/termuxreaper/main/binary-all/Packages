@@ -13,6 +13,104 @@ SHA1: e51df683ea4f3cb4158a7943755bafe938cb8300
 SHA256: d8c9141cbf42b0015774e8e89673c30e480a1aa6c3916f131672ddc5a4a219fe
 SHA512: 9672cc1f8fba60e0319533cc48eacfb899c0f7e5936309b58c643f285e91a01092ab8f15a21107675e67fd77b6abb0fa9f566df8e1aef2ff0d3088769d7521f3
 
+Package: 9router
+Version: 0.5.123
+Architecture: all
+Maintainer: Error
+Depends: npm
+Section: ai
+Priority: optional
+Homepage: https://9router.com/
+Description: Smart gateway between your tools and 60+ AI providers
+ 9Router provides a smart 3‑tier fallback system to maximize your
+ AI subscriptions across providers (Cursor, Claude Code, Codex,
+ Cline, Copilot…). Includes built‑in RTK and Caveman that save
+ 20–65% of tokens, keeping you coding even when limits are hit.
+Filename: dists/termuxreaper/main/binary-all/9router_0.5.123_all.deb
+Size: 1096
+MD5Sum: d0510cbc08beee5d282bf8cbce008f3c
+SHA1: 7a66f4ab97e9f575bd3a0590bdbc55bdaf3d4a5b
+SHA256: 5b10c42976fb11691213ab65ce7d00fb96e816520b27d11e53aa5d8b072a2f64
+SHA512: 8979f3dba54ecd6a15a0f8653a521314bde91aed183e642127901b2bff576c1af171034bd80cb04009a3470143da6e0e37c112bebdcfcc7058d96af538a5e76d
+
+Package: adassault
+Version: 0.0.4
+Architecture: all
+Maintainer: Error
+Depends: ruby, build-essential
+Section: security
+Priority: optional
+Homepage: https://noraj.github.io/ADAssault/
+Description: Active Directory penetration testing tool
+ ADAssault is a Ruby gem for pentesting Active Directory environments,
+ complementing tools like NetExec. It provides various modules and
+ utilities for AD reconnaissance and exploitation.
+Filename: dists/termuxreaper/main/binary-all/adassault_0.0.4_all.deb
+Size: 1032
+MD5Sum: 0bbc0dcac5db11643594f3560151fee0
+SHA1: c0bc4737a2f98a1b9ef081eb66cf78f9456cd73f
+SHA256: 31e5cf89bd2226394f955d2405dc1add8cc31f15d9e1ab3c6b39e19b832453e5
+SHA512: 7df14ae32148fe22acdc92e03a5faf1266e8af450a0750320efee6bbbc4e54c8a52e23b14df01ffd83deca2404b3f4888fafaf3a451508109a6e2ff296574e85
+
+Package: aliens-eye
+Version: 2.12.0
+Architecture: all
+Maintainer: Error
+Pre-Depends: x11-repo
+Depends: python, python-pip, build-essential
+Recommends: python-playwright
+Section: recon
+Priority: optional
+Homepage: https://github.com/arxhr007/Aliens_eye
+Description: AI-powered OSINT username scanner
+ Scans 800+ social media and web platforms for a username using
+ AI-assisted correlation, with optional Playwright browser support.
+Filename: dists/termuxreaper/main/binary-all/aliens-eye_2.12.0_all.deb
+Size: 1088
+MD5Sum: a8cd2d89b8e322d31c5645949d6faa31
+SHA1: aff94a7e5a5f1b40079ece834e3afcd7be4827db
+SHA256: bb20405aef5d3a7ff4a6fd61f0d1c2161113a89813fbfa336251d0fd0229d46c
+SHA512: 0ec9e2b0eade9b10291ba91f4a9fa8c0e667b81e8d481888445612b32e2f50b50605a57a479eff049c646b519120e729c9f7e293f7a788d696bb6ce892d2b49d
+
+Package: amass
+Version: 5.1.3
+Architecture: all
+Maintainer: Error
+Depends: curl, tar
+Section: recon
+Priority: optional
+Homepage: https://owasp.org/www-project-amass/
+Description: In-depth Attack Surface Mapping and Asset Discovery
+ Amass performs network mapping of attack surfaces and external
+ asset discovery using open source information gathering and
+ active reconnaissance techniques.
+Filename: dists/termuxreaper/main/binary-all/amass_5.1.3_all.deb
+Size: 1740
+MD5Sum: e859ce8ebc0d51e601e2aff76f840f56
+SHA1: 277391c5b5abbe6ee82c92ed0e00547831f4ad36
+SHA256: cec2e12910d07908bae4b2393dd0c1092a9a3389d930a9cc2441c82ca7303bd5
+SHA512: f52a20571316ab92b8a09a3c3cfdeaed67a2198f8b4b59cc4c03aadbc55e8e61ecc2c49a921c3ac7ea7543bf0103dd8e0f9196adc367994fbfb55a1eff4e5ab3
+
+Package: andrax
+Version: 5-2
+Architecture: all
+Maintainer: Error
+Depends: proot, tar, axel
+Installed-Size: 12060343
+Section: security
+Priority: optional
+Homepage: https://gitlab.com/crk-mythical/andrax-hackers-platform-v5-2
+Description: Android Penetration Testing OS (rootless)
+ Andrax is a complete penetration testing environment for Android,
+ packaged as a proot-based rootless OS. Includes hundreds of tools
+ for security auditing, reverse engineering, and network analysis.
+Filename: dists/termuxreaper/main/binary-all/andrax_5-2_all.deb
+Size: 1828
+MD5Sum: 84f1f77c930b2586eba9ded6ee02acca
+SHA1: 3ec43b7e7ede522db26bfca0837ffca7ddd8b5d4
+SHA256: ea3211303c40838887da3331bdb31ff2a3112fc73c0dcfaf479055e95645ee65
+SHA512: b7c7c3c0342e8fd76dc90c698534ac2dacb3ae348adb56940164edb588c6b694240c22e191d8c6e42c391ee7321d4a3d41edec7aff4db056d177d41fa2eb34c6
+
 Package: android-cmake
 Version: 4.1.2-1
 Architecture: all
@@ -51,6 +149,24 @@ SHA1: 4b17ebf78559346e19cd67fcaff3fc67bd9f50a0
 SHA256: 462e19a31ad37f58318e32ef46a5f8ced304e0e2f57c494a0b16b8ccb40a25fe
 SHA512: b2fe568c8ec827998988d1efae93e5066d6fa55f8872d4e2395ea74410bdbedc3b502dc3c87e94801a40b0626e739bd8c0270b6d2e273302ea1cb51686620ea5
 
+Package: androvirus
+Version: 3.0
+Architecture: all
+Maintainer: Error
+Depends: curl, git, php, cloudflared
+Section: security
+Priority: optional
+Homepage: https://github.com/Anon4You/AndroVirus.git
+Description: Android penetration testing framework (USE RESPONSIBLY)
+ AndroVirus is a security assessment tool designed for authorized penetration testing and educational purposes only. The tool can be used to demonstrate phishing vulnerabilities in Android systems.
+ WARNING: This tool is capable of compromising Android devices when malicious links are delivered. Use only on systems you own or have explicit permission to test. The maintainer assumes no responsibility for unauthorized or illegal use.
+Filename: dists/termuxreaper/main/binary-all/androvirus_3.0_all.deb
+Size: 1400
+MD5Sum: af008ce274da77d6f9eb6c823c251863
+SHA1: 5675be01f68c3154c795e44559735253a70513ce
+SHA256: a511a0ca2e180b996ee4a539da97738197b6da09f242b12450143609bf715d29
+SHA512: 9e5b93ca387eda61958d0189c8da7c9724f7e868bda6b8250d64c2443814438cf71354719ff0ed1d728198c4c560caa3f064eadf1007be33aa91427b221b0710
+
 Package: antigravity-cli
 Version: 1.5.27-1
 Architecture: all
@@ -69,6 +185,120 @@ MD5Sum: 88bded18000a6237a6f886ccf2416ad1
 SHA1: ef4c5af92f244a4c2e10fa0ccd56046490129cf4
 SHA256: 771679154767c4390f9d8e462627930c580e89748b5f911f7f9e797d78d67bec
 SHA512: ada351476a678c3679fbb82aba11450e72a3bcacdffb95b062ec49730232d2b8ad10bd4c8f0113ed533afb2f1c743935848240dbffe085ae1ee21394990620e3
+
+Package: anubis
+Version: 1.4.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/jonluca/Anubis
+Description: Subdomain enumeration and information gathering tool
+ Anubis is a subdomain enumeration and information gathering tool.
+ It collates data from sources including HackerTarget, DNSDumpster,
+ VirusTotal, Shodan, and more.
+Filename: dists/termuxreaper/main/binary-all/anubis_1.4.0_all.deb
+Size: 1052
+MD5Sum: 378a1a4091a0df2b40f76576dc83e434
+SHA1: 9557d2c7408b9794bd04a577d6217114b8c25559
+SHA256: b831e3666aea0b55009f39553d434ace1daccf0266deab2abf7d782c03e0bab5
+SHA512: f38e7b81d35d63ff20392df3ed4471b49fe45284753983f618d175caa401ba2a9aa2ade88869d6067acdaf6d5e4ca52f40675af106c6f7cf580ebbd97275d69b
+
+Package: bad-pdf
+Version: 1.1
+Architecture: all
+Maintainer: Error
+Depends: curl, python, termux-tools
+Section: security
+Priority: optional
+Homepage: https://github.com/deepzec/Bad-Pdf
+Description: Create malicious PDFs to steal NTLM hashes from Windows
+ Bad-PDF generates PDF files that exploit a Checkpoint‑disclosed
+ vulnerability to force NTLM (NTLMv1/NTLMv2) authentication attempts
+ from Windows machines. Works on all PDF readers and often evades
+ EDR/endpoint solutions. Use with Responder to capture the hashes
+ for authorised security testing.
+Filename: dists/termuxreaper/main/binary-all/bad-pdf_1.1_all.deb
+Size: 1176
+MD5Sum: d1be1bdb790438d01af575fd427ebad5
+SHA1: 297941b8ea66a903644bfddccb819dc4893fea38
+SHA256: afa8ab63e2cdce7824f07df993fe24787869782c32a0080fe574d6e0c883201c
+SHA512: 83bc2a645feebd76de01bebbe078d2aab9bf0cffbf6ad67111206d86213f95a48c63ddff319fc9e1ed8b54087dc373fe32f6926bde3ea772047e9516edb38abf
+
+Package: bitb-framework
+Version: 1.2
+Architecture: all
+Maintainer: Error
+Installed-Size: 2
+Depends: php, git, python, curl, wget
+Suggests: alienkrishn
+Section: security
+Homepage: https://github.com/surya-dev-singh/BITB-framwork
+Description: Phishing technique that simulates a browser window within the browser to spoof a legitimate domain.
+Filename: dists/termuxreaper/main/binary-all/bitb-framework_1.2_all.deb
+Size: 1820
+MD5Sum: 1266c645152e687172f7524728c693af
+SHA1: d19261b56da2f098ea1c5ac6dc86167674e78be9
+SHA256: 6242030f5905f82cef104fd5e024f9e1d35c21186a33a1f3375b3690d6c9d3db
+SHA512: 180084516d2e52ff18078180c7193b26d8f58eb3f1f80c1fa0d4d5b7fc7488080f704a9d1f03e18f90d90dad5c3ca7ec8446d6469f6553195a2dd6735f71a231
+
+Package: blackbird
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip, sed, python-pillow
+Section: recon
+Priority: optional
+Homepage: https://github.com/p1ngul1n0/blackbird
+Description: OSINT tool for username and email searches across 600+ platforms
+ Blackbird is a powerful OSINT tool that combines fast username and email
+ searches with free AI-powered profiling. It includes smart filters,
+ PDF/CSV exports, and fully automated analysis from a single CLI.
+Filename: dists/termuxreaper/main/binary-all/blackbird_1.0_all.deb
+Size: 1384
+MD5Sum: a36840f1d726432cfcf8ffb66952532c
+SHA1: 9eb0b098dbee770f5a284425ee415004aa2e413c
+SHA256: 80060859ca18fe030f832e65a46f1438389cba38365aea4871ef88d456d8201a
+SHA512: 8acc35714be4a8d59412b2ad70f8076d1ed25a83c910971bcc41a4f819ee361eea931e58beaf6463382fadcc0c763b216b08c795b4f28711cb3956397ec006fe
+
+Package: blackbox-framework
+Version: 2.0
+Architecture: all
+Maintainer: Error
+Depends: python2
+Section: security
+Priority: optional
+Homepage: https://github.com/jothatron/blackbox
+Description: A Python-based network analysis and exploitation toolkit
+ Blackbox is a modular security tool for network scanning, exploitation,
+ and post-exploitation. It requires Python 2 and supports multiple attack vectors.
+Filename: dists/termuxreaper/main/binary-all/blackbox-framework_2.0_all.deb
+Size: 14124
+MD5Sum: fb88b1cf0f92719eaa5f219b2d3cc7dc
+SHA1: 18d7dc9665701a66d4b214a32095f400ac53505d
+SHA256: 7d89190b99018eb8945d26b08f4b2531fdc231e06139cae6af2f1e23aea08a87
+SHA512: 7c41bc16c08089900aed55e2c1b53408cc801911b85418e001db2fc475e348aad452fb2f95a18e1203314b82478c5192f03ff7cdaa9c8bf486ac9129c9379c4b
+
+Package: bloodyad
+Version: 2.5.7
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-cryptography
+Section: security
+Priority: optional
+Homepage: https://github.com/CravateRouge/bloodyAD
+Description: Active Directory privilege escalation framework
+ BloodyAD performs LDAP operations against Active Directory domain
+ controllers for authorized privilege escalation testing. It supports
+ cleartext, pass-the-hash, pass-the-ticket, and certificate
+ authentication, and can run through a SOCKS proxy. No root required.
+Filename: dists/termuxreaper/main/binary-all/bloodyad_2.5.7_all.deb
+Size: 1312
+MD5Sum: 006d8d87452db09657c325c38e09c18d
+SHA1: a8bb8430c2fee3e3189babda290c82448f8bb959
+SHA256: e776b2bd0721828135cb2bf724c47de32fb05bf2c551ec8ce503f17f6fe080fa
+SHA512: 5508ec75dbf11b9ac153d3c6b9a9bf4e2d95c04fd12d42ae993aeae8424b9da8df202ce2e8502f750ef9accf7b5b941c631062aca018a316da0f0ca0c3f27bff
 
 Package: blutter
 Version: 1.0
@@ -89,6 +319,57 @@ SHA1: 5d5fb5b83b9f64c725adcb9f5157a7db5512b8ed
 SHA256: e2c51ecab6a8e00b5b10fc598bca216beaf2e7267277993932154264e338a00f
 SHA512: 7949b7e96bea71f05da7ffea47629a60f6180bea7cec8ff00b5e6a43aa3a00608cc05a4964c6348a1b7e67d791d9e48075f76120dd31ca06908f08bf5b0dafe1
 
+Package: byakugan
+Version: 1.0.5
+Architecture: all
+Maintainer: Error
+Depends: curl, git, php, cloudflared, jq, figlet
+Section: recon
+Priority: optional
+Homepage: https://github.com/Anon4You/Byakugan.git
+Description: Advanced footprinting tool for Termux
+ Byakugan is a powerful footprinting tool designed exclusively for Termux that tracks exact locations with military-grade precision. Use only for authorized security testing and educational purposes. Unauthorized tracking may violate privacy laws.
+Filename: dists/termuxreaper/main/binary-all/byakugan_1.0.5_all.deb
+Size: 1304
+MD5Sum: ef0b6fcbeb92fbf8e460705a11f731bb
+SHA1: 6dc18aef53cc63a72dcd721553a7db62a3c7b80f
+SHA256: 72d2fc4f0ea2156ef14183a86b168eeea1077008c2bc8ae1cdbdb113896200b4
+SHA512: f00b3986976b9c80d2a673e692de64ea7687d6e7b823c71d5ae573fcdf81eb7dc34d88a828d1555891713cdc4e73115dc2e975846a1e31a46a5b99c4d06f889c
+
+Package: cctvip
+Version: 1.0.0
+Architecture: all
+Maintainer: Error
+Depends: python,python-pip,figlet
+Installed-Size: 56
+Section: recon
+Description: A collection of open cctv camera ip
+Filename: dists/termuxreaper/main/binary-all/cctvip_1.0.0_all.deb
+Size: 3140
+MD5Sum: 2b8081742a63e4efe3772bc5fceea4ba
+SHA1: f8ae35139f617115adae116028bd05e5a03f752c
+SHA256: f683989a81b0c11bf46ffe94bed94269df1359a9d054510b6adf9ec85e434e4e
+SHA512: 3725140a7b6cf988c774ffb167603c23f85028303118d05bde1e222672ba703d99251843fe2433bdc1612c8e8ab07e3ac9682b89be0c775d8e7fb67f10f22af8
+
+Package: claude-code
+Version: 2.1.340-1
+Architecture: all
+Maintainer: Error
+Depends: glibc, clang, curl, tar
+Section: ai
+Priority: optional
+Homepage: https://github.com/anthropics/claude-code
+Description: Claude Code - AI coding assistant by Anthropic
+ Claude Code is an AI-powered coding assistant from Anthropic.
+ This package downloads and installs the official binary release
+ with a glibc wrapper for Termux compatibility.
+Filename: dists/termuxreaper/main/binary-all/claude-code_2.1.340-1_all.deb
+Size: 2316
+MD5Sum: 6203b76707236e7541cb708572d5c6dc
+SHA1: a803e3c5250fe23fc529216c3b6b8170e633076f
+SHA256: 73c4c5579d84f126701ed4f8a6f08347ba0888176a073aa00fe6c0790a04885b
+SHA512: 27a53288e7e63e1fd34998bd97fb0078baee5feb2944d46c30faba873d3377203505bb9a11c6836de87a77080dcae7a7ca48c53d7f1f1dc99fc9476b4d99932f
+
 Package: cloudflare-gui
 Version: 1.0
 Architecture: all
@@ -106,6 +387,197 @@ MD5Sum: 290991398cb4736b1d3c206fc9eba446
 SHA1: fb2f8fed0bb11c3d1385104cf1870d53f58eb316
 SHA256: 6c1b7354388b7b6e0ba257d0bfcdb9a666f721cb595ed3b62e35a69addd9531c
 SHA512: 41df4b4a2572173860bebeac4791b5e01c6e606a5820971b95898e1c1334ac2c1af8427b7db7d25db23fc157c3240e5f4041967fdd841f7e9b5499b4ec76101b
+
+Package: copilot-cli
+Version: 1.0.124-1
+Architecture: all
+Maintainer: Error
+Depends: git, gh, glibc, clang, python, curl, tar, patchelf
+Section: ai
+Priority: optional
+Homepage: https://github.com/github/copilot-cli
+Description: GitHub Copilot CLI (glibc version)
+ GitHub Copilot CLI brings AI-powered assistance to your terminal.
+ This package uses the glibc build and includes a wrapper to run
+ inside Termux's glibc environment.
+Filename: dists/termuxreaper/main/binary-all/copilot-cli_1.0.124-1_all.deb
+Size: 1984
+MD5Sum: 7ffd603e1fac76ddf1aff4a6251da922
+SHA1: cb43688ba789276276c1a7148c5ac5e6015d28d1
+SHA256: 9ff4c307271980fad16e8244da2c03038fde85c62b1e1387903507bcbc39db68
+SHA512: 9b65651c367cec736e45eb47e62024ebc6690180376ff3a200d9a15d6190265f0efce8cd74c7e33cadb9fd1ee5aed34506cea911274d50cf5e92e6da7406c467
+
+Package: craft-anything
+Version: 0.7.0
+Architecture: all
+Maintainer: Error
+Depends: glibc, curl, tar
+Section: security
+Priority: optional
+Homepage: https://github.com/storytold/craft-anything
+Description: Reverse-engineering engine and AI-assisted rebuild CLI
+ Craft Anything is a pure-Rust reverse-engineering engine with tools for
+ websites, native apps, games, and more. It can inspect a target and use a
+ coding agent to rebuild it. This package installs the prebuilt
+ craft-anything-cli command and MCP server using Termux's glibc environment.
+ The native desktop GUI is not included.
+Filename: dists/termuxreaper/main/binary-all/craft-anything_0.7.0_all.deb
+Size: 1968
+MD5Sum: 1458e92b300518415059964e766bac40
+SHA1: 5eb9ffd631bd59b9b8e78053af3122a68bc583c9
+SHA256: 29407d56f072e9bbdead9a8da102bdf67be2c6868647d20631386dbcd9580985
+SHA512: 52df991d47317806dba5b4004de86425cb974608220166b53cde98a5a08311f0da89c420c55aae3e3e5682c636b3b232099089e9198442270aacc4fde084ed3b
+
+Package: cutter
+Version: 2.5.0
+Architecture: all
+Maintainer: Error
+Depends: rizin, qt5-qtbase, qt5-qtsvg, qt5-qttools, cmake, ninja, clang, pkg-config, curl, tar
+Section: security
+Priority: optional
+Homepage: https://cutter.re
+Description: Free and open-source reverse engineering platform powered by rizin
+ Cutter is a Qt GUI for the rizin reverse engineering framework. It
+ provides graph view, disassembly, debugging, and scripting in a desktop
+ interface. Requires Termux:X11 to display the GUI.
+Filename: dists/termuxreaper/main/binary-all/cutter_2.5.0_all.deb
+Size: 1748
+MD5Sum: 328ff3c100acd487d355041e7b293d40
+SHA1: bd0286bee466e70efb9f7cc281fdf9a5891ff7d7
+SHA256: d25403bf9fa42b4c72ae4fef99fcbc6b39470901b8338e2f4c0a9304d046d27a
+SHA512: 612222e18320a8f078bcf14806a161d1b06233f746cf1c99f5810a81997645902ae8cb79fc302038bf1dacef0c47fa09d9f61f6de6b6927d0c78a95290ee11ef
+
+Package: dark-phish
+Version: 2.3.0
+Architecture: all
+Maintainer: Error
+Depends: git, php, python, python-tkinter, openssh, npm
+Section: security
+Priority: optional
+Homepage: https://github.com/Cyber-Anonymous/Dark-Phish
+Description: Powerful Phishing Tool with 50+ templates
+ Dark-Phish is a comprehensive phishing framework offering over 50
+ ready‑to‑use templates (e.g., Facebook, Instagram, Netflix). It
+ includes an interactive setup menu, automated ngrok tunnel creation,
+ and real‑time credential logging via local web server.
+Filename: dists/termuxreaper/main/binary-all/dark-phish_2.3.0_all.deb
+Size: 1308
+MD5Sum: e5676da939155dfef896226ecd8b90bc
+SHA1: c631f8939f25452f1b7666fd0b25743d51a7fa43
+SHA256: d8d861c1370dd0acb308d2272d5934d800fce7d0cd2ff1738066d8a96809ff80
+SHA512: 22e504bb2c2b8d2d4ea8cde70b5baa83882eb18348c07aad7ddcd048d26749ec841b6bf2406e69e6f9930695179325d26e99fcb241462bf87f17a62789a77189
+
+Package: darkcrawler
+Version: 2.0
+Architecture: all
+Maintainer: Error
+Depends: tor, python, libxml2, libxslt, clang, python-lxml, git
+Section: recon
+Priority: optional
+Homepage: https://github.com/Anon4You/DarkCrawler
+Description: CLI tool to crawl .onion sites and generate threat reports
+ DarkCrawler crawls .onion sites through the Tor network, performs
+ real‑time content threat analysis, and produces structured threat
+ intelligence reports.
+Filename: dists/termuxreaper/main/binary-all/darkcrawler_2.0_all.deb
+Size: 1220
+MD5Sum: 78c1db272e39729c4f35560c39671536
+SHA1: 319040e34f2a41ad2d5311ab521a5cffc6d11eb9
+SHA256: 8e1a0c8e97e93e653d96bc31cac3b0c9875d80579b3eb9c9f8f93f5691e596e5
+SHA512: c5c3117015558fea3061e1108f83d1af05bc08bcddb71fae95e2a6d4e9ce115a8f11e27e446c6d9d7b7282bbc4addf696c6661a009d69c8ee5f6a725c06c240c
+
+Package: darksploit-framework
+Version: 2
+Architecture: all
+Maintainer: Error
+Depends: git, python2, perl, wget, php
+suggest: alienkrishn
+Section: security
+Homepage: https://github.com/ykankaya/DarkSploit
+Installed-Size: 1
+Description: Darksploit is a tool to run and create exploits
+Filename: dists/termuxreaper/main/binary-all/darksploit-framework_2_all.deb
+Size: 1612
+MD5Sum: 43feea873f3ebd5189252d63f28d91d3
+SHA1: 97473231d0e2d10c671e3decbe13b37cbca37c6f
+SHA256: f0aa286d67ffee5c00acc83cbaa968b32249a081a19f23be18fdd66b8f60123f
+SHA512: 884d87b2694fac707b1b147d52985b186347805e07e0e4f2170d69602a70ddfc79f024933a668648cda3f0b6f9531c55d47c5aa44504403fa7842b5e0637d9c4
+
+Package: darkterm
+Version: 2.0
+Architecture: all
+Maintainer: Error
+Depends: termux-tools, termux-exec, git
+Section: security
+Priority: optional
+Homepage: https://github.com/Anon4You/darkterm
+Description: Advanced Ethical Hacking Framework for Termux
+ Darkterm provides 60+ integrated tools across 9 modules,
+ auto‑installs missing packages on demand, runs without root,
+ logs activities, and stores results in loot/ directory.
+Filename: dists/termuxreaper/main/binary-all/darkterm_2.0_all.deb
+Size: 1140
+MD5Sum: 88822eee052a5259bf53296ecea9d359
+SHA1: e810b582a0e1efbdc146cc8239d7ddb2f6e43cbe
+SHA256: 80049933bbd8b4afef39c5715f9cefd79fdd961bd4a92640fe42ee96ba07a3bb
+SHA512: 62c253a6517164953d93182670ad6736b58be7c89cc7ec331f786584c2cb135d8492f5eed876ad4a6bf2a0d7be206223f009fa8b73039377b2ec039340d4a65d
+
+Package: deepseek-harness
+Version: 0.2.1-rc.4-1
+Architecture: all
+Pre-Depends: glibc-repo
+Maintainer: Error
+Depends: glibc-nodejs, bash, coreutils, ca-certificates, ripgrep
+Section: ai
+Priority: optional
+Homepage: https://github.com/deepseek-ai/deepseek-harness
+Description: DeepSeek Harness (dsh) AI coding agent for Termux
+ DeepSeek Harness is an open-source agent harness from DeepSeek AI.
+ This package runs the official npm release on the shared glibc Node.js
+ runtime from glibc-nodejs and installs the dsh command.
+Filename: dists/termuxreaper/main/binary-all/deepseek-harness_0.2.1-rc.4-1_all.deb
+Size: 2436
+MD5Sum: 280427133158cf0069907119cbcff0fd
+SHA1: 9af49c06a649c89d7df82e37cb13113240168b37
+SHA256: 80da04c2dd52b2aee40a0e2c4819b06aff269c6b4d73d3fd3a4e8ba596a4a818
+SHA512: f357dd132d9dc798b857fbce235ff201a5408675a16a009de0c20b7d6c668b41ab2c3ea3580c6c0be646d996b73a1be61f3fc43083e3ece4a4cd1526a63a54f6
+
+Package: dnscan
+Version: 209.281721e
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-cryptography
+Section: recon
+Priority: optional
+Homepage: https://github.com/rbsec/dnscan
+Description: A python wordlist-based DNS subdomain scanner
+ dnscan uses a wordlist to brute-force subdomains for a given domain.
+ It supports TCP/UDP DNS, zone-transfer attempts, TLD expansion and
+ virtual-host checking.
+Filename: dists/termuxreaper/main/binary-all/dnscan_209.281721e_all.deb
+Size: 1548
+MD5Sum: f775cf623eda8f262667dfadfc199fc0
+SHA1: e02ab42fee1b2f8c59fc060d6fea91899523e46d
+SHA256: 429bdb61c6ed37c8a9f8534c0bc1f322d502bac12145461393a15bff95f3dc0d
+SHA512: 224458a160e3c954fa1a8efe980a46e2c087a4fa42f339c5812e6719205f5b196cd6983ec2dd47d88b3d1bc970ae1c14669f5b8854ca3538fd696b2ec156cd5f
+
+Package: dnsrecon
+Version: 1.7.0
+Architecture: all
+Maintainer: Error
+Depends: git, python
+Section: recon
+Priority: optional
+Homepage: https://github.com/darkoperator/dnsrecon
+Description: DNS enumeration tool
+ dnsrecon performs subdomain enumeration, SPF/DKIM/TXT record
+ discovery, zone transfers, reverse lookups, and DNS brute forcing.
+Filename: dists/termuxreaper/main/binary-all/dnsrecon_1.7.0_all.deb
+Size: 1716
+MD5Sum: b17163039aa2b99105acce4835da6d83
+SHA1: 2e9eacc7656b7ea25db0a7d53e4b377a3935ab29
+SHA256: 33e566d0490d59035af3b8423acc1a9ca28f49afd80d6ed7cd58dd9e18db7a5b
+SHA512: b69eaa6c278d0d4e1566e4545d084d9ef7bcd0cff1a10bd5f54f6829f73b15be3ba5faa4dd8e02bfe9874ee96dcc8cc54377e6daad6ed7b6616ded8b47c76a22
 
 Package: dnsx
 Version: 1.3.1
@@ -128,6 +600,59 @@ SHA1: b7524d88a9e76f1c024ccc94ae915f022b842766
 SHA256: 971c82b2bd8455f1a58cea12600b85727d1f9f0dcbadc677a37a3e6c33303df4
 SHA512: 3131557e3f6f28950fdc9aaece8c20655bdf745e73b35e9e4d7711d892d6a94c8c3cc9b13520083b9cf6dbfe897092644fc342e8149c139143dcc2b249456a34
 
+Package: dorks-eye
+Version: 2.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip, pip-basic-depends, python-cryptography, libffi, libiconv
+Section: recon
+Priority: optional
+Homepage: https://github.com/BullsEye0/dorks-eye
+Description: Google Hacking Dork Scraping and Searching Tool
+ Dorks Eye collects potentially vulnerable web pages and applications
+ using search engine dorks. Supports 5 search engines for comprehensive
+ reconnaissance and vulnerability discovery through Google hacking.
+Filename: dists/termuxreaper/main/binary-all/dorks-eye_2.0_all.deb
+Size: 1536
+MD5Sum: 2423b8d7b89ecb30b2a9af5f7a35f927
+SHA1: edf055a2d7b192d69a88ccb728451e73202668a0
+SHA256: 99a1bc03df835bb1997ac3698bb3d51669bb4e3a63e3e14668f74aac4c098246
+SHA512: e8b8260b3f7988c6ea24988691cb73deabf816475473038f8273824d55b7f98072dda87dac37c36bccb2658d3e3f53153e45cb6f2c1c2347f892afc8d0468e80
+
+Package: drshell
+Version: 1.0.1
+Architecture: all
+Maintainer: Error
+Depends: git, python, openssh
+Section: security
+Priority: optional
+Homepage: https://github.com/DrDataYE/DrShell
+Description: Reverse Shell Session Manager
+Filename: dists/termuxreaper/main/binary-all/drshell_1.0.1_all.deb
+Size: 1268
+MD5Sum: 0b37b6d8bb24f50d0cbd87eee4dc7665
+SHA1: 29f0a2b742cd49039c35f328bb9910e37acecd5f
+SHA256: 4dce9730fbac15daa7ec22aac088575f21b4e2714f4566935e14fcc249b84c30
+SHA512: 204909393d3188caaf538439da74da2c16c004df05f8cb192413e833755f191444b49667907db74c1d6195f12c008b2c7dea2126ba487f369e9de80572f6e86e
+
+Package: emailcrawl
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-lxml
+Section: recon
+Priority: optional
+Homepage: https://github.com/techenthusiast167/EMAIL-CRAWL
+Description: Professional-grade OSINT email extraction tool
+ EmailCrawl performs comprehensive web crawling to extract email addresses
+ for cybersecurity professionals, penetration testers, and analysts.
+Filename: dists/termuxreaper/main/binary-all/emailcrawl_1.0_all.deb
+Size: 7756
+MD5Sum: 5959ddfd23a915f2a704ee35f172cd66
+SHA1: 7e0577f42d1d63021c4f6cc6d754462e956311c1
+SHA256: 7c3c8bf5b606c50cddadd8d38f053eb8bc6cd710a10c654341485bb2c3fc7e71
+SHA512: 7dab9ead981aa5e0bb612a9ca469fc2915fc159cb2be68fe4e129c58bce830de868566ad979b20b4ec2b3f6d3e38b5afb4bae2d2a615497b21070a92af72e626
+
 Package: error-dex2c
 Version: 1.0.2
 Architecture: all
@@ -147,6 +672,44 @@ SHA1: 6fb70f8480f17172f5b134469b6ee33649e8a101
 SHA256: 6f96e4e041263b9f8787c88698c21db5226ca51eb51c5d48d1b277b364a39000
 SHA512: 8ffad1fffedb151c52f5fce1f1811bcae7ab1248b17691baccdf1dcc169a80cdcf6b82a256210782f65fb9798270d2405136aab34c459964b4c068c901892630
 
+Package: evilginx
+Version: 3.3.0
+Architecture: all
+Maintainer: Error
+Depends: git, golang, make
+Section: security
+Priority: optional
+Homepage: https://github.com/kgretzky/evilginx2
+Description: Advanced phishing framework with 2FA bypass
+ Standalone man-in-the-middle attack framework
+Filename: dists/termuxreaper/main/binary-all/evilginx_3.3.0_all.deb
+Size: 1240
+MD5Sum: 1247407e0f7d4ed621303c8063cdf38f
+SHA1: db8685dbb0cde2a6435011413f9ed09fd97717c3
+SHA256: c06e9973d43a3e6cd21861e9be25424883e0120464cc72f22a30011e1e6c565f
+SHA512: 846de220d5803680341cb30e5d0cdd5f0d81a3216b4a862822659aefef063d43d21006f4b02868e74b1eb95ba65c5359229af91fd5b4cd82ce910abe20c74402
+
+Package: evilurl
+Version: 3.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip
+Section: security
+Priority: optional
+Homepage: https://github.com/UndeadSec/EvilURL
+Description: Generate unicode evil domains for IDN homograph attacks
+ Create homograph phishing domains with:
+ - Unicode character substitution
+ - Domain availability checking
+ - Multiple TLD support
+ - IDN homograph attack simulation
+Filename: dists/termuxreaper/main/binary-all/evilurl_3.0_all.deb
+Size: 1388
+MD5Sum: 08ee5aedd49061065a14ff7989851c9b
+SHA1: 173f5e7f90c4179126125b4dc464e37c3b81802f
+SHA256: adc0acb6e7c40d6c1597a882258249a54223cc328bb74c7f61835f42f41370ae
+SHA512: 278e104c06ab10562fd760868a9b7b5400ce91a56d27f7337f5b190fc73e619dee3832dd011876f9a3f06537ce03701c03890b453529bfaa23d4090ccac17832
+
 Package: ffuf
 Version: 2.3.0
 Architecture: all
@@ -164,6 +727,110 @@ MD5Sum: 3f2ceec2ff18762abe3c19d5b9260d7a
 SHA1: c59ebe52fc6519d63cb943545ae0a7fdda8c63c6
 SHA256: c98211d85ef43318673f129c8b29d60e08481f130993dba9d44fecb7cb7e7eaa
 SHA512: fccd789ae6bbc1473bb4e6e882eeab3c0d765cedea8fdb830da73456b6e3e2a3ee728353abc789080eb6b151ac49d2457d2909a817b7d7c507a09dd161ee52ec
+
+Package: fierce
+Version: 1.6.0-1
+Architecture: all
+Maintainer: Error
+Depends: git, python
+Section: recon
+Priority: optional
+Homepage: https://github.com/mschwager/fierce
+Description: DNS reconnaissance tool for locating targets and non-contiguous IP space
+ fierce scans DNS servers to enumerate in-scope hosts, uncover wildcard
+ entries, and spot non-contiguous IP blocks. Useful during the
+ reconnaissance phase to find hidden hosts and adjacent address space
+ for a given domain.
+Filename: dists/termuxreaper/main/binary-all/fierce_1.6.0-1_all.deb
+Size: 1620
+MD5Sum: 8aa117015f12923ad78c29409c58696a
+SHA1: ca9e4f735201b04cc0db23d948ed5f7c04819718
+SHA256: b3cc51956dc86ebdf7ec1aee2dd8b49477a913e92d5d98eaeb370d16043815f3
+SHA512: ef5d0fc8fd04a45e703f61c2b1e161e24164d7ed13336745e0884c4aedb1e6c9fc0b6f34519b23a6bde1834c12b2effe3baa264972a8de5eb57d2a0b02cf1231
+
+Package: findomain
+Version: 11.0.0
+Architecture: all
+Maintainer: Error
+Depends: git, rust, make, cmake
+Section: recon
+Priority: optional
+Homepage: https://github.com/Findomain/Findomain
+Description: The fastest and complete solution for domain recognition
+ Findomain is a high‑performance subdomain enumerator that uses
+ certificate transparency logs, DNS data, and multiple public APIs.
+ It includes subdomain monitoring, alerts via Discord/Slack/Telegram,
+ port scanning, HTTP checks, data import from other tools, and full
+ support for configuration files.
+Filename: dists/termuxreaper/main/binary-all/findomain_11.0.0_all.deb
+Size: 1256
+MD5Sum: 0ec2dab605dcf4544b3d0f2d398e9c25
+SHA1: 1c25e0019d2369dbe80fb77ff73268b814643184
+SHA256: 032eb1b5ce3a2b58482ad72f2af45e22a7262ef6e72e414e29b7f8fd9fbc8ed5
+SHA512: 23fef8562d318f658856bc62a8517d2511fecaa680a0b85bfc2f3772390499eb268cd81c25d872f22c085b84660008ce037ad0b501536e5c109ca2ffc21d3135
+
+Package: flutter
+Version: 3.51.0-0.2.pre
+Architecture: all
+Maintainer: Error
+Pre-Depends: x11-repo
+Depends: git, axel, which
+Recommends: android-sdk
+Section: devel
+Priority: optional
+Homepage: https://github.com/termuxvoid/flutter-termux
+Description: Google's UI toolkit for building native apps
+ Cross-platform app development with:
+ - Hot reload development
+ - Native ARM64/x86_64 performance
+ - Material/Cupertino widgets
+ - Android/iOS/Linux support
+Filename: dists/termuxreaper/main/binary-all/flutter_3.51.0-0.2.pre_all.deb
+Size: 1836
+MD5Sum: 55231ab3b7bd2340b6338d6b9c9bf383
+SHA1: b22431789020de2b27956d78d6684a77dc925e1d
+SHA256: f5603b22aa1af8f8b1874f7f138cec27e58206dd4709d304d1ef4a0fd1a2dc63
+SHA512: 126a90a1bf4f314c05f6c4f39870c0b1cba9868da65bd1c6e68a846b578923cb7edb6c7b873a1184e6dd4763f4afe109ec13babe7decf217b494b46db7f17493
+
+Package: freebuff
+Version: 0.2.38
+Architecture: all
+Maintainer: Error
+Depends: glibc, clang, curl, tar
+Section: ai
+Priority: optional
+Homepage: https://freebuff.com
+Description: Free, subscription-less AI coding agent for the terminal
+ freebuff is a free AI coding agent that runs in your terminal — describe
+ what you want and it edits your code, with no subscription or configuration
+ required. Built on the Codebuff platform and adapted for Termux/Android.
+ This package uses the glibc build and includes a wrapper to run
+ inside Termux's glibc environment.
+Filename: dists/termuxreaper/main/binary-all/freebuff_0.2.38_all.deb
+Size: 2220
+MD5Sum: b620fac2e5db240f843ade5116ef54cc
+SHA1: 1075b7e1fe515c899f2a31350727c9fd14a9fbde
+SHA256: 1b342d175c6cae2885f1a57659cedcb641bb26c856ded0ab98485e7bc70f02f0
+SHA512: 1efaf8a901c7275e2d037868ff15f4ae9d17ee84a6266d201f056aaeee6cd65d0f9350f715d106616226669358cb5aa8ff749379e157beababfb11f614df5fcd
+
+Package: gallery-eye
+Version: 0.1.0
+Architecture: all
+Maintainer: Error
+Depends: git, ruby, apkeditor, apksigner
+Section: security
+Priority: optional
+Homepage: https://github.com/Anon4You/gallery-eye
+Description: Silent gallery exfiltration via Telegram bot
+ Builds a disguised Android WebView app that silently extracts
+ photos from the device gallery and forwards them to a Telegram
+ chat. For authorized security testing and educational use only.
+Filename: dists/termuxreaper/main/binary-all/gallery-eye_0.1.0_all.deb
+Size: 1188
+MD5Sum: 4fd0bc859ba597e2595c513999327c3b
+SHA1: 78a688b0f52d93db1dfc97fb068db67e54c5ee1d
+SHA256: 56726bd7841462e7463397f89d40542b7c63b7938adfd02bea62a06d15942e86
+SHA512: 54874599038f7c12dabbed05e2f0d3c334fcc2aaf1e2e18287623f16b32c0efc6e81aad1603d8b264fdce61baa4645da08d34ee5b890045fb44a5c359aa54728
 
 Package: gau
 Version: 2.2.4
@@ -183,6 +850,141 @@ MD5Sum: 6904e23b0eef0a2c5b1722253b61684f
 SHA1: b4ab089c37956e624f3bd9dd77597018d4a4cb17
 SHA256: 26a803a8e0f4078f7f18d9179d22295d89f6a57b69e7b7f56f6ef7ecf5a3ba9a
 SHA512: 53009ffc800841e4b271465d7870554f3900e5c82a21737a5b42163c7294833daa50726e7027de51987f468788c8a306259510249d102d78d94ee4910457c851
+
+Package: getsploit
+Version: 3.0.1
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, rust, make, pkg-config
+Section: recon
+Priority: optional
+Homepage: https://github.com/vulnersCom/getsploit
+Description: Command-line search tool for exploits and vulnerabilities
+ getsploit is a CLI utility that searches for exploits, vulnerabilities,
+ and public exploits using the Vulners database. Fast, flexible, and
+ scriptable.
+Filename: dists/termuxreaper/main/binary-all/getsploit_3.0.1_all.deb
+Size: 1408
+MD5Sum: 705f4e16a873b817b5f7f9d5cad6ed0c
+SHA1: 407e42b425a9110e4b88b1cf42bbf2022fafa042
+SHA256: 938f8b38f067bd9ce596c373c4540215497409193272c252337de09c0b8e8588
+SHA512: a4c67b5afbd8c46c37eec8de23720d345d57233ec90ebc8ed973779f399cb62f0bd3b4c4fed0a3b8c79ee5abf334077c06b5be534828cb66348d461087719836
+
+Package: gh-dork
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip, rust, make, openssl, pkg-config, python-cryptography
+Section: recon
+Priority: optional
+Homepage: https://github.com/molly/gh-dork
+Description: GitHub dorking tool
+ gh-dork is a command-line tool for searching GitHub repositories
+ using dorks. Supports user, organization, and repository filtering,
+ with output to files and optional authentication via GitHub token.
+Filename: dists/termuxreaper/main/binary-all/gh-dork_1.0_all.deb
+Size: 1292
+MD5Sum: a9f40f47a1414bc0de2fe8fe9c37c5be
+SHA1: 8dd2c5c2ce81555c33a87858c3a41664c25b16a3
+SHA256: 883f365b40ecd9133d62a59b67728d2f2d1de9554b0359190f43f4f7d5686898
+SHA512: c0865a626e6d633db3abcdbb4a15b1af709189e238119aaf3389f807467cd7761cc46d3ad4646b5ab2c60569140b30a69e32b1fe1192f8d6b847e205aae88764
+
+Package: ghidra
+Version: 12.2
+Architecture: all
+Maintainer: Error
+Depends: openjdk-21, unzip, python,wget
+Section: security
+Priority: optional
+Homepage: https://ghidra-sre.org/
+Description: NSA Reverse Engineering Framework
+ Advanced disassembly toolkit with GUI/CLI modes.
+Filename: dists/termuxreaper/main/binary-all/ghidra_12.2_all.deb
+Size: 131716
+MD5Sum: 39de84f323cbf62e4e2e3b549893fe94
+SHA1: 9775640abbdd9b3bb4f97c0c0a3e5a815f5e84fd
+SHA256: 91e46cbe302f66a798372611ca1d3d45ddec51cc7cf4eb0806374dbee67422ca
+SHA512: ba319bd69a313647c0861003612705d51cc6c245bbcc94b245b815dee3985f0f94ebd5478981067fb0976ad761ac2adb3e7fec23f290b1c43cb0476873c898c1
+
+Package: ghosttrack
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/HunxByts/GhostTrack
+Description: Advanced tracking and reconnaissance tool
+ OSINT and tracking tool featuring:
+ - IP address tracking
+ - Geolocation services
+ - Social media reconnaissance
+ - Data correlation analysis
+Filename: dists/termuxreaper/main/binary-all/ghosttrack_1.0_all.deb
+Size: 1436
+MD5Sum: 533657ed8ce83f1be28230a898c13081
+SHA1: 8bccf0ca1b249a8dc840341ce9af091c84da09fe
+SHA256: f367b772740b5514c8899bb597644992215d8675bda9e7c7556a14c71a7b6d3c
+SHA512: cdb116d0c0174e6e837f65419fac9a00fbcce1461fa38a92f21a8e2371d93ddea001a9357d112a7ebe21b5b8ca60fa4389d0cc75b0b013ad3fe9ca7cb955f58e
+
+Package: git-hound
+Version: 3.2
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: security
+Priority: optional
+Homepage: https://github.com/tillson/git-hound
+Description: A pattern-matching, patch-attacking, batch-catching secret snatcher
+ GitHound hunts down exposed API keys, secrets, and credentials across GitHub
+ by pairing GitHub dorks with pattern matching, contextual detection, and
+ commit-history analysis. It scans files and repos matching a GitHub dork
+ using GitHub's Code Search API and supports commit-history digging.
+Filename: dists/termuxreaper/main/binary-all/git-hound_3.2_all.deb
+Size: 1384
+MD5Sum: 44b3757e6cc0a320e4dafed967226715
+SHA1: 7df7ede3712aee7f500c9559a3927bd202ad03a8
+SHA256: 7ef117c1dec6e791cf1241680a99f2b3d9625ee011ddca230bd4f144f88163c1
+SHA512: 7a1d9220a4d4f9386d5f45832af5816fe67bc58a1ddbb5c4fdb99d2e019e5a2f9994988a950d6acca8c71116b521ddd1d5e1096a947cc4bcff9f3a9ba2d5a5bd
+
+Package: gitleaks
+Version: 8.30.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: security
+Priority: optional
+Homepage: https://github.com/gitleaks/gitleaks
+Description: Detect hard-coded secrets and sensitive data in Git repositories
+ Gitleaks is a SAST tool for detecting and preventing hardcoded secrets
+ like passwords, API keys, and tokens in Git repositories.
+Filename: dists/termuxreaper/main/binary-all/gitleaks_8.30.1_all.deb
+Size: 1300
+MD5Sum: f020913983bed7d0a8cc521b7cdf66da
+SHA1: 6d69b8fefa01dcc530f46a8b0882dc731a61af20
+SHA256: d58cf5c9da27137215b3a40fb59e2282024608109c5afe3f0068ebcbb3fd134c
+SHA512: 9b59b4987c528fd092dc48d1c7e680dd18f0746573b9797064cc41d3a6fd71cbac7028eb8be890ba57927bc448c5b28bcd80d35c10f6624a67f6bcbfa96263ad
+
+Package: glibc-nodejs
+Version: 26.13.1-1
+Architecture: all
+Pre-Depends: glibc-repo
+Maintainer: Error
+Depends: glibc, gcc-libs-glibc, curl, tar, xz-utils, bash, coreutils, ca-certificates
+Section: devel
+Priority: optional
+Homepage: https://nodejs.org/
+Description: Node.js runtime with glibc for Termux
+ Isolated Node.js runtime built for glibc, installed without replacing
+ the Termux system Node.js. Node.js 26.12.1 for ARM64 or x86_64 is
+ downloaded from the official release and verified with a pinned
+ SHA-256 checksum.
+Filename: dists/termuxreaper/main/binary-all/glibc-nodejs_26.13.1-1_all.deb
+Size: 3640
+MD5Sum: 3a55a6f96dbc500d4c0027bdfd1f46c3
+SHA1: 14650991095166b5cd80c70bf2511f78b7ed0004
+SHA256: 63424b3557658617bba1dff1768a213f3b728a3176376ab9a1f4a3c9c2f37644
+SHA512: 2cc1cd01f93d42edf2dfed9dac05452ed3e4675698244f0542e39236fb210ad44cfe4c6ca81e2ef31480521635d1e61b059761e027aa2c1005b9b2511877b26a
 
 Package: gobuster
 Version: 3.8.2
@@ -205,6 +1007,42 @@ SHA1: 6e04eacd3657a8227a4a7fcab76618c324d73773
 SHA256: debc23810c8922c87984acdc3326bfbbf100561ba708713aacced4d66422e79d
 SHA512: 0d2d2ae4a1e1956b986f0a3f88205d6005011216f48cd7038c805899a800765ec276c590f4dc67b13402d9d4d73fc5fa9f5e74e8412f60910b9c4fe5357ffaaa
 
+Package: gophish
+Version: 0.12.1-termuxreaper
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip, build-essential, sqlite
+Section: security
+Priority: optional
+Homepage: https://getgophish.com/
+Description: Open-source phishing framework
+ Gophish is a powerful and easy-to-use phishing toolkit designed for
+ security professionals to run phishing campaigns and track results.
+Filename: dists/termuxreaper/main/binary-all/gophish_0.12.1-termuxreaper_all.deb
+Size: 1576
+MD5Sum: f9060f3de9c230cea8c46a356e94a095
+SHA1: c5a8a3071bb31862f62d81d10e92f76dcb031b20
+SHA256: 67784c86658d181f0f66c6fa2291042d3cc9e426132ff2770a23e7127a472a19
+SHA512: a76281b2d6a1d32ffffeed888b7835bbea25aeea9dad0b92650f55987238cc5e7f0ca9052021fc6a498ded08293481fe4bade4a855c7e8eb97a6ca110880c6f0
+
+Package: gospider
+Version: 1.1.6
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/jaeles-project/gospider
+Description: Fast web spider written in Go
+ gospider crawls websites to extract endpoints, JavaScript and CSS
+ links, forms, and more for fast attack-surface discovery.
+Filename: dists/termuxreaper/main/binary-all/gospider_1.1.6_all.deb
+Size: 1312
+MD5Sum: f56288f7c234543c496d0fe7bfcc0f60
+SHA1: 289881b51c76deddca7c14097247ea68872c373b
+SHA256: 3c99f0b432b5fab592a7d4150f4e2a8f0eaf8d78cc4edc4ec196b9beba2bb5ea
+SHA512: ef5f99b0be1bd72fb527857a9f0448810b93cc665793f3abf2a9389e0374305ea792ced229b7e71ecfb98112bd9cfe760ec64efb9d6dd95516174633b6cbedab
+
 Package: gowitness
 Version: 3.2.2
 Architecture: all
@@ -223,6 +1061,96 @@ MD5Sum: 76e7bd7eaea8b41cf6156f890e5cfa9c
 SHA1: 0653c23600c03b507a5693d8796a0277d01ace2b
 SHA256: 215a8361a7930dc2540c6ad47be9e1ded837ce15255ded98c43ced0f67329f5d
 SHA512: e61a681f76a92b765886baed9cf46d03bef5de76c1535ffaf225c06309033869468bbd6f02153022cff003c782f7a9cef37a51b0177bd776aeb31744899fed86
+
+Package: hatcloud
+Version: 1.0.0
+Architecture: all
+Maintainer: Error
+Depends: ruby, git
+Section: recon
+Priority: optional
+Homepage: https://github.com/HatBashBR/HatCloud
+Description: CloudFlare detector and information gatherer
+ HatCloud identifies websites protected by CloudFlare and extracts
+ origin server IPs. Useful for bypassing CloudFlare protections
+ during security assessments.
+Filename: dists/termuxreaper/main/binary-all/hatcloud_1.0.0_all.deb
+Size: 1256
+MD5Sum: 52f008f31e8c8b92c248fe42cfb7ddf3
+SHA1: ab5cac3d2de4b0f97a9fd9367073ad45d80ba971
+SHA256: 925f1991c966b3042622107e66b82406fd34b22af12bd3c3b81d76541389cc62
+SHA512: c51060f3596ee451ad98089e1dea710beed3563edee38e621f3c2deb10348dd20effae063925255a4ba994d2eed9a12cfaa18b5acf80041f909c67a5d0159315
+
+Package: haxrat
+Version: 1.0.1
+Architecture: all
+Maintainer: Error
+Depends: git, npm, apkeditor, apksigner
+Section: security
+Priority: optional
+Homepage: https://github.com/Anon4You/haxRat
+Description: Cloud-based remote Android management suite
+ HaxRat is a Node.js‑powered tool that provides remote management
+ and monitoring of Android devices. It supports features like
+ screenshot capture, live logging, microphone recording, GPS
+ tracking and APK building.
+Filename: dists/termuxreaper/main/binary-all/haxrat_1.0.1_all.deb
+Size: 1236
+MD5Sum: 0d6f24eb99d4a64c0ca4bfc95eb62dd4
+SHA1: fb2551bd446a1dc4e85fecd69f2bd5775f646142
+SHA256: 04a51864a492c03be2d56301cbb33a8cb2962b4329121299b63c6f2ba6d5adcb
+SHA512: 7aa2f4a311eec98c82cf529b04587a90b9bbcd8de470ce8188eb7035cc79b4a103689558a3ebe282fee2ba61415ae8a2b30c779157893d94dc3aea801de850d2
+
+Package: hermes-agent
+Version: 1.0.0
+Architecture: all
+Maintainer: Error
+Depends: python, curl, clang, rust, make, pkg-config, libffi, openssl, python-psutil, python-pillow, python-cryptography, file, termux-tools, libheif
+Section: ai
+Priority: optional
+Homepage: https://github.com/NousResearch/hermes-agent
+Description: AI-powered coding assistant and workflow automation tool
+ Hermes Agent is an autonomous AI agent designed to assist with coding,
+ research, and complex task automation through natural language commands.
+Filename: dists/termuxreaper/main/binary-all/hermes-agent_1.0.0_all.deb
+Size: 2300
+MD5Sum: 66de8a9db5c15116369d2ee669506803
+SHA1: d66a77992bdf8106e3b68a9f2774a1902f76ecba
+SHA256: 83ca96458d59efa6835241da7e9a52998d42bf18a1989325cb679e29f2090a48
+SHA512: 34c3b96939e4e343862b40908ad127aa4970d0cbfa82f18f02bc47cb4c99f51222c10f51c8298b5cc35d4d399cda639352b8c1fef1c0e962db41943b5c23908b
+
+Package: holehe
+Version: 1.61
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/megadose/holehe
+Description: Email OSINT tool
+ Check if email accounts exist on 120+ platforms
+ (Twitter, Instagram, Snapchat, etc.) without direct access.
+Filename: dists/termuxreaper/main/binary-all/holehe_1.61_all.deb
+Size: 1160
+MD5Sum: 46208cbdb3cb9527d88ac4524413ef4d
+SHA1: 90a9f39ff0ac672b174afd515afb147ff8369d37
+SHA256: 4925868e99820466577f3bc9564e9715610ad2604f4a7d6abb452ee40bd716ea
+SHA512: 801f8e12bd4382d58541e2f3b1809a9b5c9fbad10b1b2b831d5e8135451ccb3b40a6d763cad9077869f9dfab7899e8dc4f30a04ca35dc7eb3a619bd08d05cfac
+
+Package: hound
+Version: 0.2
+Architecture: all
+Maintainer: Error
+Section: recon
+Homepage: https://github.com/Anon4You/hound
+Depends: git, php, nodejs
+Description: Simple and light tool for information gathering and capture exact GPS coordinates
+Filename: dists/termuxreaper/main/binary-all/hound_0.2_all.deb
+Size: 1548
+MD5Sum: d6ae04feafa6809a56b3718da5ddadd2
+SHA1: f792397e27f2be2dbe16c68593e7a5610338cb86
+SHA256: 3fdd03ee40d1e23012b147ac1389fa3c5d0c3990bc731a628cecd60409b9e883
+SHA512: b33a6e075da5656978507d209e1ca0a8378153b2424d379ba5e0a6993c223fd2c2a2d540d435d843d53cad5a0140b8ac2b309b45396caa7d69b5b20e2626a4b1
 
 Package: httpx
 Version: 1.13.1
@@ -249,6 +1177,85 @@ SHA1: 15754ff619214f5693e54ea4df345ccacf2e6d51
 SHA256: 715a86db8a5c305f1f5ef577d2bad78e6bd35faf17ba4b025effe6a3e5fa38a5
 SHA512: 781b6fa4acfc55aff8e9c4713dc8b203590a152e3d1c5179f489d42dc47e9a526ebd2bf20bd16d71b1f8c74dee5f36d1cdd87c002b9e12b2ddf586caea0c0936
 
+Package: infect
+Version: 1.03
+Architecture: all
+Maintainer: Error
+Depends: apkeditor, apktool, metasploit-framework, apksigner, libxml2
+Section: security
+Priority: optional
+Homepage: https://telegram.me/nullxvoid/
+Description: Android APK backdoor injector with Meterpreter support
+Filename: dists/termuxreaper/main/binary-all/infect_1.03_all.deb
+Size: 7472
+MD5Sum: db80dad20546b76f456348f47a6c86f4
+SHA1: 0dc2700bfc15d19d5218532d5d19e1d75861b0fa
+SHA256: af526df8a563590c40f2ae18ec3eb2578cdc34916421162717a5ba49eae28e08
+SHA512: ef5602f593959016735f46eba10a77157b42c8b44b795efdf48c89abd25abfb36a30b10ac0f5f5d9bff7bff95cdfd30d23993e7a51f8f7dbaa551f9e95fd369d
+
+Package: instaghost
+Version: 2.3.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-pillow, curl
+Section: social
+Priority: optional
+Homepage: https://github.com/Anon4You/InstaGhost
+Description: Advanced Instagram OSINT and intelligence tool
+ InstaGhost gathers Instagram profile data through instagrapi and ships
+ a CLI, an optional local web gateway, and a Telegram bot.
+Filename: dists/termuxreaper/main/binary-all/instaghost_2.3.0_all.deb
+Size: 1792
+MD5Sum: 4bf4c86134e78faa7e2c20cb59a57fe4
+SHA1: 90020ae23acfd197c2126fdc6f87b6df34cba684
+SHA256: 4595cff10caa71c22774b2f12347082c0ef50607332030b394520e60f528398f
+SHA512: 5a9b5e1a1d25fd61cdd0298abc3f7605877f43be7d8062ad522f2c1e14bc230ecf2452eeeae6fb22946922acb6b016ddf02a31c5bead0a8b2f1ba6818d136b89
+
+Package: instajack
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: python,python-pip
+Installed-Size: 1
+Section: social
+Description: Instagram old account jacker
+Filename: dists/termuxreaper/main/binary-all/instajack_1.0_all.deb
+Size: 10960
+MD5Sum: 3f13fd08c99dae6c136fbfb295d84caf
+SHA1: c1b27bea52d9739a13b23cd20f431cc6b274c3c9
+SHA256: a27a2e81e2648394a0348fa10b899525b63a98efefe3b55ce59174c4f0a03f1e
+SHA512: 53e3c771aab79c52b2f6a8eb5dbb2514b5327306ed32abc2477ec4d3671a9c652831ea44d29aff16ac12a028ce6ea70efd54780af40a6faa6f0f998272036efb
+
+Package: ipinfo
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Installed-Size: 48
+Depends: python,python-pip,termux-exec,termux-tools
+Section: recon
+Description: Ip address information gathering tool for termux
+Filename: dists/termuxreaper/main/binary-all/ipinfo_1.0_all.deb
+Size: 3348
+MD5Sum: ec9bc26fb5edc1e50c4f9c5a25c4c0fa
+SHA1: 373d633857b517bc2eff5b1c5533e5a741833385
+SHA256: 2fcce8bec8856cbc1f8450947799b35e0dc06e3f169414738a25dd7b95e46577
+SHA512: 46a1e949243497e412f80b910c56e3cc675ea2d0dca22722cffd29429d511d0c26ffa265daa978579c01ac480fe4adb9a07d72f1c67df94ac5056c7fe317cc3b
+
+Package: iplookup
+Version: 1.0.0
+Architecture: all
+Maintainer: Error
+Depends: termux-exec,termux-tools,figlet,toilet,pv
+Installed-Size: 36
+Section: recon
+Description: Ip address info gethering script..
+Filename: dists/termuxreaper/main/binary-all/iplookup_1.0.0_all.deb
+Size: 1084
+MD5Sum: fcaefdc7d3987ecac051eb1dd46809ec
+SHA1: e2d083fb3e98877d0aac0b22d6c55f4c410c1068
+SHA256: 046704469e3d42f256901967b0a00390b64321bcb66beac6a5efa8acfdc37a2a
+SHA512: 20128f47dcf9e46e67693f8884f579a1f903a82adeed37acb3d68a191360824ca61cf0580ac2eba9502bc3d313224cdf508000febd5cf8d3c4de0663102aa395
+
 Package: jadart
 Version: 1.4.0
 Architecture: all
@@ -267,6 +1274,27 @@ MD5Sum: eb9f28f0c14234ea28f3dcd6a7fcc7f9
 SHA1: 88a7cb3f1d09621eacfada022c9358bf67389f07
 SHA256: 0bb632d91da40cfc49646f73bd34dd454c2239940616da0b766d5c5b1cbfbada
 SHA512: 78ff3cb25cdf305c0748cb32b530f33a80d36aaecb73dd1453e0fe6a9c0aec9ed4d831bcaa2fb0ab29ecd8d25ef87f85f4c8fb5301bb78ce0900650b83602722
+
+Package: jcode
+Version: 1.5.0-1
+Architecture: all
+Pre-Depends: glibc-repo
+Maintainer: Error
+Depends: glibc, curl, tar, patchelf, findutils
+Section: ai
+Priority: optional
+Homepage: https://github.com/1jehuang/jcode
+Description: Terminal coding agent harness
+ jcode is a multi‑session coding agent harness with a fast local TUI,
+ persistent memory, and MCP support. This package downloads the
+ official Linux binary and patches it to run inside Termux's glibc
+ environment.
+Filename: dists/termuxreaper/main/binary-all/jcode_1.5.0-1_all.deb
+Size: 1840
+MD5Sum: b5c08f91a0758c972f4af4cfc3338b81
+SHA1: 6603f0a05e64e627860c0a4c72597743f6525291
+SHA256: 49378e53121e4c41781c78c907378d8fd35a32ba07e44098781c62fb3d211b49
+SHA512: 017672d5a581bdb742fd286f55ac41507fb39dc0381ed1550f7052deb3b4d3705d0e0ac7cfcaecbede48665eef0299d6b195a94844f7b88f21f7477e0be5d1df
 
 Package: katana
 Version: 1.9.0
@@ -287,6 +1315,370 @@ SHA1: 96010af2b3946f6bbab7e7f51e3a67cb4b25a3c4
 SHA256: c187533e2569eeefd9d87cbc35db5ab4e664b0b26a9a8791734121bed305bbe1
 SHA512: a6cee0b7fdbc910d23b19029f19b2904a848b4ca03cada46b4bee135e5f1a1192485ae6b29d0a376fd626f0a5c1447a8a9aeed44d56c6fce35b50685f5f2748b
 
+Package: kerbrute
+Version: 1.0.3
+Architecture: all
+Maintainer: Error
+Depends: git, golang, make
+Section: security
+Priority: optional
+Homepage: https://github.com/ropnop/kerbrute
+Description: Kerberos brute force and enumeration tool
+ Fast Kerberos pre-auth brute forcing with:
+ - User enumeration
+ - Password spraying
+ - AS-REP roasting
+ - Performance optimization
+Filename: dists/termuxreaper/main/binary-all/kerbrute_1.0.3_all.deb
+Size: 1300
+MD5Sum: e8f5353bccde968fc1f3b5ca0ee63659
+SHA1: 27527800a3c45020e10edba7a599646a6ba301b6
+SHA256: d79d777ea282691f15d904c1d0bc5d5f17209b5bd19f6603ab8506bb05bba87a
+SHA512: 89b10971bc90b9594eb0f5539b64b8cf1040fe019694afc15dd4da6fef1ce8826651df8022b6713d1a378935502ff732b0a06ce92df64ffb6935ba58d3161c05
+
+Package: kimi-code
+Version: 2.8.0
+Architecture: all
+Maintainer: Error
+Depends: git, npm, ripgrep
+Section: ai
+Priority: optional
+Homepage: https://github.com/MoonshotAI/kimi-code
+Description: AI-powered coding assistant for the terminal
+ Kimi Code provides intelligent code completions and AI assistance
+ directly in your terminal, leveraging Moonshot AI's language models.
+Filename: dists/termuxreaper/main/binary-all/kimi-code_2.8.0_all.deb
+Size: 1032
+MD5Sum: 3dd9a2f2c91b00b63485383c1dbae5b9
+SHA1: 541b0796c0b64b9c6fc756f6dfea9e662c25aa8d
+SHA256: aaf7197fbfc74cda029e99bd44771507d61176651d6c1eb316de2f293e42f123
+SHA512: 7d8e759f73e3d735e48223a97de7d9cda1a7539c7620e1a0b31c17d03b11387910797b1cd822b07a0628ad33baa6f0569f104bcd5ede6823e165140fc30c190a
+
+Package: knockpy
+Version: 9.0.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-cryptography
+Section: recon
+Priority: optional
+Homepage: https://github.com/guelfoweb/knock
+Description: Subdomain enumeration and reconnaissance tool
+ Advanced subdomain discovery featuring:
+ - Multiple enumeration techniques
+ - DNS reconnaissance
+ - Certificate transparency logs
+ - API integration
+Filename: dists/termuxreaper/main/binary-all/knockpy_9.0.0_all.deb
+Size: 1232
+MD5Sum: 216133aadd38c807dbaa0e434d5669f1
+SHA1: 76ac6b082e878443a92bb7184ff3f81d6e238f9c
+SHA256: aab00091c33c7d515b59410cd6d1a70d5906b05c3877a96c76cb7810a03ca907
+SHA512: 84dda1a15181f0f8d5de386ab4ca84560d390b515d3bf858d1ea49343bca962ee87672cfa6becb2ec30b8122d9885d54055ecd53dc6bb6b10334e7677526ca15
+
+Package: laudacode
+Version: 0.13.6
+Architecture: all
+Maintainer: Error
+Depends: curl, tar
+Section: ai
+Priority: optional
+Homepage: https://github.com/Anon4You/Laudacode
+Description: Tiny, fast AI coding agent built for Termux on Android
+ LaudaCode is a single ~7 MB Rust binary built Android-first, with no
+ Node.js runtime and no OpenSSL. It reads your project, edits files,
+ runs commands and fetches web docs using any OpenAI-compatible API
+ (OpenAI, OpenRouter, Groq, DeepSeek, Together, Ollama, LM Studio,
+ and more). Supports approval modes, colored diffs, image input,
+ streaming responses, 17 built-in themes, session persistence,
+ checkpoints, branching, MCP tools, LSP diagnostics, and slash commands.
+Filename: dists/termuxreaper/main/binary-all/laudacode_0.13.6_all.deb
+Size: 1820
+MD5Sum: 7a8e2a4e6b4c3a16ff95712028a328b4
+SHA1: ae804943d72132a6c152839c2522de52cd2d5c00
+SHA256: ba20416541d188b9d0d1baaaa71eb5ea93f4c6ed398dd58ef6fc54194528dc67
+SHA512: 38d298f10cec2d4cdd75991d334ba87977e164707eb94553e2b1828dfab2d2abe0e2c448e566440263d2b5688f589130c43ced57ee17f3f87b4b87d4419e1cd4
+
+Package: lazyvim
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, fzf, fd, ripgrep, neovim, npm
+Section: editors
+Priority: optional
+Homepage: https://www.lazyvim.org/
+Description: Modern Neovim configuration framework
+ LazyVim provides a powerful, extensible Neovim setup with
+ pre‑configured plugins, keymaps, and IDE‑like features for
+ a streamlined development experience.
+Filename: dists/termuxreaper/main/binary-all/lazyvim_1.0_all.deb
+Size: 1484
+MD5Sum: de2924a3d6804cef2dcb5ef20a516f46
+SHA1: bf9cdf288c9df3c9caf23d9b4732abe253f6ac96
+SHA256: 89357c1d89fba709f691b1fbdc5545e65cfda7c1b5d1bc2a0cb3eced63a07b44
+SHA512: adc4f8a1bc79bdcb4d353b69cc04861c10f1d2b60f0620338b500bdff0b33a7d33bb9673026566d52dd699f1323e726f83e6b0f164c5db31292226ddf253fffe
+
+Package: linkwizard
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://telegram.me/nullxvoid
+Description: Powerful profile link finder for Termux
+ Searches DuckDuckGo for a term, filters results to domains in domains.txt,
+ and common profile paths. Extracts profile links and generates a stylish
+ HTML report. Domain list can be managed with 'linkwizard domains ...'.
+Filename: dists/termuxreaper/main/binary-all/linkwizard_1.0_all.deb
+Size: 38324
+MD5Sum: 5ba0a3d69371a2a85420cfdf0aac27e2
+SHA1: 201759464df9da429a66558d417f16973694b9f7
+SHA256: 8b13ec0b90c6990b9ae3ac1609822caba2e9ff8b57176d24e32c42e0bffe29f0
+SHA512: 7d02b399032d863b810b3cee86d6235aaa655319f512b6f791e468298d27425ddb2a623f3886e0a925cb5322a92956b71ea647c85a907151e19c78f441f9ad66
+
+Package: linux-exploit-suggester
+Version: 0.9
+Architecture: all
+Maintainer: Error
+Depends: git, perl
+Section: security
+Priority: optional
+Homepage: https://github.com/PenturaLabs/Linux_Exploit_Suggester
+Description: Suggest kernel exploits based on the OS/kernel version
+ linux-exploit-suggester is a Perl script that checks the running
+ kernel version and suggests applicable local privilege escalation
+ exploits from its local exploit database. An essential tool when
+ auditing a freshly rooted machine or preparing a CTF.
+Filename: dists/termuxreaper/main/binary-all/linux-exploit-suggester_0.9_all.deb
+Size: 1188
+MD5Sum: 998da9176829076fbc50d5ba03b29f10
+SHA1: c973e5da1a57f812189021584077f4ffc559abb3
+SHA256: b29b0b8e20c3eecccd789602fba56ecfa13d054e5deb03f4d589b33bd804adc4
+SHA512: 902db72eb72c8d4268004dbbf5e2a8f236526a40171f8fb1e379acd06c2b42faf6ad48e679ac80c5989db27162533810f90f08681f75b9b820d39a09bea6ea49
+
+Package: locateme
+Version: 1.2
+Architecture: all
+Installed-Size: 202
+Maintainer: Error
+Depends: php,jq,openssh,figlet
+Section: recon
+Description: Live location tracker using google maps
+Filename: dists/termuxreaper/main/binary-all/locateme_1.2_all.deb
+Size: 39532
+MD5Sum: ff02d8f144fb68baf50dca0f292cf17c
+SHA1: c9902fe279452ea57b115b8696b0bff23a7eaa9c
+SHA256: bb247ca3025f07ffa22b5e5b666067201d401a36e7df96ab4efc7ed1ecf9a6dd
+SHA512: e6f8b1cad91e8cdb0e7bcb2488e75507cad06f3aa37ffbb21df35980dc836f31a0e1b4839f5228d6b665b30752e84c4a40123ff478b98e08f01a7fb31ad65aac
+
+Package: lunarvim
+Version: 1.4.0
+Architecture: all
+Maintainer: Error
+Depends: git, make, python, npm, rust, fzf, fd, ripgrep, neovim
+Section: editors
+Priority: optional
+Homepage: https://www.lunarvim.org/
+Description: IDE layer for Neovim with sane defaults
+ LunarVim provides a modern, feature-rich Neovim configuration
+ with sensible defaults, LSP support, and extensive plugin
+ ecosystem – completely free and community driven.
+Filename: dists/termuxreaper/main/binary-all/lunarvim_1.4.0_all.deb
+Size: 1348
+MD5Sum: 528aa15f103aeaafdf78ee02d8d727b2
+SHA1: 31845ea306210ac71bc1f8eb879c76dd0ee6e7ca
+SHA256: 28d9c77e5ca1253bc54a2abcb12cef854d244ba45a0f2ae747d6e769b50f7b87
+SHA512: 494ad1958700cca42d20b5f91acc9fbd8725bf7c0682091bdeaeb2b9d85349362607bd9ac470bd69797e70aa3dbd7fba86b2c1b783a1a70b5dfb36c3eee02f5c
+
+Package: maigret
+Version: 0.6.7
+Architecture: all
+Maintainer: Error
+Depends: python, python-lxml, python-pillow, python-psutil, rust, make, pkg-config, cmake
+Section: recon
+Priority: optional
+Homepage: https://maigret.readthedocs.io
+Description: OSINT username search tool with 3000+ sites
+ Maigret collects information about a given username across
+ thousands of social networks and websites. It provides
+ detailed reports and supports recursive searching.
+Filename: dists/termuxreaper/main/binary-all/maigret_0.6.7_all.deb
+Size: 1208
+MD5Sum: 055c3f307323c68f10b90dd79646a670
+SHA1: f93ba514b8f452d9bd2b7932392287ed26fb2894
+SHA256: 44d7c7d67ca47272bc67531304e2e3266b6ff73e61ca99aed3f90364a17ec5b8
+SHA512: f7739c6839c1d9d31d32c429dfd7275debffbbd8f13f87c019fbc3963dfc952fab3c044a075095540e644923a4d825925649504a708d052b81e104d6283009d4
+
+Package: mantra
+Version: 3.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: security
+Priority: optional
+Homepage: https://github.com/brosck/mantra
+Description: API key hunter for JS files and web pages
+ Detect API key leaks in JavaScript files with:
+ - Multiple API provider patterns
+ - JavaScript file analysis
+ - Web page scanning
+ - Custom regex patterns
+Filename: dists/termuxreaper/main/binary-all/mantra_3.1_all.deb
+Size: 1324
+MD5Sum: fc6ae91a06d30190c7b5cccdd733127b
+SHA1: b7e0917dc660732b3bbd79a8984f6df2e68753f7
+SHA256: d4f2be26610283c92d27bbd0db52e635e7e21a9f801eed5e4ef1806ad90c4f66
+SHA512: ef9e49acf64825755a9b0d6046185615847c7d5b0d6b00f5bb19805fc014c453d06a491aeef1d1abde99fddea1eeb4d802a6381595d5ea795a07e60cbca18d4f
+
+Package: maskme
+Version: 1.0.0
+Maintainer: Error
+Architecture: all
+Section: security
+Description: Give a Mask to Phishing URL like a PRO
+Installed-Size: 32
+Filename: dists/termuxreaper/main/binary-all/maskme_1.0.0_all.deb
+Size: 1592
+MD5Sum: 8d4d4613a0ad12afe253fcdab153446a
+SHA1: d0844ddf4013f7b4d9c9ecefe276289bc7dfa7a0
+SHA256: bfb2a76f7652c32e19b97bde726cd339e0495172c843efc50ca79e2b04e67d49
+SHA512: 170267608f5047b13d404b2a0bdd884ae08bda9491d15892628079e82723feeeecec8b8519cdea2f49a9cb9db8ee11404ecdeb1041e4eff4ce2a6f6da9e7d51c
+
+Package: meg
+Version: 0.3.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/tomnomnom/meg
+Description: Fetch many paths for many hosts - without killing the hosts
+ meg is a Go tool for fetching many paths for many hosts in parallel.
+ It can check a large list of hosts against a large wordlist of paths
+ without flooding the targets.
+Filename: dists/termuxreaper/main/binary-all/meg_0.3.0_all.deb
+Size: 1312
+MD5Sum: e473ca7844f63e213717f21dda491706
+SHA1: cc0086d5dca6851c789cb3fb6f14cbcf6438854a
+SHA256: 7317d224b16e10cb96934befa61cb65a809e356b7d5fdfd122e09d8dd68e6b73
+SHA512: 42c9d6ec47f8ea6fffbefd7f687765c11089c908c687f150918cdc229f0e564a067568086755e1b627402e57d0d2f6ff01516b4a05d1c6f2f922b77ab63df155
+
+Package: metabigor
+Version: 2.2.0
+Architecture: all
+Maintainer: Error
+Depends: curl, tar, git, golang
+Section: recon
+Priority: optional
+Homepage: https://github.com/j3ssie/metabigor
+Description: OSINT tool without API keys
+ Metabigor is an intelligence framework designed to perform OSINT tasks
+ without requiring API keys. Features include network discovery, ASN/IP
+ lookups, and command-line search engine queries.
+Filename: dists/termuxreaper/main/binary-all/metabigor_2.2.0_all.deb
+Size: 1440
+MD5Sum: 4bf8218d9d0592f843e0e99c0b156db6
+SHA1: 850bf9fda1186fa73898669dfc2f409b41b7f0ea
+SHA256: 53fbd171eb1379e9f0ee03ab116874f2ff34e0c17abe2be66d03d1c64aa9706b
+SHA512: 154e6cf2dfa84b33e85a53b4eb9b8355213b6b6007e273d43c45d8724dff83ee9ea61a72065ee48019673824e7f25d2ec7c1c9ab9395712492621e666a1a68e6
+
+Package: metagoofil
+Version: 1.5.1
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, git
+Section: recon
+Priority: optional
+Homepage: https://github.com/opsdisk/metagoofil
+Description: Search Google and download specific file types
+ metagoofil is a Python tool that searches Google for specific types of
+ files publicly hosted on a website and optionally downloads them to the
+ local machine. Useful for OSINT gathering and penetration tests to
+ determine what files an organization is leaking to search indexers.
+ It defers metadata analysis to tools like exiftool.
+Filename: dists/termuxreaper/main/binary-all/metagoofil_1.5.1_all.deb
+Size: 1316
+MD5Sum: 147955eca10e69ba390db207ef717f0a
+SHA1: b00c28eb2a005ee81fc6051f34aff552dd44062f
+SHA256: a5bd63415d503644e07b5734b649fd826a1314b97bc8c30fbeb01768b542c1c5
+SHA512: a9ae3bc592b11b200009009758f20cd76e44743b323899cb3b65e343bd9b38d62069f4358526aae982e1e30b16de508b8ce34aea67f176a306dd727895ac3a16
+
+Package: metasploit-framework
+Version: 6.4.142-dev-4
+Architecture: all
+Maintainer: Error
+Depends: binutils, python, autoconf, bison, clang, coreutils, curl, findutils, apr, apr-util, postgresql, openssl, readline, libffi, libgmp, libpcap, libsqlite, libgrpc, libtool, libxml2, libxslt, ncurses, make, ncurses-utils, git, wget, unzip, zip, tar, termux-tools, termux-elf-cleaner, pkg-config, ruby, ruby-nokogiri, apktool, apksigner, gawk
+Section: security
+Priority: optional
+Homepage: https://www.metasploit.com/
+Description: Penetration testing framework
+ Metasploit Framework provides exploit development, payload delivery,
+ and post‑exploitation capabilities for security assessments.
+Filename: dists/termuxreaper/main/binary-all/metasploit-framework_6.4.142-dev-4_all.deb
+Size: 3564
+MD5Sum: 2d2ace3fcd0429594c8971c8e20c7f8a
+SHA1: e9a41f6baeb317b5dd10a5fb0cd30441dd6bc9a6
+SHA256: ffab7ce9a677723c3ada0e398cf0fe51f20b4c28a5e079105a4b3d1bfa956517
+SHA512: 78642ab7c3c8e70f35e977320e2cf7d9f39ce8e6e68ac505497f1d9b95f366f70c5f4ac1ee322b2f99d84a9b7439c26de710dc7314b005c7b44a4523b0a01e44
+
+Package: mimocode
+Version: 0.1.18-1
+Architecture: all
+Maintainer: Error
+Depends: curl, clang, glibc, tar
+Section: ai
+Priority: optional
+Homepage: https://github.com/XiaomiMiMo/MiMo-Code
+Description: AI‑powered coding assistant (glibc wrapper for Termux)
+ MiMo‑Code is an intelligent code completion and generation tool.
+ This package downloads the official Linux ARM64 or x86_64 binary
+ and runs it inside the Termux glibc environment.
+Filename: dists/termuxreaper/main/binary-all/mimocode_0.1.18-1_all.deb
+Size: 2264
+MD5Sum: 9f20dd4bd82b2b079bc6655756b205d0
+SHA1: 242ea061f7f9eae5cc55859118fd064eeb8f94cd
+SHA256: e07f3a2c60895d2a23950bd5ec17092dadd0faffa1eddc08439cd2771118991c
+SHA512: 12a766e2963ebef4f6c351c26504637665aa11bf8330448beb4ded713578f549e5425c72448b2a2716b78bc4b69e3b0ad5582d648b280f09ab62ea72c8234ebc
+
+Package: mmx-cli
+Version: 1.0.29
+Architecture: all
+Maintainer: Error
+Depends: npm
+Section: ai
+Priority: optional
+Homepage: https://github.com/MiniMax-AI/cli
+Description: CLI tool for MiniMax AI
+ Command-line interface for interacting with MiniMax AI models,
+ including chat, completion, and image generation features.
+Filename: dists/termuxreaper/main/binary-all/mmx-cli_1.0.29_all.deb
+Size: 972
+MD5Sum: e554ef10b751121a4e25e26650a0198a
+SHA1: a8d679a9750e5622c222fa2a24b42f673e7d4e04
+SHA256: fdedc128ecd0d97630fbbe2a2e0a63e86859f0b466a8964fd0a4c85a9e439499
+SHA512: 7a83cabaa785032ac0c669ab23cddc79cbd2b6a0ed76af2360550f645f287dc78c0a65f443d66f3f2b6d1c6e1a831cf44127875ceb56f4cc8021aa556d1cd668
+
+Package: muse-cli
+Version: 1.4.15-2
+Architecture: all
+Maintainer: Error
+Depends: curl, ca-certificates, git
+Section: ai
+Priority: optional
+Homepage: https://dev.meta.ai/
+Description: Meta's terminal coding agent powered by Muse Spark
+ Muse Code plans, edits, and runs commands to complete coding tasks,
+ with approvals, an OS sandbox, multi-agent worktrees, session
+ messaging, and MCP support. This package installs the official
+ statically linked Linux binary and runs it natively through a sysfix
+ shim on aarch64, without proot. x86_64 is not supported yet.
+Filename: dists/termuxreaper/main/binary-all/muse-cli_1.4.15-2_all.deb
+Size: 9876
+MD5Sum: 47cabcacc26738132a87ea382ff095f4
+SHA1: 5b9de0c22d46009caafeb0b2509608efb74e9c5f
+SHA256: 9141eeb238e1f443a7d9a830704af796e34cb652498a451544294359b3846bab
+SHA512: 6f4484fc488c19c2b14a5d12fbc3fed402545310a9640be4cf73b566dc4c0c9d5c4e85ff012bd5010d13e209e7f93652613576b967cdaaee7ba2dd29bb6653ea
+
 Package: naabu
 Version: 2.8.0
 Architecture: all
@@ -305,6 +1697,25 @@ MD5Sum: 9385c53441df6b6736c2d445e4768919
 SHA1: 276dab65833430c69e032d5e8dcabe5e847a8517
 SHA256: 881520940b29a7d1afe3422c34c3e5dd9f55fc6fae7df391051ef4b441fc3119
 SHA512: e4a7ba4b2147f3b0b6bc278cc591456ac4b906cbb7efecd64f9ca30876e5ed5f6fef4ce38df60ba7ce959cd8b71ac7744486e52511f0dd27a7d56c37752dd88c
+
+Package: nethunter-cli
+Version: 2026.3
+Architecture: all
+Maintainer: Error
+Depends: proot, tar, axel
+Section: security
+Priority: optional
+Homepage: https://www.kali.org/
+Description: Kali NetHunter Rootless Edition CLI
+ NetHunter CLI provides command-line access to Kali NetHunter tools
+ and packages without requiring root access. Enables penetration
+ testing and security tools through PRoot environment integration.
+Filename: dists/termuxreaper/main/binary-all/nethunter-cli_2026.3_all.deb
+Size: 2156
+MD5Sum: 2d517f69a80f933bcdce561f92847cd5
+SHA1: 3384c20657f399d7f9328823364b000b106b110f
+SHA256: 063e71e97b99ef0a28d155b5abd4499bdc119a2aeecef38cc8a4b88ee22c79a7
+SHA512: d805eae3acd65ac3beba3e92ad29f9383f8bfb50f4d60eabe91d23e384c7c0565cbfcdc7b09391ed44e4f9330d07d96b69613768e5575cd50627e18298bd0462
 
 Package: nikto
 Version: 2.6.1
@@ -344,6 +1755,460 @@ SHA1: 8118c6ea0dbacabca8834b4993048abae75dd0b6
 SHA256: a20acc9e03bbeb8c7c749595f38b4e7116267f547aed5442798ac09857c3f0f9
 SHA512: 272f5c1d990582b60c133ff8e2df12e8949aa541eac70947b0805c9f11cfa05c0a41f7e888252557e1ba9a7e838349ba069502fc8474b44720027278713efa3c
 
+Package: numinfo
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, python
+Section: recon
+Priority: optional
+Homepage: https://github.com/Anon4You/NumInfo
+Description: Phone number intelligence and lookup tool
+ Numinfo is a Python tool that provides detailed information about
+ phone numbers using various APIs. It supports multiple data sources
+ for comprehensive number validation and enrichment.
+Filename: dists/termuxreaper/main/binary-all/numinfo_1.0_all.deb
+Size: 1620
+MD5Sum: 1182333e62a0eecc825ac6c322fa137d
+SHA1: 9a31865ecdccb395c3c5db25dfd4998461566445
+SHA256: e095019cffb1a7dafe7051e340e260044cb9cd79b78324040a8beb394dc82ad6
+SHA512: b5aba720b241d532083e02057d73597e7f96bedbd698c019bec829e704965f67659129abb0d80628bf97f09e5320b440c3ce28b94896ead5c70ab92bc298e432
+
+Package: nvchad
+Version: 3.0
+Architecture: all
+Maintainer: Error
+Depends: git, neovim, ripgrep, lua-language-server, clang, npm
+Section: editors
+Priority: optional
+Homepage: https://github.com/NvChad/NvChad
+Description: Neovim Configuration Framework
+ NvChad provides a beautiful and functional Neovim configuration
+ with IDE-like setup, themes, and plugins for enhanced development
+ experience. Pre-configured for optimal performance and usability.
+Filename: dists/termuxreaper/main/binary-all/nvchad_3.0_all.deb
+Size: 1316
+MD5Sum: a61b376dc3e97f3b87c36fb4c6a2fe07
+SHA1: 312972a477464393764a8fd1da075147c8953a1f
+SHA256: 7d1490101fc87fa266e6ddb418d6d8d6f3dfc08874a46043c08c90eca1a91d89
+SHA512: cd673aab0e5b9b5ccd28f1ef75d18edca77c0123b1002a22598b0b1d2af1db87e26e8ff381aae44fc9abf85522e762e2c1b468e0b26eb12d92276e088b8266b4
+
+Package: omniroute
+Version: 3.8.54
+Architecture: all
+Maintainer: Error
+Depends: npm, python, build-essential, git, ca-certificates
+Section: ai
+Priority: optional
+Homepage: https://www.omniroute.online/
+Description: AI gateway with one OpenAI-compatible endpoint for many providers
+ OmniRoute is a local AI gateway that routes requests across many AI
+ providers through a single OpenAI-compatible endpoint, with automatic
+ fallback and a web dashboard. This package installs the npm release for
+ normal Termux Node.js and provides the omniroute command.
+Filename: dists/termuxreaper/main/binary-all/omniroute_3.8.54_all.deb
+Size: 2168
+MD5Sum: c80a8d071453b79275afadd6d95e89db
+SHA1: 2e478b79e11da87ec76f799d72d9d925f43c7846
+SHA256: 1eea5b80af99689c23351cd56a4f31fb1915526da4cef94b2c44d33d3cf01788
+SHA512: 4a606fffa4cd4e6eaa7723686020243fcb47e78fa418567f6458dc79e7bdf18f59be5c4d577afee6956af32dd456cea0c87e11bfd29b06eb21ae35479ab6912b
+
+Package: onionsearch
+Version: 1.3
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/megadose/OnionSearch
+Description: Scrape .onion URLs from various Tor search engines
+ OnionSearch collects onion addresses from different search engines
+ for cybersecurity research and OSINT investigations.
+Filename: dists/termuxreaper/main/binary-all/onionsearch_1.3_all.deb
+Size: 1000
+MD5Sum: a42f37be45acd07ecac408cbacac480c
+SHA1: 99072d8594d3994191fae488737c5cc61067efa1
+SHA256: a031a90e6f5259d7d30eb5ad0b4e7fa68087dd69effdcca6c934a4f33c65dd0f
+SHA512: 5ef2b77c76dad25e78aae50a6429b466814f6c597f361c6e269029ea83935ef1804393ea4e203c83c4c1995cb5f01244562774e5941219146f35bfdd4e455599
+
+Package: openclaude
+Version: 0.38.0
+Architecture: all
+Maintainer: Error
+Depends: npm, ripgrep, proot
+Section: ai
+Priority: optional
+Homepage: https://github.com/Twigpine/openclaude
+Description: Open‑source coding‑agent CLI for cloud and local LLMs
+ OpenClaude provides a command‑line interface for interacting with
+ large language models from multiple providers (cloud or local),
+ with features tailored for coding assistance and automation.
+Filename: dists/termuxreaper/main/binary-all/openclaude_0.38.0_all.deb
+Size: 1072
+MD5Sum: ef705fc7b0c02448489bcf6e559a0df4
+SHA1: 2702c50e522a265913fb4e9516b257e3dba8d063
+SHA256: 1010535efde1146f3a596b862bb913293308ffcfa531c47e1dd1bbdeb4510dab
+SHA512: 64786167e9adb5bb4857521eff353db036d29a1c17960bdd9bde39e66c97e4a72c8c09184d5e1c2fcdd6b3e53b37b0edc5d8c1b67cfe66ebdff7c562345035e1
+
+Package: opencode
+Version: 2.5.1-2
+Architecture: all
+Maintainer: Error
+Depends: glibc, clang, gcc-glibc, python, curl, tar
+Section: ai
+Priority: optional
+Homepage: https://opencode.ai/
+Description: AI‑powered coding assistant (glibc version)
+ OpenCode provides real‑time code completions and AI assistance.
+ This package uses the glibc build and includes a wrapper to run
+ inside Termux’s glibc environment.
+Filename: dists/termuxreaper/main/binary-all/opencode_2.5.1-2_all.deb
+Size: 3112
+MD5Sum: 5f00d13b18243b835955ffc3391d4a8f
+SHA1: 8cfc65338a6f1c11deadf2f59522ef7518d4004d
+SHA256: e7c9265a0bcf6e66eb7230e07b30dc1492703c30ef446cbfc8d6593fbd310bfa
+SHA512: c279c43c8c59ca85f1b98c6d5c90c23cca1135db9ab8c3a3ec6be072e3064e99f21d1a4b621c294093d3e5bb34e15f8d72ef66159c8c6d39d138072cc6e0265c
+
+Package: osintgram
+Version: 2.0
+Architecture: all
+Maintainer: Error
+Depends: curl, tar, python, python-pip, build-essential, rust, file
+Section: social
+Priority: optional
+Homepage: https://github.com/Datalux/Osintgram
+Description: OSINT tool for Instagram account analysis
+ Osintgram collects and lays out everything a public Instagram
+ profile gives away in a local web interface. Ask in plain
+ language with a local AI model or drive the lookups yourself.
+Filename: dists/termuxreaper/main/binary-all/osintgram_2.0_all.deb
+Size: 1776
+MD5Sum: 28c0ce73d67ea27e9721890953580660
+SHA1: 8d19582154f80ff66ca9e7ba63399df02eda9df2
+SHA256: 2815ba9f1899345b16c68b5081c70c681911ecaab39812ace46226eb3468b76d
+SHA512: 0b8540c84e1b9d522ea11bb1975d978f502417fde91850d1f102d74b54af5a4853183b9b356655316024226cd0520837acfa80d84e1c0e3e5a335c4469b1450a
+
+Package: pandora
+Version: 3.2.0
+Architecture: all
+Maintainer: Error
+Section: recon
+Homepage: https://github.com/MrSanZz/pandora
+Depends: git, python, wget, curl
+Description: open source osint tool
+Filename: dists/termuxreaper/main/binary-all/pandora_3.2.0_all.deb
+Size: 1092
+MD5Sum: c5de297c73bab2b9cdc668a618340885
+SHA1: e43c07ca965edf9e8b774a76e4731d829da4d283
+SHA256: 449e99e7220a416d0bb27f5357bcc441241025681c686bc55a26434b2d7c18e6
+SHA512: edbf9f5a2ba4014a5b6f391f1cc36c951ac4a9c9357eaa0517bea1537cb9a2db57e7f4604370d63e25aedc602406b443fde2f048c785e4c1b1c0624e5fc69a57
+
+Package: parrot-cli
+Version: 6.3
+Architecture: all
+Maintainer: Error
+Depends: proot, tar, axel
+Section: security
+Priority: optional
+Homepage: https://www.parrotsec.org/
+Description: Parrot Security OS 6.3 (Lorikeet) for Termux
+ Provides Parrot Security OS 6.3 environment within Termux using
+ PRoot containerization. Includes comprehensive security tools,
+ penetration testing utilities, and forensic analysis packages
+ without requiring device root access.
+Filename: dists/termuxreaper/main/binary-all/parrot-cli_6.3_all.deb
+Size: 2000
+MD5Sum: 47c45ad9e298009a2f934286b19ec822
+SHA1: fea26ac846a90ea73c6906f6da9deb32ef5f1079
+SHA256: 225aa5f30596be6c1ab9cd252a855f72b32732c0661cef22b1f8f473c94a042f
+SHA512: 69819291e529b4ead20c9f4d28004dd51eb0934ee0b9f036a93c9f92cdff17d3834dfeb3173a0e10ea0a72d47cd6b2f61bf29264b9299c80a1c01c27fd245873
+
+Package: peass
+Version: 20261207.948540be
+Architecture: all
+Maintainer: Error
+Depends: curl
+Section: security
+Priority: optional
+Homepage: https://github.com/carlospolop/PEASS-ng
+Description: Privilege Escalation Awesome Scripts SUITE (with colors)
+ PEASS-ng provides well-crafted privilege-escalation enumeration
+ scripts for Linux (linpeas) and Windows (winPEAS). linpeas.sh scans
+ the target for vulnerable services, misconfigurations, credentials and
+ more; winPEAS.bat does the same for Windows hosts.
+Filename: dists/termuxreaper/main/binary-all/peass_20261207.948540be_all.deb
+Size: 1624
+MD5Sum: 62aab2a0e19da4004a651447944e363d
+SHA1: cd1342d9b0bc65a76908018256bc19687966cf98
+SHA256: 5f3b9a6e122ab929ac6c1cbc5c8aac6e2abc8e62aa6217bebb87b711aee16283
+SHA512: fc369a6af2d697be159e9ef1d0d1c80d0dd4951dab6811ff8c1e867424af0f018727c7e1845266c7c456a6881aa99d98e43680ded646024ace235196b15269af
+
+Package: phishmailer
+Version: 2.2
+Architecture: all
+Maintainer: Error
+Depends: git, python
+Section: security
+Priority: optional
+Homepage: https://github.com/BiZken/PhishMailer
+Description: Professional Phishing Email Generation Tool
+ PhishMailer enables rapid generation of professional phishing emails
+ for security testing and awareness training. Provides templates and
+ automation for creating realistic email security test campaigns.
+Filename: dists/termuxreaper/main/binary-all/phishmailer_2.2_all.deb
+Size: 1304
+MD5Sum: 5cdd19a969868328b9286ef618741b0b
+SHA1: defca4f056611f1c29c09b0ac415318c5f8f6670
+SHA256: db8f489c8a128c094a67dc3fb273ee6b16d86f7d19fe2a365d38321af4b5e416
+SHA512: 6ff1b0e3c68edccf23bcc1b7053ecd6956255b668e29483ef547143dd7fc9f7f70e2fd9fb35d45ff2a81e66b4b511e032b2fc95cc365b2340270592e0d32bc90
+
+Package: phoneinfo
+Version: 1.0.1
+Maintainer: Error
+Architecture: all
+Depends: termux-tools,termux-exec,figlet,jq
+Installed-Size: 36
+Section: recon
+Description: Phone number lookup tool for termux
+Filename: dists/termuxreaper/main/binary-all/phoneinfo_1.0.1_all.deb
+Size: 1388
+MD5Sum: fa4b167c89a05707f0d892e39ee8afb1
+SHA1: 09a96281338b928e122b8c77434bb683d84b5b3d
+SHA256: 177e49f75be6a8884f3c001a79e0aaf9cefdcb7d8f6d82804e91158d33478d20
+SHA512: 7b95c5447f45fe3fcffc30d0d7efcbebf2e2f188d71038dbb6c38134c6d88cfb9dd1d854cd2938cfbc2ff3773b4319d14298e6bcf2ab72af3e073c82290000f7
+
+Package: phoneinfoga
+Version: 2.11.0
+Architecture: all
+Maintainer: Error
+Depends: curl, tar
+Section: recon
+Priority: optional
+Homepage: https://github.com/sundowndev/phoneinfoga
+Description: Phone number intelligence framework
+ PhoneInfoga is a reconnaissance tool for phone numbers.
+ It collects information from various sources and presents
+ detailed reports including carrier, line type, location, etc.
+Filename: dists/termuxreaper/main/binary-all/phoneinfoga_2.11.0_all.deb
+Size: 1624
+MD5Sum: 0f3547a27470fee5b6739b1a5487207c
+SHA1: a4cb6217df602dc4f82ec4e762021619fe075a42
+SHA256: cd3c7f9249d944665c6c3ebc33794531e61e4391fcabab7c00e0ffeb212734e4
+SHA512: 14d9b81fc519e3ba2b2c812d7e3de25f7cd18495431302e2fe81d76400a33f8cf0a9b47d053a3405d683e93a321dcefea10257fa7e19d4a7287137921975ee1d
+
+Package: phoneintel
+Version: 1.1.1
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://phoneintel.github.io
+Description: Phone number intelligence and validation tool
+ phoneintel is a Python library for validating and gathering
+ information about phone numbers, including carrier, location,
+ and line type detection.
+Filename: dists/termuxreaper/main/binary-all/phoneintel_1.1.1_all.deb
+Size: 1040
+MD5Sum: 1b48c88c8e990ef2743a0d80f5cde473
+SHA1: 4a5872c997da002f8ba93521278e1fedb7c0a12d
+SHA256: aa857a560a2b47b2b9e87092fb43f5a7e4bcd1d4f8b3a30453f04e637c0eff8a
+SHA512: 14e2f3c90b98c95e16cc0b2eae19482531f63386bb6e55f8a6d459cf86782ea6d09eb8820ecf7624d4bb0e3143520d7ff9409f22c9e3b5d585f6b800c0ea2800
+
+Package: phonesploit-pro
+Version: 2.4
+Architecture: all
+Maintainer: Error
+Depends: curl, tar, python, python-pip, android-tools, nmap, which, scrcpy, file
+Recommends: metasploit-framework
+Section: security
+Priority: optional
+Homepage: https://github.com/AzeemIdrisi/PhoneSploit-Pro
+Description: Android hacking tool with ADB
+ Exploit Android devices via ADB with 20+ attack vectors.
+ Supports both USB and wireless ADB connections.
+Filename: dists/termuxreaper/main/binary-all/phonesploit-pro_2.4_all.deb
+Size: 1692
+MD5Sum: 806539e9252d34a0c71d94c17914f2aa
+SHA1: 70c64838a66f1f2773bac3eb5938baac13faeecb
+SHA256: dec0cb8756c89076f2d170d9295ca93fb8c6ec611532125ee87e0f8064365284
+SHA512: 060c88d222e925f66ad3c09f2b53a501a7a2e0572b8fd68a064e31fc9ab34dbe0c84a749d189dc55de9e2fa24a4a351c963462408d46618aaf61d94321fd406d
+
+Package: photon
+Version: 1.3.2
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/s0md3v/photon
+Description: Lightweight web crawler for OSINT and reconnaissance
+ Photon is a fast and lightweight crawler designed to extract
+ URLs, files, emails, and other data from web pages for
+ OSINT and reconnaissance purposes.
+Filename: dists/termuxreaper/main/binary-all/photon_1.3.2_all.deb
+Size: 1240
+MD5Sum: e004bbad7d8aa33322c14747f9026f96
+SHA1: 31189f30baa41c4989b3830c0ced77e2605cf75c
+SHA256: 0fa20fadd1ad96c508f20bb5d03dabbd08eca5d41900e8cea59076d83dad3767
+SHA512: 230af627f3b8ab44cdc959679de1a9842d422dfbb8f372dd77c12d1abbcf53863b2c466aac5a7f210c9ad6a2bb10be46521b409c05aadfd1e52a81e50aa01139
+
+Package: phpsploit
+Version: 3.2-aea961d
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip
+Section: security
+Priority: optional
+Homepage: https://github.com/nil0x42/phpsploit
+Description: Stealth post-exploitation C2 framework for web servers
+ PhpSploit is a remote control framework that provides a stealth
+ interactive shell-like connection over HTTP between client and
+ web server. It uses a polymorphic PHP backdoor, hides traffic in
+ HTTP headers, and includes 20+ plugins for privilege escalation,
+ file management, SQL console, and reverse TCP shells.
+Filename: dists/termuxreaper/main/binary-all/phpsploit_3.2-aea961d_all.deb
+Size: 1320
+MD5Sum: ab1f161d7791e1fc1c9e6e3658accf21
+SHA1: 248c5e06065c7e71fc780b5b02991608f370a410
+SHA256: 02b9aea5baec810ae1769e6401d5a8d9e2f8c82413f5149001cf8a55fb768870
+SHA512: d01df53a3f41ee82883ae5d9b30c34fc4a5515af1aa84a1a657def469a55c002abff4867b8068c915f182368cdf0e6e80ade98f6e19310785808f0b189f5acae
+
+Package: pip-basic-depends
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, build-essential, cmake, ninja, libopenblas, libandroid-execinfo, patchelf, binutils, rust, libxml2, libxslt
+Section: devel
+Priority: optional
+Homepage: https://alienkrishn.page.gd
+Description: Essential build dependencies for Python packages
+ Provides all necessary build tools and libraries required for compiling
+ Python packages with pip. This includes:
+ - Compilation tools (build-essential, cmake, ninja)
+ - Math libraries (libopenblas)
+ - Android-specific libraries (libandroid-execinfo)
+ - Binary utilities (patchelf, binutils)
+ - Rust compiler for Rust-based Python extensions
+ - Git for source code retrieval
+ Ensures successful wheel building and package installation without errors.
+Filename: dists/termuxreaper/main/binary-all/pip-basic-depends_1.0_all.deb
+Size: 1744
+MD5Sum: 7dcdf2a6bdbe3e531e68b1de49acad0b
+SHA1: 3eb4de79d55fe81e145cea4295dc895dd6bd7a90
+SHA256: 6e75e9d259d00ee139dc3ee3e7659cebe8afc7f5361200235098c255f3eb4c7d
+SHA512: 611f155b8144647314c6546b1e717b92cbcb2f75c8c6475de72e13ded0f8b0e2b00b7f4e4518fe86553b719586688aed1f3e037086f52a8868204b5647ee538c
+
+Package: publiceye
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: curl, jq, gum
+Section: recon
+Priority: optional
+Homepage: https://github.com/Anon4You/publiceye
+Description: Comprehensive OSINT Tool for Information Lookup
+ PublicEye is a comprehensive OSINT tool that provides various
+ information lookup services including phone numbers, email addresses,
+ IP addresses, company domains, timezone data, and holiday information
+ using AbstractAPI services.
+Filename: dists/termuxreaper/main/binary-all/publiceye_1.0_all.deb
+Size: 3520
+MD5Sum: 8900fb3087906420261d7b1fef76714e
+SHA1: 46832ff88278acc3be82c8f08d51a0110f19fbf5
+SHA256: 1240cf3d0bd61916e5cf3ee7cb2ed0fa43c767acb729d1cc936f21662843f998
+SHA512: aaf3c44c9d1413ea61838a52e2d009fb1377f7a53c451955900b9a23faab1f661c14f34981b4ea2c6aa8f5ba3fcffca2b6e13b669b7fe245f21b7d5e8a724940
+
+Package: ransomux
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, libxml2, openjdk-17, apkeditor, apksigner, file, which 
+Section: security
+Priority: optional
+Homepage: https://github.com/Anon4You/RansoMux
+Description: Ramsomware making tool
+Filename: dists/termuxreaper/main/binary-all/ransomux_1.0_all.deb
+Size: 1196
+MD5Sum: 99150f4f262daf13ae054c82132d77d2
+SHA1: 2b75339f6e18c7a54b04e4da62cc15b357515723
+SHA256: b65761b3273dc9a39f86da00638c28d59e6fec600df2d37da491e9b288551cea
+SHA512: 45462c971e507c54e5b35d49b5d658c58c6bcea38227fdedbbe0ea1c7233174934c3970faac412c59c5936bf89ef35de89b47250f122d007ba3a64579cf6c193
+
+Package: redhawk
+Version: 2.0.0
+Architecture: all
+Maintainer: Error
+Depends: git, php
+Section: security
+Homepage: https://github.com/Tuhinshubhra/RED_HAWK 
+Installed-Size: 1
+Description: All in one tool for Information Gathering, Vulnerability Scanning and Crawling
+Filename: dists/termuxreaper/main/binary-all/redhawk_2.0.0_all.deb
+Size: 1468
+MD5Sum: d75967a52cfe1473614e4a7f94a8012a
+SHA1: 3e60e5e1cb336010c704cfac5a62700def8e35c3
+SHA256: 7163fb30ed5d5960e00ac428def46ffca0d2285802900303939a6e9da6f542d9
+SHA512: e7282c91c56110c2749ee13919dce0dab06c27f8ae7d30853992bfc5592d0f0b208c284807f26435a74be035491a510dc53b222a553fe7e1dfe4fdb227c3cc8e
+
+Package: secretfinder
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: curl, python, python-pip, python-lxml, termux-tools
+Section: security
+Priority: optional
+Homepage: https://github.com/m4ll0k/SecretFinder
+Description: Discover sensitive data (API keys, access tokens, JWT, etc.) in JavaScript files
+ SecretFinder scans JavaScript files to discover sensitive data like API keys,
+ access tokens, authorizations, JWT, and more.
+Filename: dists/termuxreaper/main/binary-all/secretfinder_1.0_all.deb
+Size: 1128
+MD5Sum: 184aff23e0977542cf0f8e6a71199905
+SHA1: 0f9b20f3a0ebacf0bd822dccd9ec668c413fd3b0
+SHA256: 1f6e4798c4a5cbf10946bd41a37a5ad0592a4ae83ca28718cd83c79352ca8003
+SHA512: a69778ee25592b22e34dd478740aca9c433d755ebd93f6401324f9e94a91a407520c0edcf0e6ee756bb0ba4a8e37911b7d6fa85fddbdc8cfad7707cb587c5c01
+
+Package: setoolkit
+Version: 8.0.3+git20241021-0kali1
+Architecture: all
+Maintainer: Error
+Depends: proot, tar, axel, nethunter-cli
+Section: security
+Priority: optional
+Homepage: https://github.com/trustedsec/social-engineer-toolkit
+Description: Social Engineering Toolkit
+ Open-source penetration testing framework featuring:
+ - Social engineering attacks
+ - Phishing campaign management
+ - Credential harvesting
+ - Multi-vector attack support
+Filename: dists/termuxreaper/main/binary-all/setoolkit_8.0.3+git20241021-0kali1_all.deb
+Size: 1416
+MD5Sum: 46f568fb1ce8881324560b5425d77d2d
+SHA1: 8e2bfa675d0b7d22098a2f4f0434d22c069f4671
+SHA256: 80001e0715787c0efd0ba76a678847124f1e878f37ba8ad93d8fa55ee1b86c37
+SHA512: 0d48407286f1dad6326ba335dc5c1125c1c93a349ca36bf0d030dfaaa9f06b0420676dc196776d1950abf3d30fe8ca5b751eb530ee10cf9d29ce632abdff5cf3
+
+Package: shark
+Version: 2.5.1.1
+Architecture: all
+Maintainer: Error
+Depends: git, curl, wget, php, unzip, 7zip, ncurses-utils, proot, resolv-conf, sox, ffmpeg, dialog
+Section: security
+Priority: optional
+Homepage: https://github.com/E343IO/shark
+Description: Future of Phishing with less delay
+ Shark is a phishing toolkit designed for fast and efficient phishing
+ campaigns with minimal delay. Includes various templates and tools
+ for social engineering and security testing.
+Filename: dists/termuxreaper/main/binary-all/shark_2.5.1.1_all.deb
+Size: 1232
+MD5Sum: 92026a572f2a1c4b8911fb35a949dd8b
+SHA1: 2b6c608fa7edff034f13b86d2a86473256c4b0e0
+SHA256: efc50e396e1618a29ec1ce3c7058bcaa555f8a4bd0045f4a37f1567440edd81f
+SHA512: 15fd243d74a953e8138da6b0bd9e1f702fe8f4760acd6695239073c2bdd6ff99c144ed198d6c6065535c74607cf3a1fa2d3620e74284afdf30e082d4558b22a3
+
 Package: sherlock
 Version: 0.16.2
 Architecture: all
@@ -361,6 +2226,133 @@ MD5Sum: 4795798153ed79ba0a8934a18e6eaa91
 SHA1: 85f8c89a49a0a623ef3d8f8349e32c0f25298c34
 SHA256: 5eda3251e8c4a8c76fd77002b9a12fb6a276caae1b495a66838da152545d8788
 SHA512: 26d8e4a342983c351dcff666a7f03240324fbee2491fab4b34245c56714a22fd1ff15c9477953e6ee65c21fd9f04ac34113e74b71442b1b7c56413b3a2f442af
+
+Package: silverinstaeye
+Version: 1.0-patched
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip, python-pillow, python-numpy, build-essential, cmake, ninja, libopenblas, libandroid-execinfo, patchelf, binutils, rust
+Section: social
+Priority: optional
+Homepage: https://github.com/silverxpymaster/SilverInstaEye
+Description: Instagram information gathering tool
+ OSINT tool for Instagram featuring:
+ - Profile information extraction
+ - Media analysis
+ - Follower/following statistics
+ - Data export capabilities
+Filename: dists/termuxreaper/main/binary-all/silverinstaeye_1.0-patched_all.deb
+Size: 1580
+MD5Sum: 43a37d568061787a6ecef61f2f19ed30
+SHA1: a440c9460d21ef15f979d7cafc6edee7bfe86b2c
+SHA256: ae328bb35693ef7599e37011c03ef5aa469b501ee79e5b054ac9adad2e435b50
+SHA512: 45bc59a1fa674b8c657c557eb95eff7b964eb0c396f6a7ec2f820c9cea16690cf7ee6c74601d0c22c7d64d1b8ddc59e66b7bc04c8672c0b1c31f6fbb191025fd
+
+Package: sliver-c2
+Version: 1.7.9
+Architecture: all
+Maintainer: Error
+Depends: golang, make, build-essential, zig, sed, python, curl, tar
+Section: security
+Priority: optional
+Homepage: https://github.com/BishopFox/sliver
+Description: Open‑source cross‑platform adversary emulation framework
+ Sliver is a modern C2 framework by BishopFox for red‑team operations.
+ It supports mTLS, WireGuard, HTTP(S) and DNS C2, with dynamically
+ compiled implants and per‑binary encryption keys.
+Filename: dists/termuxreaper/main/binary-all/sliver-c2_1.7.9_all.deb
+Size: 3544
+MD5Sum: 47d9ec1fd1a1de3e595a9e3f9abb872c
+SHA1: 17e047bad8165c7323e8fda26bde4093d8fc016e
+SHA256: f6194662bd01580546db234eea84db7c79360d65385329cb886c6d3b8334b238
+SHA512: bd4da892ee403a9df88234cb0cada58c0d1ff7df7b876a24f671100e2e9cf1d550ce0f04bb9e86560d2511d340ba725f19ace00f1fd166395d7696b4e279e58d
+
+Package: sms-stealer
+Version: 0.1.0
+Architecture: all
+Maintainer: Error
+Depends: git, ruby, apkeditor, apksigner
+Section: security
+Priority: optional
+Homepage: https://github.com/Anon4You/sms-stealer
+Description: Silent SMS interceptor via Telegram bot
+ Builds a disguised Android WebView app that intercepts incoming
+ SMS messages and forwards them to a Telegram chat. Useful for
+ authorized security testing and educational purposes only.
+Filename: dists/termuxreaper/main/binary-all/sms-stealer_0.1.0_all.deb
+Size: 1240
+MD5Sum: 868eb59e4f1df639e7c28465c159adaf
+SHA1: dd42eb674daed5b02d8c60f5a8f3ad0cf5acb9bd
+SHA256: c62b48f1a2403209682420677b0d7a14ccaeb66740dfd948e66687393c32ef78
+SHA512: ec67ac35e6c6b118fa00da5f6f039e38a631e3854e5ba6424ed34ae3ea19b2f5f47ed4270c2dc67c9be34ce888e5787d0baf105329b59ffbcbfdd74a4d4172ed
+
+Package: snatcher
+Version: 1.0.2
+Architecture: all
+Maintainer: Error
+Section: security
+Homepage: https://github.com/Anon4You/snatcher
+Depends: git,php,curl,nodejs,python,python-pip,openssh,cloudflared
+Description: Snatcher - Capture Images from Victim's Camera
+Filename: dists/termuxreaper/main/binary-all/snatcher_1.0.2_all.deb
+Size: 1148
+MD5Sum: c4b272fbb53295ddbfbd8542e974f0a7
+SHA1: 9e8746847c0cdb71e2a3fb491e41235b1195a661
+SHA256: 4dfdf627095a98c9723d9ff30c5d5fe68f2c40c4f0b960fbaa61189bbe80b843
+SHA512: 6b357d4cc30fb01db7be69027ea378c590575ba03891f522ef748211eb7e8a58816a49613a3171fff1bcd7f140ee89b078400c7b006953149c0be8c2a0e88a70
+
+Package: snoop
+Version: 1.4.3
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-psutil
+Section: recon
+Priority: optional
+Homepage: https://github.com/snooppr/snoop
+Description: Information gathering tool using online resources
+ Snoop is a comprehensive OSINT tool that collects information about
+ a target from various public sources. It helps security researchers
+ and penetration testers with reconnaissance tasks.
+Filename: dists/termuxreaper/main/binary-all/snoop_1.4.3_all.deb
+Size: 1528
+MD5Sum: 460fb507d00919c7ed44b101174305f5
+SHA1: a31b32a6b7e937297e5f05377d17b5e4d57a377c
+SHA256: a51d69d3af8cb72002962415c2b05d38dc53d5d485ddcd74d24c4e745a3f0d89
+SHA512: 158c9b2db7dc40a35593af90242d25d0209e1421d62ae7f3d38e42a8af2ea8e56d43806db0b9888385eb8d442faa26cdc47cae4457be52fb3231d203a9c3b85f
+
+Package: spider
+Version: 2.0
+Architecture: all
+Depends: python,python-pip
+Installed-Size: 1
+Maintainer: Error
+Section: social
+Description: telegram autoreport script
+Filename: dists/termuxreaper/main/binary-all/spider_2.0_all.deb
+Size: 4224
+MD5Sum: e6e37f0eac576e3d5424597e75d39236
+SHA1: 69c5d9a6b6de2a8829c580c42b27de8781e983e8
+SHA256: 3c51c89df43844082b055f4c5d4aab52b052847ea05ed2aba7b53f91601732e3
+SHA512: d90fb0a635f33fec6f62232f40b5d8b50e881686305554adb0e21dd639d1289fa162d42c282cbf23c954ff261d6a737b52c4725bc51c8b0ff7706a8443cc2540
+
+Package: sploitscan
+Version: 0.14.3
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, pip-basic-depends
+Section: recon
+Priority: optional
+Homepage: https://github.com/xaitax/SploitScan
+Description: Exploit Intelligence Gathering and Analysis Tool
+ SploitScan automates the process of searching and analyzing
+ exploit information from various sources. Provides comprehensive
+ vulnerability intelligence and exploit database integration.
+Filename: dists/termuxreaper/main/binary-all/sploitscan_0.14.3_all.deb
+Size: 1240
+MD5Sum: 42a971a2aa230729f771aae0b18a4de5
+SHA1: 7d94b438729bc7b6b873e15723e831502292f737
+SHA256: b92aedd71953f2e2f96dcf1e956dcfe57412fa6d6925922adf7c2f14ca826c8e
+SHA512: cd6716c6735b50aa1412e0bbaa0400a924f5ca8040cb85e878061c2e86b383d2a8613206ff6f135b319a2ce89f9f23a03a9295b1ecc758babc3b63456e5a61d8
 
 Package: sqlmap
 Version: 1.10.11
@@ -390,6 +2382,46 @@ SHA1: 627b996cc09749f8bb55be493369fa5e28af6f85
 SHA256: e2b5946e38f55306c5af09896fd5d690004a044fbf8d26779047f2c65f395bf4
 SHA512: b7116b32a3d17fed927e35f71738f39997874f6bd446f1d86c367b6a031f5bedf6dfa8bd5dec34f7443663265d7f303d23a2f0ab65e89396a3507871049fc50a
 
+Package: storm-breaker
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-psutil, php
+Section: security
+Priority: optional
+Homepage: https://github.com/ultrasecurity/Storm-Breaker
+Description: Social Engineering Toolkit
+ Advanced phishing tool with:
+ - Multiple attack vectors
+ - Credential harvesting
+ - Automated payload generation
+Filename: dists/termuxreaper/main/binary-all/storm-breaker_1.0_all.deb
+Size: 1380
+MD5Sum: a595b0eec9b7f1fc91351b33f1f8b06e
+SHA1: 3b54597536c96e258a43172bae697e2a4c9d67f4
+SHA256: a79e2f78aa86d369d27e3b54088c54c29bf03bf65a2b2cf0c8486231b4d7ee37
+SHA512: 88dd3816d375966fc16399d9746e8ac465f9f58256deea9323c0783eff0f035601c7aac954fbba873dd8e976f89b8eaf1d391f7f5f8efedddfa4f5ec3abdd2f6
+
+Package: subcat
+Version: 1.6.1
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/duty1g/subcat
+Description: Lightning-fast Passive Subdomain Discovery Tool
+ subcat is a high-performance passive subdomain enumeration tool
+ designed for security professionals and bug bounty hunters.
+ Provides rapid discovery and categorization of subdomains using
+ multiple data sources and intelligence gathering techniques.
+Filename: dists/termuxreaper/main/binary-all/subcat_1.6.1_all.deb
+Size: 1260
+MD5Sum: 74b9db54df48aa0c5d5124f2c2b97c64
+SHA1: f2fc47044b954937b1451e22c4e4f9ba92deb9e1
+SHA256: 018a392f39868911d31b34484b7899c97d7f1519951d8017cbd735a6ff58b02a
+SHA512: bf546ec6b73f904655ee6ac9317fdaa6ade9c48868459c8adfa4ffe96d8263f429d58daecb2fefad5f05fb4c54a5de71e39b9db086508da1c4b57524328586f9
+
 Package: subfinder
 Version: 2.17.0
 Architecture: all
@@ -409,6 +2441,176 @@ SHA1: 00358cbdca19bb403daa1f7d39373a7b4389ec22
 SHA256: 7969c7129abaa2b25fa7b5d87f122c6482a955bd33c6e3a0f8608322d4dfb5a9
 SHA512: de717c024d619815665d93c8c65da63a235cbfaa1982cb9fa3807f3c8f36231218fa4f9d08b0d45bf1ed2e2a0b6fb5417354d5d4e4d0233753ec4e30a2920c21
 
+Package: subjack
+Version: 3.1.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: security
+Priority: optional
+Homepage: https://github.com/haccer/subjack
+Description: Subdomain Takeover tool written in Go
+ Automated subdomain takeover detection featuring:
+ - Multiple service provider support
+ - Fingerprint-based detection
+ - Concurrent scanning
+ - Custom configuration support
+Filename: dists/termuxreaper/main/binary-all/subjack_3.1.0_all.deb
+Size: 1336
+MD5Sum: 00cd11e3a363759746c9de8db58b77f2
+SHA1: 0d7a1383bd91c8a45897f89d07d4fefc81a45c4d
+SHA256: e8a8197d8206d986c716e03418ad430753d58614de0f9dec76c1d19a96af95e8
+SHA512: 78348a52115f04d21775f10e5504bcf44d8429110e91c060dec541e23ae0f91952c0d68886612505e37254a11932be4111342ee966ba7b4a3a2198660ded5dcd
+
+Package: subzy
+Version: 1.2.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: security
+Priority: optional
+Homepage: https://github.com/PentestPad/subzy
+Description: Subdomain takeover vulnerability scanner
+ Automated subdomain takeover detection featuring:
+ - Multiple service provider support
+ - Concurrent scanning
+ - Custom fingerprint database
+ - JSON output format
+Filename: dists/termuxreaper/main/binary-all/subzy_1.2.1_all.deb
+Size: 1332
+MD5Sum: 2db4f034fd78180423018e1fff32abc5
+SHA1: 5edcad79ec2bd1029677babcd250d163776c39d3
+SHA256: c92e10156441fe052013c17633d034fceb2774e8620fe792164d0945bc7a751a
+SHA512: 29d8118073f3c3eab5a305b53e805ee075ad584b0048ef99b4eb49817dfdaa983ff7c208f1400e2fc6ae3584f1b764f2c4de19ac8ddec78462eea6e804f4071d
+
+Package: takeover
+Version: 0.2
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip
+Section: security
+Priority: optional
+Homepage: https://github.com/edoardottt/takeover
+Description: Subdomain takeover detection tool
+ takeover is a subdomain takeover vulnerability scanner that detects
+ if domains are vulnerable to takeover by checking for known
+ unclaimed services and cloud providers.
+Filename: dists/termuxreaper/main/binary-all/takeover_0.2_all.deb
+Size: 1084
+MD5Sum: 1365fe0b8021d38af3d0400612515bb0
+SHA1: c1c0b287fa3065ed340236f1d898dcb8a277c331
+SHA256: 33921e91f4d9b0e9bfc82e1c85d27ca04d2cd46d1580f582a8f48f8a064b0c04
+SHA512: d093ca4bcafe8e70dd0525194887d0f60c299088dd3a1adc26ca4453fa27b5fadbfdb6fd0ee00b69ba10ed6042fc1e15921c273537beeb3812a9122b9682776b
+
+Package: termsploit
+Version: 2.1.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-cryptography, golang, make, curl, tar, qpdf, dnsutils, whois
+Installed-Size: 1
+Section: security
+Homepage: https://github.com/Anon4You/termsploit-framework
+Description: Pentesting framework for Termux
+Filename: dists/termuxreaper/main/binary-all/termsploit_2.1.0_all.deb
+Size: 1752
+MD5Sum: e3d20e33c668b6f2d079ed6c78c4333c
+SHA1: 81e49ced1e9846dbb1e4bfd7ea79426a3f4abeea
+SHA256: e0b5da6a86bdf7712c17b561c41c6d36aa4c15d5081830ba205fd2eea100103a
+SHA512: 38e257e6803ed8020e52d7fa52760b6336c93c254f08e50dc95c12040c95fc5bbca3539f77d175abe61be4e31ee6f73efe7b7aa7521c4c934846decef0287df8
+
+Package: termux-ai
+Version: 4.0
+Architecture: all
+Maintainer: Error
+Depends: curl, gum, tgpt
+Section: ai
+Priority: optional
+Homepage: https://github.com/Anon4You/Termux-Ai
+Description: Interactive AI Assistant for Termux
+ Your AI companion in Termux with support for 10+ AI providers,
+ 50+ image generation models, and interactive command-line interface.
+ Provides comprehensive AI capabilities directly within Termux terminal.
+Filename: dists/termuxreaper/main/binary-all/termux-ai_4.0_all.deb
+Size: 1156
+MD5Sum: ea919b15d33a4872c09f8bca8b806ab6
+SHA1: f1840206212ac455a01cd8d4800497f6de4de84c
+SHA256: ad8d407c3799c3c8cb52f49c586e6b7973c024eee4c8e3feb46f4df365cf5bcf
+SHA512: 6a0d6ec6008f60f4fc9f608f5ffdafcf7f17cfe27bda2c5516b9479b8623d913014b84784ca5aacb002d14b9cb264cbad55faa35b460a9ff9b83e08ff2f9da90
+
+Package: the-theif
+Version: 2.1
+Architecture: all
+Maintainer: Error
+Depends: apksigner,apkeditor,python
+Installed-Size: 4842
+Section: security
+Description: A tool that can hijack cookies and transmit them to Telegram using the API.
+Filename: dists/termuxreaper/main/binary-all/the-theif_2.1_all.deb
+Size: 2421176
+MD5Sum: 8ac49cb867f385f98a222493394a456f
+SHA1: 655e2eaef84a25e82d3f34ce9b55733b48a969de
+SHA256: 85ef93f610bbd83df98a91b860bb4aa83b71c2c87e530c34b0c4a5e478cb4f2a
+SHA512: 33f354df22ed276f3f09d9152448339f3b9eb66bd8cd0b4267d6f27a340eddc7e9ec71fff3d0b071cc649cc81252b9daacfbb02faf96f322a05112572089f718
+
+Package: theharvester
+Version: 4.11.1
+Architecture: all
+Maintainer: Error
+Depends: proot, tar, axel, nethunter-cli
+Section: recon
+Priority: optional
+Homepage: https://github.com/laramies/theHarvester
+Description: E-mail, Subdomain, and Name Harvester
+ theHarvester is a tool for gathering e-mails, subdomains, hosts,
+ employee names, open ports and banners from different public sources
+ like search engines, PGP key servers, and SHODAN database.
+Filename: dists/termuxreaper/main/binary-all/theharvester_4.11.1_all.deb
+Size: 1644
+MD5Sum: 1074b955ba8487d55026120e3f5323af
+SHA1: 6fe59d73a1e0bb3662f115d47cc2cb97f208de4a
+SHA256: c1d448f3642c2423029b120dada19474e5143d9fb3155def5aa226e6b205e20d
+SHA512: 11ad464bb826e95f5987842bba24b037836dea839d812ddb9813596e479a32a347aea31814487221e5d291ca26ea10162c8279b99d8e0705a0f6fa2a107e564e
+
+Package: thezoo
+Version: 0.60
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip
+Section: security
+Priority: optional
+Homepage: https://github.com/ytisf/theZoo
+Description: A repository of live malware samples
+ Malware analysis and research platform featuring:
+ - Live malware samples
+ - Research documentation
+ - Analysis tools
+ - Educational resources
+Filename: dists/termuxreaper/main/binary-all/thezoo_0.60_all.deb
+Size: 1452
+MD5Sum: 61d83bd804c46234f84bcefe91e18b52
+SHA1: 68ebcbb09e8ea034caace12022c3c9e01f67605e
+SHA256: 5ba30abf0bbff350fc121e8cfb60c9a7cd7fc34420cbb1c8899ae49d4313b9b4
+SHA512: f44447947a4f55d1be75f6ad0160070e87c71c9c87287098f9ce64d612f75ca7ca2dbe0001b8d566b44667bfc22895a5e3c2d62dd0c2bc9922ee55b734f52850
+
+Package: tookie-osint
+Version: 4.2.2.3
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip, termux-tools
+Section: recon
+Priority: optional
+Homepage: https://github.com/Alfredredbird/tookie-osint
+Description: OSINT tool for username search across platforms
+ Tookie-OSINT is a reconnaissance tool that searches for usernames
+ across hundreds of social media and online platforms. It supports
+ multi-threading, proxy, and various output formats.
+Filename: dists/termuxreaper/main/binary-all/tookie-osint_4.2.2.3_all.deb
+Size: 1316
+MD5Sum: 999a28c5f7a594e6160fb82a72c5c0a7
+SHA1: 43bf97d23155a45c9704139f2e11e4c57f3e5be6
+SHA256: 20ed95db67bfddc5f3ec087915ae80344b604b97cf7737329d6eeaef91bbd6f9
+SHA512: 1e7e91bfb39524b2b6bce207c16469fbcbf9360a695355850e0b30dc4139029d1be3976674945718586c0953d5695ea571d31143e0079eaad1d4586f1b5670a7
+
 Package: trufflehog
 Version: 3.100.1
 Architecture: all
@@ -427,4 +2629,296 @@ MD5Sum: e48b3ab76ebb4aa9ee50153d661b9be3
 SHA1: 155b40b079898953ae6745253ae65d76d8713a40
 SHA256: c30c7a555b4a9fab16c839b860d4b67a9bf059219be867bdc1697f8caec76fe2
 SHA512: 8a35fcd1f045ccb7bc5a5561d509a939b49989711deae60376566aced9b246d2160c7ff4d8fc386bcaf2dcc83404fe3487e4af57984fd063ea7dd2ad78b56bbe
+
+Package: ttt
+Version: 1.14.0
+Architecture: all
+Maintainer: Error
+Depends: git, ripgrep, curl, tar, gzip
+Section: editors
+Priority: optional
+Homepage: https://github.com/termuxvoid/ttt-termux
+Description: Terminal-based code editor with syntax highlighting
+ TTT (Terminal Text Tool) is a single-binary terminal editor with
+ multi-cursor editing, file explorer, workspace search, Git integration,
+ LSP support, themes, and Lua plugins. Termux Reaper builds it for every
+ Termux architecture.
+Filename: dists/termuxreaper/main/binary-all/ttt_1.14.0_all.deb
+Size: 1772
+MD5Sum: 39c8251a4947bcac582254fe291800b7
+SHA1: 711546b0a93a48273606a001105bfde87ed29880
+SHA256: b1ff1b67e0d3fd9e0680a78278f868aa18c2b941fd43204a6688f42a0c583a6d
+SHA512: fcc18d551f6c00460eeddca507c1e5b43457ae0373a766d1fdb4deba2295c9624ad2c403b3ac607e48d025ff08f01fc1f0e901bbefc04588d2888c1d5cd862b2
+
+Package: user-scanner
+Version: 1.5.2.6
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/kaifcodec/user-scanner
+Description: 2-in-1 Email & Username OSINT suite
+ Analyzes 205+ scan vectors (100+ email / 105+ username) for
+ security research, investigations, and digital footprinting.
+Filename: dists/termuxreaper/main/binary-all/user-scanner_1.5.2.6_all.deb
+Size: 1072
+MD5Sum: 0ecf9667ed6ddd4640886178087325e8
+SHA1: f75a673b6648ebe188af26f01f5197beda517581
+SHA256: 9f84c3e1e95ea9590f40cb429b149da7db10cc06795129c4143d2e71ef758116
+SHA512: 45d0f55371cfb02947d7c28cceda554b0580f56b5e9fa8cc203786a8b2708e1f163c4ee2d32cd2723f6069436c672a7725e95dd508f03e0694c14e396319f96e
+
+Package: utim-cli
+Version: 2.6.7
+Architecture: all
+Maintainer: Error
+Depends: python, npm
+Section: ai
+Priority: optional
+Homepage: https://github.com/emend-ai/utim
+Description: UTIM CLI — AI-powered unified terminal intelligence manager
+ UTIM is a CLI tool that provides AI-assisted terminal workflows.
+ This package installs the npm version via @emend-ai/utim.
+Filename: dists/termuxreaper/main/binary-all/utim-cli_2.6.7_all.deb
+Size: 996
+MD5Sum: b3d73060b1e615a23c0bbd09dfd79dde
+SHA1: 7b86dc2dec5f7e7d2c42887f05ecd589ec657ccb
+SHA256: 8763a8ac47d687aa0f734f3205b5cd17ee352a4401b22c8518adf20e947ced71
+SHA512: b5ac5426a37a068687d324a6fb57846c7d0db59b03852dcd179a09eda785b645cfe36115480e8481d04046703e673e471d92b0a3cafb01d34f70fdebdaab0aad
+
+Package: vedic
+Version: 3.1.1
+Architecture: all
+Maintainer: Error
+Depends: git, rust, clang, make, cmake
+Section: devel
+Priority: optional
+Homepage: https://github.com/vedic-lang/vedic
+Description: World's first Sanskrit programming language
+Filename: dists/termuxreaper/main/binary-all/vedic_3.1.1_all.deb
+Size: 1324
+MD5Sum: ce8f790f7c83454bb6a6f1f02e5f2ddc
+SHA1: e26d024b25a2baecb6bd344aa76e2d3642659682
+SHA256: f34b66b0bfb6835e84bba7ac5187420e235893f180897e50f2335b090c6bbda8
+SHA512: 0fa496519c157f8d0af31c40f0c13cfc77b5cc4246ecf3327907a69fc7c0105469d0fcd27b75bbb2797ed0dd94c0dfc3ca26682a0a9887befb4f401f01a86756
+
+Package: venom
+Version: 1.0.3
+Architecture: all
+Maintainer: Error
+Depends: git,curl,php,openssh,nodejs,cloudflared
+Section: security
+Homepage: https://github.com/Anon4You/venom/
+Description: An automated phishing tool for absolute beginners
+Filename: dists/termuxreaper/main/binary-all/venom_1.0.3_all.deb
+Size: 1432
+MD5Sum: 9a23e4f4f9fe2b2bdf53c512fa3434d0
+SHA1: 24ddff6fd98ac128ee0443a36594ef15cdbfe638
+SHA256: e1c21bb1115cea065de0c132e1af3ab144c2f6ee3db73a84a1a0628479d41714
+SHA512: fb90727897ebc20adafff3159a7b93eac8546416157c166e710aa23a19fe02600ab90fecc1af758443bf6cd9ce85ead73b5ba4cbf07a751a4ccccdb271ea6610
+
+Package: vulnx
+Version: 2.1.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/projectdiscovery/vulnx
+Description: Modern CLI for exploring vulnerability data with powerful search, filtering, and analysis capabilities.
+ vulnx is a command-line tool for searching and analyzing vulnerability data
+ (CVEs) using advanced filters like severity, vendor, product, CVSS score,
+ KEV status, and PoC availability.
+Filename: dists/termuxreaper/main/binary-all/vulnx_2.1.0_all.deb
+Size: 1380
+MD5Sum: b98d54b132623a4ba11621a33064f9ad
+SHA1: bcb55adb8bf6fa87fe1ab91b50693146bbf48583
+SHA256: 0a98bb6ddb7f1feea89c47086371e441c5d1d26e21cb2f3491ed1da8ad1a2fca
+SHA512: 9a2dda5f34a155dbd9ceb617e67e3aae246ef9d01e04dbbf53f3fb393e26cd8fd569d543f488cb3c6882d1ea25fddc3bb6cb546e54cb89ade5d263a5f2244cbf
+
+Package: wacli
+Version: 0.28.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: social
+Priority: optional
+Homepage: https://wacli.sh/
+Description: Command-line tool for WhatsApp chat management
+ wacli is a CLI utility for interacting with WhatsApp chats,
+ including exporting, searching, and analyzing chat histories.
+Filename: dists/termuxreaper/main/binary-all/wacli_0.28.0_all.deb
+Size: 1316
+MD5Sum: 85a96e1e2b18c2cb54135bb87d403db8
+SHA1: af2e3d781a3ad55e5a598327182d3fdc4d2e34bf
+SHA256: 77c76d9d9d30a893838823eee5f3cf397293dd82da66eb8a7fa4fcaf82e4829b
+SHA512: 0613590ab9898b5e50e1870f5ae6c22b8bfd263fccb09f711f25702e874cdcf6407159e911653b3cc525fc7a21b3a93e24ce486d9a98480734e1a22aa5a66593
+
+Package: waybackurls
+Version: 0.1.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/tomnomnom/waybackurls
+Description: Fetch known URLs from Wayback Machine archives
+ Extract historical URLs from Wayback Machine with:
+ - Domain-based URL discovery
+ - Subdomain enumeration
+ - Timestamp filtering
+ - JSON output support
+Filename: dists/termuxreaper/main/binary-all/waybackurls_0.1.0_all.deb
+Size: 1328
+MD5Sum: fc04d9a357e4ae2093d06e10f473d314
+SHA1: 4f694d46c83a65e9f33bf5c6b9f929ea45723bc0
+SHA256: 36f5c75a5c01cf4bbf0a067fa0f770fe41f55ebf18e15eea78bfe6f0f7509d70
+SHA512: fb494e5365e14cdb129ed6464534b4db901962d7652d87b5d09f528eedcffd4aae1d87b66702b4450830559e15a1ce212fdaafac04ec0371212cfef6de5d210f
+
+Package: webinfo
+Version: 3.0
+Architecture: all
+Maintainer: Error
+Section: recon
+Homepage: https://github.com/Anon4You/webinfo/
+Depends: curl,openssl-tool,dnsutils,nmap,whois,traceroute
+Installed-Size: 8
+Description:Website information gathering
+Filename: dists/termuxreaper/main/binary-all/webinfo_3.0_all.deb
+Size: 2524
+MD5Sum: cd1a0448062c2c7fc16cb5d31ce3fa74
+SHA1: 0a809c3c045460033853770593686cd9f53a1d04
+SHA256: 604e8ccb7a2fa69d2f7f964e8b721d71744fcdda80eb666094f714bb630307f3
+SHA512: bcf0cace6f4b3ba40076c7d5b01fb318ce55dc3beea003477c2af038b3fc810bb00a52ab004bc0b444f39b284dfc81866b918a21fc0db59df9b998a5ac1ad3cc
+
+Package: websploit
+Version: 4.0.5
+Architecture: all
+Maintainer: Error
+Installed-Size: 1
+Depends: python, python-pip, git, python-numpy 
+Section: security
+Homepage: https://github.com/The404Hacking/websploit
+Description: Advanced MITM framework.
+Filename: dists/termuxreaper/main/binary-all/websploit_4.0.5_all.deb
+Size: 1552
+MD5Sum: 86a5bb15f7c0b983f1276ae57a0b35fd
+SHA1: 278f6472bbfdafd6245092d9673ecd9f6336f615
+SHA256: 329ef9d1b2d3c2c4110467a39785d48686a2ebfc0aece9fcaa8e1132953be4fb
+SHA512: 3bb0981dd30dc66bcfc224cd3daeb5ff3277b53295d4b012cbb0755077119317d90c808b98e9105afb33ea21c917624267c1b134de88b94f4c67781ab1739cb8
+
+Package: weeman
+Architecture: all
+Version: 1.7.1
+Maintainer: Error
+Depends: python2,git
+Suggest: maskme,shorturl
+Installet-Size: 1
+Section: security
+Homepage: https://github.com/evait-security/weeman
+Description: HTTP server for phishing in python2
+Filename: dists/termuxreaper/main/binary-all/weeman_1.7.1_all.deb
+Size: 1604
+MD5Sum: 080eda19a72d6a42e88fbf2414db9ee2
+SHA1: a6d671e212d67632c1358441fabe09c425ea0ca9
+SHA256: 641691a3d6839f7545884a2a8ecdaf7e3686eb7a8c4e30b750edfedb219609eb
+SHA512: 866e8bd9dc419287e85e1ae38b6ef0c4e8d3a6ccf89811c3bf3549e7c3c112d26166f91440bdfe41c495db5855c8bbb69a804eb5187c19f5713544a394680c7d
+
+Package: whatbreach
+Version: 0.3.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip
+Section: recon
+Priority: optional
+Homepage: https://github.com/Ekultek/WhatBreach
+Description: OSINT tool to discover email breaches
+ WhatBreach simplifies discovering which breaches an email address
+ has been found in. It can download databases, pastes, and search
+ domains for further investigation.
+Filename: dists/termuxreaper/main/binary-all/whatbreach_0.3.0_all.deb
+Size: 1252
+MD5Sum: a1350c920b687594fe882b5671e19de9
+SHA1: f368bb048410a5b242b07e07d49e8e5892441dfe
+SHA256: 233932d6a5ffab8551431fbf1642e31a11b41f40ac0228e5f81a90e56bcb422e
+SHA512: 0d1e5b05ec26b50b754736eb3d0f59446f1132dac5e99bb2d2f63ed166af9c9d9232e1674ceae3724daa20f9b16a02a749387ef0bb5ecedfa6ab5da06b160e59
+
+Package: whatsapp-cli
+Version: 1.3.3
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: social
+Priority: optional
+Homepage: https://github.com/vicentereig/whatsapp-cli
+Description: Standalone CLI for WhatsApp using multidevice protocol
+ whatsapp-cli provides a command-line interface for WhatsApp,
+ outputting structured JSON for automation, AI integration,
+ data analysis, and custom applications.
+Filename: dists/termuxreaper/main/binary-all/whatsapp-cli_1.3.3_all.deb
+Size: 1332
+MD5Sum: 1fbdcaf7da98c96355c247807f8e6a85
+SHA1: adf953ac41812abf83d49377b61cd78f9d71f5ed
+SHA256: 229307f2bfd60a67f4ab0b29b386960c3ee51912793caffaadb8a064c56495af
+SHA512: 35d02631e60d1f77a48ca8b20020b9a89f3bed4ee7a1a0b2dbdc59c5855482c5bef688d93f41240959da1052cb7098f0ab1bd09113ecd267434562faf82e205a
+
+Package: xbomber
+Version: 2.0.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, curl
+Section: security
+Priority: optional
+Homepage: https://github.com/Anon4You/XBomber
+Description: A High-Performance SMS Bombing Tool for Educational Testing
+   XBomber is a lightweight Python script designed to test the resilience of SMS gateways by sending a high volume of messages.
+   It is optimized for the Termux environment on Android, providing a portable solution for security researchers and penetration testers.
+Filename: dists/termuxreaper/main/binary-all/xbomber_2.0.0_all.deb
+Size: 1552
+MD5Sum: ae2bc0ebb60be3b5488cf6a0f5cf7433
+SHA1: 7bbfd4ecbd6c8a150a8186ccfe9f7fb528f313fe
+SHA256: f2efae984a8add2b395c7e2986f42f526508419c663bcc24d77df79c1ec3be11
+SHA512: dc0de97113e0ccd9995638dc329d637fdb75033296e2ab7918af50fb0b98c34b6627bd0162c67ad1996b2d3a66f592717bf858d7ab48203752d075a0b0d0b0f6
+
+Package: zackattack
+Version: 0.1.1
+Architecture: all
+Maintainer: Error
+Depends: git, ruby, libsqlite, pkg-config, build-essential
+Section: security
+Priority: optional
+Homepage: https://github.com/urbanesec/ZackAttack
+Description: NTLM authentication relaying toolkit
+ ZackAttack is a toolset for relaying NTLM authentication, unveiled at
+ DEF CON 20. Supports NTLMv2, custom rogue HTTP and SMB servers, relay
+ to LDAP and Exchange Web Services, a SOCKS proxy, rule-based actions,
+ and guided payloads to trigger auto-authentication.
+ Note: the SMB (445) and HTTP (80) relay servers need root to bind
+ privileged ports; the admin GUI and SOCKS proxy work without it.
+Filename: dists/termuxreaper/main/binary-all/zackattack_0.1.1_all.deb
+Size: 1540
+MD5Sum: 15f79d83fd57cf48362442c9ae6fd3c4
+SHA1: 9820aed2c3104e9b42ad0bf4ecfd6891eb0cdb8f
+SHA256: 3b50c796e6af8ba0d1bc252d3fff5200a7ef69d25c7034ebd1bc5f59061fb2aa
+SHA512: 173ac806173bd4a3fac3de48b8a65109b5a24f9f653bad9a827ec36963cd971cf3aa93703b21d90ce59334056fde67f74df6e1ce8a270ebff271a46b8606f3dc
+
+Package: zen-c
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, make, clang, llvm
+Section: devel
+Priority: optional
+Homepage: https://github.com/z-libs/Zen-C
+Description: High-level Systems Programming Language compiling to C
+ Zen-C is a modern systems programming language that compiles to
+ human-readable GNU C/C11. Provides type inference, pattern matching,
+ generics, traits, async/await, and manual memory management with
+ RAII while maintaining 100% C ABI compatibility.
+Filename: dists/termuxreaper/main/binary-all/zen-c_1.0_all.deb
+Size: 1428
+MD5Sum: 7f9ff629c9cdb5bb34af728d428755f4
+SHA1: 35111b7da2368cbb2a5977a2bef0688169ee9da7
+SHA256: 102a8f50b922c1ef889dac63526ec7d107d09e3c12f949fbb1a857c56624b884
+SHA512: 0bfa6d12f327d57e0d1d03e939e32bab57928e3f8eae66152355a488b461827fee702d2fc894644a4f8b43d57a1ebc426682611778850f8c80fcc07adc21d3dd
 
