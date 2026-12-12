@@ -1,3 +1,56 @@
+Package: 5luser
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Section: social
+Homepage: https://github.com/Anon4You/5LUser 
+Depends: git, python, python-pip
+Description: get unlimited 5 letters instagram unused usernames
+Filename: dists/termuxreaper/main/binary-all/5luser_1.0_all.deb
+Size: 1048
+MD5Sum: b38d316013333b8568ad0f88e71df07b
+SHA1: e51df683ea4f3cb4158a7943755bafe938cb8300
+SHA256: d8c9141cbf42b0015774e8e89673c30e480a1aa6c3916f131672ddc5a4a219fe
+SHA512: 9672cc1f8fba60e0319533cc48eacfb899c0f7e5936309b58c643f285e91a01092ab8f15a21107675e67fd77b6abb0fa9f566df8e1aef2ff0d3088769d7521f3
+
+Package: android-cmake
+Version: 4.1.2-1
+Architecture: all
+Maintainer: Error
+Depends: axel, xz-utils, ca-certificates
+Section: android
+Priority: optional
+Homepage: https://github.com/HomuHomu833/cmake-custom
+Description: Custom CMake 4.1.2 and Ninja for Termux (aarch64 and x86_64)
+ Custom-built CMake and Ninja for Android SDK/NDK builds.
+ Downloads the matching Termux build and extracts it to
+ $PREFIX/opt/android-cmake/4.1.2.
+Filename: dists/termuxreaper/main/binary-all/android-cmake_4.1.2-1_all.deb
+Size: 1624
+MD5Sum: 010780114c596acab4b1953837a6eaa7
+SHA1: 64038a5f3b73ce5926321fb62c36d582f58dc1c3
+SHA256: a7755d822050b5f8fd1fb6469a835ee2cbca5606c5d95e40119bd341c33000a5
+SHA512: 8aed4a76f3e34ef979792d5bc97522efb68750f0eb94c514b24c569dc7c146235b8872bd0f370cb504320e9f718bda86cdae90d645e32055e285b74f641ff5ba
+
+Package: android-ndk
+Version: 30.0.16248370
+Architecture: all
+Maintainer: Error
+Depends: axel, xz-utils, ca-certificates
+Section: android
+Priority: optional
+Homepage: https://github.com/HomuHomu833/android-ndk-custom
+Description: Android NDK r30 for Termux (aarch64 and x86_64)
+ Custom-built Android NDK r30 with LLVM and ndk-build.
+ Downloads the matching Termux build and extracts it to
+ $PREFIX/opt/android-ndk.
+Filename: dists/termuxreaper/main/binary-all/android-ndk_30.0.16248370_all.deb
+Size: 1576
+MD5Sum: a843655e5c0b3abf7da49904634ecc73
+SHA1: 4b17ebf78559346e19cd67fcaff3fc67bd9f50a0
+SHA256: 462e19a31ad37f58318e32ef46a5f8ced304e0e2f57c494a0b16b8ccb40a25fe
+SHA512: b2fe568c8ec827998988d1efae93e5066d6fa55f8872d4e2395ea74410bdbedc3b502dc3c87e94801a40b0626e739bd8c0270b6d2e273302ea1cb51686620ea5
+
 Package: antigravity-cli
 Version: 1.5.27-1
 Architecture: all
@@ -35,4 +88,343 @@ MD5Sum: 30a71bd4f52e71b6d18489a5c1ba1de5
 SHA1: 5d5fb5b83b9f64c725adcb9f5157a7db5512b8ed
 SHA256: e2c51ecab6a8e00b5b10fc598bca216beaf2e7267277993932154264e338a00f
 SHA512: 7949b7e96bea71f05da7ffea47629a60f6180bea7cec8ff00b5e6a43aa3a00608cc05a4964c6348a1b7e67d791d9e48075f76120dd31ca06908f08bf5b0dafe1
+
+Package: cloudflare-gui
+Version: 1.0
+Architecture: all
+Section: tunnel
+Priority: optional
+Maintainer: Error
+Depends: cloudflared, python, python-pip, python-tkinter
+Homepage: https://github.com/Keyaru-code/Cloudflare-GUI
+Description: Stylish GUI for Cloudflare Tunnels
+ Graphical interface for creating and managing Cloudflare tunnels.
+ Features one-click tunnel creation with automatic URL copying.
+Filename: dists/termuxreaper/main/binary-all/cloudflare-gui_1.0_all.deb
+Size: 11748
+MD5Sum: 290991398cb4736b1d3c206fc9eba446
+SHA1: fb2f8fed0bb11c3d1385104cf1870d53f58eb316
+SHA256: 6c1b7354388b7b6e0ba257d0bfcdb9a666f721cb595ed3b62e35a69addd9531c
+SHA512: 41df4b4a2572173860bebeac4791b5e01c6e606a5820971b95898e1c1334ac2c1af8427b7db7d25db23fc157c3240e5f4041967fdd841f7e9b5499b4ec76101b
+
+Package: dnsx
+Version: 1.3.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/projectdiscovery/dnsx
+Description: Fast DNS toolkit for reconnaissance
+ High-performance DNS utility featuring:
+ - DNS resolution and enumeration
+ - Multiple query types (A, AAAA, CNAME, etc.)
+ - Wildcard detection
+ - Mass DNS lookups
+Filename: dists/termuxreaper/main/binary-all/dnsx_1.3.1_all.deb
+Size: 1344
+MD5Sum: 7d905867312067434d574bf018dff756
+SHA1: b7524d88a9e76f1c024ccc94ae915f022b842766
+SHA256: 971c82b2bd8455f1a58cea12600b85727d1f9f0dcbadc677a37a3e6c33303df4
+SHA512: 3131557e3f6f28950fdc9aaece8c20655bdf745e73b35e9e4d7711d892d6a94c8c3cc9b13520083b9cf6dbfe897092644fc342e8149c139143dcc2b249456a34
+
+Package: error-dex2c
+Version: 1.0.2
+Architecture: all
+Maintainer: Error
+Depends: openjdk-17, cmake, ninja, android-ndk
+Section: android
+Priority: optional
+Description: Dalvik bytecode to native C++ converter (dex2c)
+ error-dex2c converts selected Dalvik methods of an Android APK into
+ native JNI C++ code, replaces their DEX bodies with native stubs, then
+ repacks and signs the APK. Ships the CLI jar plus the error-dex2c
+ wrapper. Requires Java 17, the Android NDK and cmake.
+Filename: dists/termuxreaper/main/binary-all/error-dex2c_1.0.2_all.deb
+Size: 2742196
+MD5Sum: be85c2e3c9e19dfc5b1b898fb2d30c54
+SHA1: 6fb70f8480f17172f5b134469b6ee33649e8a101
+SHA256: 6f96e4e041263b9f8787c88698c21db5226ca51eb51c5d48d1b277b364a39000
+SHA512: 8ffad1fffedb151c52f5fce1f1811bcae7ab1248b17691baccdf1dcc169a80cdcf6b82a256210782f65fb9798270d2405136aab34c459964b4c068c901892630
+
+Package: ffuf
+Version: 2.3.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: web
+Priority: optional
+Homepage: https://github.com/ffuf/ffuf
+Description: Fast web fuzzer written in Go
+ ffuf is a fast web fuzzer that allows flexible and efficient
+ directory and parameter brute‑forcing with various input methods.
+Filename: dists/termuxreaper/main/binary-all/ffuf_2.3.0_all.deb
+Size: 1284
+MD5Sum: 3f2ceec2ff18762abe3c19d5b9260d7a
+SHA1: c59ebe52fc6519d63cb943545ae0a7fdda8c63c6
+SHA256: c98211d85ef43318673f129c8b29d60e08481f130993dba9d44fecb7cb7e7eaa
+SHA512: fccd789ae6bbc1473bb4e6e882eeab3c0d765cedea8fdb830da73456b6e3e2a3ee728353abc789080eb6b151ac49d2457d2909a817b7d7c507a09dd161ee52ec
+
+Package: gau
+Version: 2.2.4
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/lc/gau
+Description: Fetch known URLs from AlienVault OTX, Wayback Machine, Common Crawl
+ gau (getallurls) fetches known URLs from AlienVault's Open Threat Exchange,
+ the Wayback Machine, Common Crawl and URLScan for any given domain.
+ Inspired by Tomnomnom's waybackurls.
+Filename: dists/termuxreaper/main/binary-all/gau_2.2.4_all.deb
+Size: 1348
+MD5Sum: 6904e23b0eef0a2c5b1722253b61684f
+SHA1: b4ab089c37956e624f3bd9dd77597018d4a4cb17
+SHA256: 26a803a8e0f4078f7f18d9179d22295d89f6a57b69e7b7f56f6ef7ecf5a3ba9a
+SHA512: 53009ffc800841e4b271465d7870554f3900e5c82a21737a5b42163c7294833daa50726e7027de51987f468788c8a306259510249d102d78d94ee4910457c851
+
+Package: gobuster
+Version: 3.8.2
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: web
+Priority: optional
+Homepage: https://github.com/OJ/gobuster
+Description: Directory/file & DNS busting tool written in Go
+ Fast directory and file brute-forcing tool featuring:
+ - Multiple busting modes (dir, dns, vhost)
+ - Concurrent threading
+ - Multiple extension support
+ - Output formatting
+Filename: dists/termuxreaper/main/binary-all/gobuster_3.8.2_all.deb
+Size: 1340
+MD5Sum: 42bcf1fd06891328bb352df521653bb8
+SHA1: 6e04eacd3657a8227a4a7fcab76618c324d73773
+SHA256: debc23810c8922c87984acdc3326bfbbf100561ba708713aacced4d66422e79d
+SHA512: 0d2d2ae4a1e1956b986f0a3f88205d6005011216f48cd7038c805899a800765ec276c590f4dc67b13402d9d4d73fc5fa9f5e74e8412f60910b9c4fe5357ffaaa
+
+Package: gowitness
+Version: 3.2.2
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/sensepost/gowitness
+Description: Web screenshot utility using headless Chrome
+ gowitness is a web screenshot tool that captures screenshots of
+ websites using headless Chrome, with support for multiple input
+ formats and output options.
+Filename: dists/termuxreaper/main/binary-all/gowitness_3.2.2_all.deb
+Size: 1304
+MD5Sum: 76e7bd7eaea8b41cf6156f890e5cfa9c
+SHA1: 0653c23600c03b507a5693d8796a0277d01ace2b
+SHA256: 215a8361a7930dc2540c6ad47be9e1ded837ce15255ded98c43ced0f67329f5d
+SHA512: e61a681f76a92b765886baed9cf46d03bef5de76c1535ffaf225c06309033869468bbd6f02153022cff003c782f7a9cef37a51b0177bd776aeb31744899fed86
+
+Package: httpx
+Version: 1.13.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://docs.projectdiscovery.io/tools/httpx
+Description: Fast and Multi-Purpose HTTP Toolkit by ProjectDiscovery
+ httpx is a lightning-fast HTTP client that allows running multiple probes
+ using retryablehttp library. It is designed for security professionals
+ to efficiently analyze web assets with various checks and validations.
+ Features:
+ - Multiple protocol support (HTTP/HTTPS)
+ - Customizable probes and filters
+ - Fast and reliable HTTP client
+ - Title and technology detection
+ - Integration with ProjectDiscovery workflow
+Filename: dists/termuxreaper/main/binary-all/httpx_1.13.1_all.deb
+Size: 1500
+MD5Sum: 90cd03be0f8b3786e4f944a8996ea6ae
+SHA1: 15754ff619214f5693e54ea4df345ccacf2e6d51
+SHA256: 715a86db8a5c305f1f5ef577d2bad78e6bd35faf17ba4b025effe6a3e5fa38a5
+SHA512: 781b6fa4acfc55aff8e9c4713dc8b203590a152e3d1c5179f489d42dc47e9a526ebd2bf20bd16d71b1f8c74dee5f36d1cdd87c002b9e12b2ddf586caea0c0936
+
+Package: jadart
+Version: 1.4.0
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-capstone, curl, tar
+Installed-Size: 1
+Section: android
+Homepage: https://github.com/IR0NBYTE/Jadart
+Description: Flutter APK decompiler for Termux
+ Jadart parses Flutter/Dart AOT snapshots and recovers the class tree,
+ pseudo-Dart method bodies, string pool, and virtual-call names from a
+ stripped libapp.so.
+Filename: dists/termuxreaper/main/binary-all/jadart_1.4.0_all.deb
+Size: 1380
+MD5Sum: eb9f28f0c14234ea28f3dcd6a7fcc7f9
+SHA1: 88a7cb3f1d09621eacfada022c9358bf67389f07
+SHA256: 0bb632d91da40cfc49646f73bd34dd454c2239940616da0b766d5c5b1cbfbada
+SHA512: 78ff3cb25cdf305c0748cb32b530f33a80d36aaecb73dd1453e0fe6a9c0aec9ed4d831bcaa2fb0ab29ecd8d25ef87f85f4c8fb5301bb78ce0900650b83602722
+
+Package: katana
+Version: 1.9.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/projectdiscovery/katana
+Description: Fast, passive and active web crawler
+ katana is a next-generation crawling and spidering framework designed
+ for speed and efficiency. It supports standard and headless crawling,
+ form filling, and JavaScript rendering.
+Filename: dists/termuxreaper/main/binary-all/katana_1.9.0_all.deb
+Size: 1348
+MD5Sum: 3b4bea2ff7499bef46f6d697065ca206
+SHA1: 96010af2b3946f6bbab7e7f51e3a67cb4b25a3c4
+SHA256: c187533e2569eeefd9d87cbc35db5ab4e664b0b26a9a8791734121bed305bbe1
+SHA512: a6cee0b7fdbc910d23b19029f19b2904a848b4ca03cada46b4bee135e5f1a1192485ae6b29d0a376fd626f0a5c1447a8a9aeed44d56c6fce35b50685f5f2748b
+
+Package: naabu
+Version: 2.8.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip, libcap
+Section: net
+Priority: optional
+Homepage: https://github.com/projectdiscovery/naabu
+Description: Fast port scanner written in Go
+ naabu is a fast port scanner designed for reconnaissance and
+ network enumeration. It supports SYN, CONNECT, and UDP scans
+ with high performance and low resource usage.
+Filename: dists/termuxreaper/main/binary-all/naabu_2.8.0_all.deb
+Size: 1352
+MD5Sum: 9385c53441df6b6736c2d445e4768919
+SHA1: 276dab65833430c69e032d5e8dcabe5e847a8517
+SHA256: 881520940b29a7d1afe3422c34c3e5dd9f55fc6fae7df391051ef4b441fc3119
+SHA512: e4a7ba4b2147f3b0b6bc278cc591456ac4b906cbb7efecd64f9ca30876e5ed5f6fef4ce38df60ba7ce959cd8b71ac7744486e52511f0dd27a7d56c37752dd88c
+
+Package: nikto
+Version: 2.6.1
+Architecture: all
+Maintainer: Error
+Depends: perl, git, openssl, openssl-tool, clang, make, cmake, curl, pkg-config
+Section: web
+Priority: optional
+Homepage: https://github.com/sullo/nikto
+Description: Comprehensive web server scanner
+ Nikto performs comprehensive tests against web servers
+ for dangerous files, outdated servers, and vulnerabilities.
+ Supports SSL, proxies, and multiple IDS evasion techniques.
+Filename: dists/termuxreaper/main/binary-all/nikto_2.6.1_all.deb
+Size: 1312
+MD5Sum: b5951980bd679ba44eb8437c36c58dec
+SHA1: 9cc871d2334041d9b8e3ee1ed44d1fe9ee235438
+SHA256: cd6f092c6121b2d9a68b79372a03134dcca5eb27614a8150e3ba9a5fc51c70d1
+SHA512: 3cd2c3ae683807b6bbd877f67b0613d476bc7d5e09694f4061a912d9a46ba3a863ff0c7ec36b42f08ba4eeaaabd73f64fcc16a7ae462700be11de8779e552c66
+
+Package: nuclei
+Version: 3.11.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: web
+Priority: optional
+Homepage: https://nuclei.projectdiscovery.io/
+Description: Fast and customizable vulnerability scanner
+ nuclei is used to send requests across targets based on a template
+ leading to zero false positives and providing fast scanning
+ for known paths. It is built with simplicity in mind.
+Filename: dists/termuxreaper/main/binary-all/nuclei_3.11.1_all.deb
+Size: 1372
+MD5Sum: c6ea49fcfcf24ae81a5b2ba6ab0242e7
+SHA1: 8118c6ea0dbacabca8834b4993048abae75dd0b6
+SHA256: a20acc9e03bbeb8c7c749595f38b4e7116267f547aed5442798ac09857c3f0f9
+SHA512: 272f5c1d990582b60c133ff8e2df12e8949aa541eac70947b0805c9f11cfa05c0a41f7e888252557e1ba9a7e838349ba069502fc8474b44720027278713efa3c
+
+Package: sherlock
+Version: 0.16.2
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip, python-numpy, python-pandas
+Section: recon
+Priority: optional
+Homepage: https://sherlockproject.xyz
+Description: Hunt down social media accounts by username
+ Sherlock is a tool for finding usernames across social networks.
+ Useful for OSINT investigations and social media reconnaissance.
+Filename: dists/termuxreaper/main/binary-all/sherlock_0.16.2_all.deb
+Size: 992
+MD5Sum: 4795798153ed79ba0a8934a18e6eaa91
+SHA1: 85f8c89a49a0a623ef3d8f8349e32c0f25298c34
+SHA256: 5eda3251e8c4a8c76fd77002b9a12fb6a276caae1b495a66838da152545d8788
+SHA512: 26d8e4a342983c351dcff666a7f03240324fbee2491fab4b34245c56714a22fd1ff15c9477953e6ee65c21fd9f04ac34113e74b71442b1b7c56413b3a2f442af
+
+Package: sqlmap
+Version: 1.10.11
+Architecture: all
+Maintainer: Error
+Depends: python, python-pip
+Section: web
+Priority: optional
+Homepage: https://sqlmap.org/
+Description: Automatic SQL Injection and Database Takeover Tool
+ sqlmap is an open source penetration testing tool that automates the process
+ of detecting and exploiting SQL injection flaws and taking over of database
+ servers. It comes with a powerful detection engine, many niche features for
+ the ultimate penetration tester, and a broad range of switches including
+ database fingerprinting, data fetching, accessing underlying file system,
+ and executing commands on the operating system via out-of-band connections.
+ Features:
+ - Full support for multiple database systems
+ - Six SQL injection techniques
+ - Database and OS fingerprinting
+ - Data extraction and file system access
+ - Command execution and out-of-band connections
+Filename: dists/termuxreaper/main/binary-all/sqlmap_1.10.11_all.deb
+Size: 1624
+MD5Sum: 0435410515d107d633085e2964d95eee
+SHA1: 627b996cc09749f8bb55be493369fa5e28af6f85
+SHA256: e2b5946e38f55306c5af09896fd5d690004a044fbf8d26779047f2c65f395bf4
+SHA512: b7116b32a3d17fed927e35f71738f39997874f6bd446f1d86c367b6a031f5bedf6dfa8bd5dec34f7443663265d7f303d23a2f0ab65e89396a3507871049fc50a
+
+Package: subfinder
+Version: 2.17.0
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: recon
+Priority: optional
+Homepage: https://github.com/projectdiscovery/subfinder
+Description: Fast passive subdomain enumeration tool
+ Subfinder is a subdomain discovery tool that uses passive sources
+ (certificate transparency, DNS data, search engines, etc.) to find
+ valid subdomains for a target domain.
+Filename: dists/termuxreaper/main/binary-all/subfinder_2.17.0_all.deb
+Size: 1344
+MD5Sum: fec856fec8d8c0e83400d2c26235809d
+SHA1: 00358cbdca19bb403daa1f7d39373a7b4389ec22
+SHA256: 7969c7129abaa2b25fa7b5d87f122c6482a955bd33c6e3a0f8608322d4dfb5a9
+SHA512: de717c024d619815665d93c8c65da63a235cbfaa1982cb9fa3807f3c8f36231218fa4f9d08b0d45bf1ed2e2a0b6fb5417354d5d4e4d0233753ec4e30a2920c21
+
+Package: trufflehog
+Version: 3.100.1
+Architecture: all
+Maintainer: Error
+Depends: curl, golang, tar, gzip
+Section: security
+Priority: optional
+Homepage: https://github.com/trufflesecurity/trufflehog
+Description: Find leaked credentials and secrets in code and data
+ TruffleHog scans Git repositories, file systems, and other sources
+ to detect accidentally exposed secrets, API keys, passwords, and
+ other sensitive data using entropy analysis and regex patterns.
+Filename: dists/termuxreaper/main/binary-all/trufflehog_3.100.1_all.deb
+Size: 1348
+MD5Sum: e48b3ab76ebb4aa9ee50153d661b9be3
+SHA1: 155b40b079898953ae6745253ae65d76d8713a40
+SHA256: c30c7a555b4a9fab16c839b860d4b67a9bf059219be867bdc1697f8caec76fe2
+SHA512: 8a35fcd1f045ccb7bc5a5561d509a939b49989711deae60376566aced9b246d2160c7ff4d8fc386bcaf2dcc83404fe3487e4af57984fd063ea7dd2ad78b56bbe
 
