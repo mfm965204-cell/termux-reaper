@@ -1,0 +1,38 @@
+Package: antigravity-cli
+Version: 1.5.27-1
+Architecture: all
+Maintainer: Error
+Depends: curl, clang, python, glibc
+Section: ai
+Priority: optional
+Homepage: https://antigravity.google/
+Description: AI‑powered coding assistant (glibc wrapper for Termux)
+ Antigravity CLI provides real‑time code suggestions. This package
+ downloads the official Linux ARM64 or x86_64 binary, applies memory
+ patches on ARM64, and runs it inside the Termux glibc environment.
+Filename: dists/termuxreaper/main/binary-all/antigravity-cli_1.5.27-1_all.deb
+Size: 2852
+MD5Sum: 88bded18000a6237a6f886ccf2416ad1
+SHA1: ef4c5af92f244a4c2e10fa0ccd56046490129cf4
+SHA256: 771679154767c4390f9d8e462627930c580e89748b5f911f7f9e797d78d67bec
+SHA512: ada351476a678c3679fbb82aba11450e72a3bcacdffb95b062ec49730232d2b8ad10bd4c8f0113ed533afb2f1c743935848240dbffe085ae1ee21394990620e3
+
+Package: blutter
+Version: 1.0
+Architecture: all
+Maintainer: Error
+Depends: git, python, python-pip, cmake, ninja, build-essential, pkg-config, libicu, capstone, fmt, radare2
+Section: android
+Priority: optional
+Homepage: https://github.com/dedshit/blutter-termux
+Description: Flutter/Dart Binary Analysis and Reverse Engineering
+ blutter is a tool for analyzing and reverse engineering Flutter/Dart
+ binaries. Provides capabilities for extracting information and
+ analyzing compiled Flutter applications.
+Filename: dists/termuxreaper/main/binary-all/blutter_1.0_all.deb
+Size: 1424
+MD5Sum: 30a71bd4f52e71b6d18489a5c1ba1de5
+SHA1: 5d5fb5b83b9f64c725adcb9f5157a7db5512b8ed
+SHA256: e2c51ecab6a8e00b5b10fc598bca216beaf2e7267277993932154264e338a00f
+SHA512: 7949b7e96bea71f05da7ffea47629a60f6180bea7cec8ff00b5e6a43aa3a00608cc05a4964c6348a1b7e67d791d9e48075f76120dd31ca06908f08bf5b0dafe1
+

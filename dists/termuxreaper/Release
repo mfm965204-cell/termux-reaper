@@ -1,0 +1,27 @@
+Codename: termux
+Version: 1
+Architectures: all
+Description: termuxreaper repository
+Suite: termuxreaper
+Date: Sat, 12 Dec 2026 13:10:50 UTC
+Components: main
+MD5Sum:
+ df77366bc8250ff74cee917eecd08242 1727 main/binary-all/Packages
+ 91c31259f29328b61c60e85ac79c31a6 1084 main/binary-all/Packages.xz
+ 8dc5aea5b03dff8595f096f9e368e888 32 main/Contents-all.xz
+ d41d8cd98f00b204e9800998ecf8427e 0 main/Contents-all
+SHA1:
+ 1f83db4e0b21289cb23fc5a2664001cfdb141ea1 1727 main/binary-all/Packages
+ 9e98a1187415d7381b553aa12f197d27de5399f6 1084 main/binary-all/Packages.xz
+ 9746882f4236fa1c3a8f86be2f1d9c46680c0b10 32 main/Contents-all.xz
+ da39a3ee5e6b4b0d3255bfef95601890afd80709 0 main/Contents-all
+SHA256:
+ d449882ee06d93672fa3f095791eafed8f08e662367a067c93c1e5cc3e9801db 1727 main/binary-all/Packages
+ dc9a902209f280b396d926ce05aeae517665a7a3f885b53d41c4bf097c4a1a81 1084 main/binary-all/Packages.xz
+ 0040f94d11d0039505328a90b2ff48968db873e9e7967307631bf40ef5679275 32 main/Contents-all.xz
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 main/Contents-all
+SHA512:
+ cba29901e1f1abbabb4a63faaf68ec7f6c01263f6343d23151e0d398351499cafe7f246c579b210aaafa8ef76d6b115858ebc4970e94b9bbffb5d973cba855c3 1727 main/binary-all/Packages
+ d4543689b8754ff56865ddee872a788f5de5fddd3d1cbc48a928fdeff0656525b5f3b184b108bd330c5c2d9c7a5f66da06a0d5be17b211bdc0062da1f66b39b6 1084 main/binary-all/Packages.xz
+ 034b32f1138322638c7a5b7949a3b184c6a4cdfd003360a496c08c56c2cc645c94fbe9cdf9d84c963af6dda6c442717cd61d7e1cecf7024bd463f6f5196c5527 32 main/Contents-all.xz
+ cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e 0 main/Contents-all
