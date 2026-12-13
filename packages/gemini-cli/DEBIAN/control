@@ -1,0 +1,13 @@
+Package: gemini-cli
+Version: 0.73.0
+Architecture: all
+Installed-Size: 98890
+Maintainer: Error
+Depends: nodejs, npm, git, ripgrep
+Section: ai
+Priority: optional
+Homepage: https://github.com/google-gemini/gemini-cli
+Description: Gemini AI agent in the terminal
+ Gemini CLI brings Google's Gemini models to the terminal as an open-source
+ agent: large context window, built-in tools for file and shell work, and
+ MCP support. Installed from npm with a pinned version.

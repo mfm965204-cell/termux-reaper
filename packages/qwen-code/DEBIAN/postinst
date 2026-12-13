@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+npm install -g @qwen-code/qwen-code@0.29.10
+
+[ -x "$PREFIX/bin/qwen" ] || { echo "qwen-code: command not on PATH" >&2; exit 1; }
+exit 0

@@ -1,0 +1,14 @@
+Package: qwen-code
+Version: 0.29.10
+Architecture: all
+Installed-Size: 60000
+Maintainer: Error
+Depends: nodejs, npm, git, ripgrep
+Section: ai
+Priority: optional
+Homepage: https://github.com/QwenLM/qwen-code
+Description: Qwen AI coding agent for the terminal
+ Qwen Code is an open-source agent harness for the terminal: subagents,
+ persistent memory, MCP servers, plan mode and multi-provider support.
+ Speaks OpenAI, Anthropic, Gemini and Qwen APIs. Installed from npm with a
+ pinned version.

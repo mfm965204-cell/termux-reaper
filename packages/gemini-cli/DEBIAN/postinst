@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+npm install -g @google/gemini-cli@0.73.0
+
+[ -x "$PREFIX/bin/gemini" ] || { echo "gemini-cli: command not on PATH" >&2; exit 1; }
+exit 0

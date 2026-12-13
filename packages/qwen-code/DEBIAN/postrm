@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+npm uninstall -g @qwen-code/qwen-code >/dev/null 2>&1 || true
+rm -f "$PREFIX/bin/qwen"
+exit 0

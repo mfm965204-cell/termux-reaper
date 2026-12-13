@@ -1,0 +1,23 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+SHARE="$PREFIX/share/pedit"
+EDITOR="$SHARE/pedit.py"
+
+[ -f "$EDITOR" ] || { echo "pedit: $EDITOR missing" >&2; exit 1; }
+chmod 755 "$EDITOR" "$PREFIX/bin/pedit"
+
+echo "pedit: installing the editor libraries"
+python -m pip install --disable-pip-version-check --no-input prompt_toolkit pygments jedi
+
+python -c 'import prompt_toolkit, pygments' 2>/dev/null || {
+    echo "pedit: prompt_toolkit or pygments did not install" >&2
+    exit 1
+}
+
+[ -x "$PREFIX/bin/pedit" ] || { echo "pedit: command not on PATH" >&2; exit 1; }
+"$PREFIX/bin/pedit" --version >/dev/null 2>&1 || {
+    echo "pedit: the editor did not start" >&2
+    exit 1
+}
+exit 0

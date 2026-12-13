@@ -109,11 +109,11 @@ The full, always-current list is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 
 ### Packages
 
-**155 packages** across 10 categories. The full list with versions and descriptions is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
+**158 packages** across 10 categories. The full list with versions and descriptions is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 
 | Category | Count | Examples |
 | :--- | ---: | :--- |
-| **AI Tools** | 18 | `9router`, `antigravity-cli`, `claude-code`, `copilot-cli` +14 more |
+| **AI Tools** | 20 | `9router`, `antigravity-cli`, `claude-code`, `copilot-cli` +16 more |
 | **Security & Exploitation** | 54 | `adassault`, `andrax`, `androvirus`, `bad-pdf` +50 more |
 | **Reconnaissance / OSINT** | 54 | `aliens-eye`, `amass`, `anubis`, `blackbird` +50 more |
 | **Social & OSINT** | 8 | `5luser`, `instaghost`, `instajack`, `osintgram` +4 more |
@@ -122,7 +122,7 @@ The full, always-current list is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 | **Networking** | 1 | `naabu` |
 | **Tunnels** | 1 | `cloudflare-gui` |
 | **Development** | 5 | `flutter`, `glibc-nodejs`, `pip-basic-depends`, `vedic` +1 more |
-| **Terminal Editors** | 4 | `lazyvim`, `lunarvim`, `nvchad`, `ttt` |
+| **Terminal Editors** | 5 | `lazyvim`, `lunarvim`, `nvchad`, `pedit`, `ttt` |
 
 AI tools may require accounts or API keys, may send data to third-party providers, and can produce incorrect output. Review generated code before running it.
 

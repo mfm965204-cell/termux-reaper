@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/bash
+
+npm uninstall -g @google/gemini-cli >/dev/null 2>&1 || true
+rm -f "$PREFIX/bin/gemini"
+exit 0

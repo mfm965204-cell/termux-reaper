@@ -1,0 +1,15 @@
+Package: pedit
+Version: 3.1
+Architecture: all
+Installed-Size: 40
+Maintainer: Error
+Depends: python, python-pip, termux-tools
+Section: editors
+Priority: optional
+Homepage: https://github.com/mfm965204-cell/termux-reaper
+Description: Calm terminal code editor for learning Python
+ pedit is a small terminal editor built for Termux on Android: line numbers,
+ Python syntax colours, jedi autocomplete, auto-indent and auto-closing
+ brackets, one key to run the file with real input() support, and an Esc
+ command menu that needs no modifier key. Three low-glare themes. Live syntax
+ checking is off by default; start it with --check.

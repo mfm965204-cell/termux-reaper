@@ -2,7 +2,7 @@
 
 ## Overview
 
-The complete catalog of packages in Termux Reaper, an independent third-party Termux software ecosystem (APT repository), grouped by the category recorded in each package's metadata. 155 packages.
+The complete catalog of packages in Termux Reaper, an independent third-party Termux software ecosystem (APT repository), grouped by the category recorded in each package's metadata. 158 packages.
 
 > [!WARNING]
 > This repository includes dual-use security tools. Use them only on devices, accounts, and networks you own or are explicitly authorized to test. Review each package's install script and upstream source before use.
@@ -12,7 +12,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 
 | Category | Packages |
 | :--- | ---: |
-| [AI Tools](#ai-tools) | 18 |
+| [AI Tools](#ai-tools) | 20 |
 | [Security & Exploitation](#security--exploitation) | 54 |
 | [Reconnaissance / OSINT](#reconnaissance--osint) | 54 |
 | [Social & OSINT](#social--osint) | 8 |
@@ -21,7 +21,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 | [Networking](#networking) | 1 |
 | [Tunnels](#tunnels) | 1 |
 | [Development](#development) | 5 |
-| [Terminal Editors](#terminal-editors) | 4 |
+| [Terminal Editors](#terminal-editors) | 5 |
 
 ## Tool List
 
@@ -37,6 +37,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 | copilot-cli | 1.0.124-1 | GitHub Copilot CLI brings AI-powered assistance to your terminal. This package uses the glibc build and includes a wrapper to run inside Termux's g... |
 | deepseek-harness | 0.2.1-rc.4-1 | DeepSeek Harness is an open-source agent harness from DeepSeek AI. This package runs the official npm release on the shared glibc Node.js runtime f... |
 | freebuff | 0.2.38 | freebuff is a free AI coding agent that runs in your terminal — describe what you want and it edits your code, with no subscription or configuratio... |
+| gemini-cli | 0.73.0 | Gemini CLI brings Google's Gemini models to the terminal as an open-source agent: large context window, built-in tools for file and shell work, and MCP support. Installed from npm with a pinned version. |
 | hermes-agent | 1.0.0 | Hermes Agent is an autonomous AI agent designed to assist with coding, research, and complex task automation through natural language commands. |
 | jcode | 1.5.0-1 | jcode is a multi‑session coding agent harness with a fast local TUI, persistent memory, and MCP support. This package downloads the official Linux... |
 | kimi-code | 2.8.0 | Kimi Code provides intelligent code completions and AI assistance directly in your terminal, leveraging Moonshot AI's language models. |
@@ -47,6 +48,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 | omniroute | 3.8.54 | OmniRoute is a local AI gateway that routes requests across many AI providers through a single OpenAI-compatible endpoint, with automatic fallback... |
 | openclaude | 0.38.0 | OpenClaude provides a command‑line interface for interacting with large language models from multiple providers (cloud or local), with features tai... |
 | opencode | 2.5.1-2 | OpenCode provides real‑time code completions and AI assistance. This package uses the glibc build and includes a wrapper to run inside Termux’s gli... |
+| qwen-code | 0.29.10 | Qwen Code is an open-source agent harness for the terminal: subagents, persistent memory, MCP servers, plan mode and multi-provider support. Speaks OpenAI, Anthropic, Gemini and Qwen APIs. Installed from npm with a pinned version. |
 | termux-ai | 4.0 | Your AI companion in Termux with support for 10+ AI providers, 50+ image generation models, and interactive command-line interface. Provides compre... |
 | utim-cli | 2.6.7 | UTIM is a CLI tool that provides AI-assisted terminal workflows. This package installs the npm version via @emend-ai/utim. |
 
@@ -244,6 +246,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 | lazyvim | 1.0 | LazyVim provides a powerful, extensible Neovim setup with pre‑configured plugins, keymaps, and IDE‑like features for a streamlined development expe... |
 | lunarvim | 1.4.0 | LunarVim provides a modern, feature-rich Neovim configuration with sensible defaults, LSP support, and extensive plugin ecosystem – completely free... |
 | nvchad | 3.0 | NvChad provides a beautiful and functional Neovim configuration with IDE-like setup, themes, and plugins for enhanced development experience. Pre-c... |
+| pedit | 3.1 | pedit is a small terminal editor built for Termux on Android: line numbers, Python syntax colours, jedi autocomplete, auto-indent, one key to run the file with real input() support, and an Esc command menu that needs no modifier key. |
 | ttt | 1.14.0 | TTT (Terminal Text Tool) is a single-binary terminal editor with multi-cursor editing, file explorer, workspace search, Git integration, LSP suppor... |
 
 ---
