@@ -37,6 +37,8 @@ data/data/com.termux/files/usr/share/locateme/style.css                         
 data/data/com.termux/files/usr/bin/maskme                                        maskme
 sysfix-aarch64                                                                   muse-cli
 sysfix.c                                                                         muse-cli
+data/data/com.termux/files/usr/bin/pedit                                         pedit
+data/data/com.termux/files/usr/share/pedit/pedit.py                              pedit
 data/data/com.termux/files/usr/bin/phoneinfo                                     phoneinfo
 data/data/com.termux/files/usr/bin/publiceye                                     publiceye
 data/data/com.termux/files/usr/etc/publiceye/publiceye.sh                        publiceye

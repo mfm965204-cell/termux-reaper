@@ -851,6 +851,26 @@ SHA1: b4ab089c37956e624f3bd9dd77597018d4a4cb17
 SHA256: 26a803a8e0f4078f7f18d9179d22295d89f6a57b69e7b7f56f6ef7ecf5a3ba9a
 SHA512: 53009ffc800841e4b271465d7870554f3900e5c82a21737a5b42163c7294833daa50726e7027de51987f468788c8a306259510249d102d78d94ee4910457c851
 
+Package: gemini-cli
+Version: 0.73.0
+Architecture: all
+Installed-Size: 98890
+Maintainer: Error
+Depends: nodejs, npm, git, ripgrep
+Section: ai
+Priority: optional
+Homepage: https://github.com/google-gemini/gemini-cli
+Description: Gemini AI agent in the terminal
+ Gemini CLI brings Google's Gemini models to the terminal as an open-source
+ agent: large context window, built-in tools for file and shell work, and
+ MCP support. Installed from npm with a pinned version.
+Filename: dists/termuxreaper/main/binary-all/gemini-cli_0.73.0_all.deb
+Size: 1096
+MD5Sum: 8eb4c6a35ceb28c7d9830c3fb759c9b2
+SHA1: 593c3d27458c79f347e9775a32f6d3e73815afdf
+SHA256: fc7e430c0a34552666b17db9c8bf17be88641bb084d4ccfe93ca8eeb68f9aeb7
+SHA512: 8fc69631924ffc12eda373969bf49edabd99109c658d1372b50c90fdd3271bcbe1d3702159c44fce54d05aa419de4b3a4a5cf0b085edeeeb305b69da36f4289e
+
 Package: getsploit
 Version: 3.0.1
 Architecture: all
@@ -1943,6 +1963,28 @@ SHA1: cd1342d9b0bc65a76908018256bc19687966cf98
 SHA256: 5f3b9a6e122ab929ac6c1cbc5c8aac6e2abc8e62aa6217bebb87b711aee16283
 SHA512: fc369a6af2d697be159e9ef1d0d1c80d0dd4951dab6811ff8c1e867424af0f018727c7e1845266c7c456a6881aa99d98e43680ded646024ace235196b15269af
 
+Package: pedit
+Version: 3.1
+Architecture: all
+Installed-Size: 40
+Maintainer: Error
+Depends: python, python-pip, termux-tools
+Section: editors
+Priority: optional
+Homepage: https://github.com/mfm965204-cell/termux-reaper
+Description: Calm terminal code editor for learning Python
+ pedit is a small terminal editor built for Termux on Android: line numbers,
+ Python syntax colours, jedi autocomplete, auto-indent and auto-closing
+ brackets, one key to run the file with real input() support, and an Esc
+ command menu that needs no modifier key. Three low-glare themes. Live syntax
+ checking is off by default; start it with --check.
+Filename: dists/termuxreaper/main/binary-all/pedit_3.1_all.deb
+Size: 9084
+MD5Sum: efdb3e73e15a155ee40fb2e38f717368
+SHA1: 4ed91401902b006db8c1c4bb9051591a58e154a5
+SHA256: ce8d2c63ccc80f365d29921b0ae020db8674127e2829bd97c65e9259c0820250
+SHA512: 873c22afcd405951c9adf00cb51be5b2a2719976e2e933d937ca7164b85cbb7be9c1eb12d7aea7e7e7c2586eef5a87178430e3e06fd47dea8044451fb79979e7
+
 Package: phishmailer
 Version: 2.2
 Architecture: all
@@ -2118,6 +2160,27 @@ MD5Sum: 8900fb3087906420261d7b1fef76714e
 SHA1: 46832ff88278acc3be82c8f08d51a0110f19fbf5
 SHA256: 1240cf3d0bd61916e5cf3ee7cb2ed0fa43c767acb729d1cc936f21662843f998
 SHA512: aaf3c44c9d1413ea61838a52e2d009fb1377f7a53c451955900b9a23faab1f661c14f34981b4ea2c6aa8f5ba3fcffca2b6e13b669b7fe245f21b7d5e8a724940
+
+Package: qwen-code
+Version: 0.29.10
+Architecture: all
+Installed-Size: 60000
+Maintainer: Error
+Depends: nodejs, npm, git, ripgrep
+Section: ai
+Priority: optional
+Homepage: https://github.com/QwenLM/qwen-code
+Description: Qwen AI coding agent for the terminal
+ Qwen Code is an open-source agent harness for the terminal: subagents,
+ persistent memory, MCP servers, plan mode and multi-provider support.
+ Speaks OpenAI, Anthropic, Gemini and Qwen APIs. Installed from npm with a
+ pinned version.
+Filename: dists/termuxreaper/main/binary-all/qwen-code_0.29.10_all.deb
+Size: 1116
+MD5Sum: 7924f91c0ecb8a1acaa8634a2dd351b9
+SHA1: cf0af9981a6d4b3eb30c5e0715e56ab491c742ee
+SHA256: fac53c3a5f1ca9b42af2d7a3c00d67fc5d47df8c3954b58d2ca07db1a84f95f6
+SHA512: 0492b9a964b53aa9af5f1accc0ba3ca276f090e790bac1c9ef75c3f74ea344d172fe79b0c4b3f60b67a0cc2d9923450923349ff5b3a012abf3af92fe6b1bce79
 
 Package: ransomux
 Version: 1.0
