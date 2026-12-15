@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Errorlang launcher
+PY=python
+command -v python3 >/dev/null 2>&1 && PY=python3
+exec "$PY" "$PREFIX/share/errorlang/main.py" "$@"

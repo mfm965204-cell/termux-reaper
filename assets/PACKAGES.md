@@ -2,7 +2,7 @@
 
 ## Overview
 
-The complete catalog of packages in Termux Reaper, an independent third-party Termux software ecosystem (APT repository), grouped by the category recorded in each package's metadata. 158 packages.
+The complete catalog of packages in Termux Reaper, an independent third-party Termux software ecosystem (APT repository), grouped by the category recorded in each package's metadata. 159 packages.
 
 > [!WARNING]
 > This repository includes dual-use security tools. Use them only on devices, accounts, and networks you own or are explicitly authorized to test. Review each package's install script and upstream source before use.
@@ -20,7 +20,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 | [Web Security](#web-security) | 5 |
 | [Networking](#networking) | 1 |
 | [Tunnels](#tunnels) | 1 |
-| [Development](#development) | 5 |
+| [Development](#development) | 6 |
 | [Terminal Editors](#terminal-editors) | 5 |
 
 ## Tool List
@@ -233,6 +233,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 
 | Tool | Version | Description |
 |------|---------|-------------|
+| errorlang | 0.2.0 | Errorlang is a tree-walk language with a loader, lexer, parser and interpreter that share one structured error format, so a mistake comes back as a si |
 | flutter | 3.51.0-0.2.pre | Cross-platform app development with: - Hot reload development - Native ARM64/x86_64 performance - Material/Cupertino widgets - Android/iOS/Linux su... |
 | glibc-nodejs | 26.13.1-1 | Isolated Node.js runtime built for glibc, installed without replacing the Termux system Node.js. Node.js 26.12.1 for ARM64 or x86_64 is downloaded... |
 | pip-basic-depends | 1.0 | Provides all necessary build tools and libraries required for compiling Python packages with pip. This includes: - Compilation tools (build-essenti... |

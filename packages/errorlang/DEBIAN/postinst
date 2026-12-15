@@ -1,0 +1,13 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+SHARE="$PREFIX/share/errorlang"
+
+[ -f "$SHARE/main.py" ] || { echo "errorlang: $SHARE/main.py missing" >&2; exit 1; }
+chmod 755 "$PREFIX/bin/errorlang" || true
+
+"$PREFIX/bin/errorlang" --version >/dev/null 2>&1 || {
+    echo "errorlang: the interpreter did not start" >&2
+    exit 1
+}
+exit 0

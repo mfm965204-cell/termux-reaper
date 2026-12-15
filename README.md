@@ -140,7 +140,7 @@ The full, always-current list is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 
 ### Packages
 
-**158 packages** across 10 categories. The full list with versions and descriptions is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
+**159 packages** across 10 categories. The full list with versions and descriptions is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 
 | Category | Count | Examples |
 | :--- | ---: | :--- |
@@ -152,7 +152,7 @@ The full, always-current list is in [`assets/PACKAGES.md`](assets/PACKAGES.md).
 | **Web Security** | 5 | `ffuf`, `gobuster`, `nikto`, `nuclei` +1 more |
 | **Networking** | 1 | `naabu` |
 | **Tunnels** | 1 | `cloudflare-gui` |
-| **Development** | 5 | `flutter`, `glibc-nodejs`, `pip-basic-depends`, `vedic` +1 more |
+| **Development** | 6 | `errorlang`, `flutter`, `glibc-nodejs`, `vedic` +2 more |
 | **Terminal Editors** | 5 | `lazyvim`, `lunarvim`, `nvchad`, `pedit`, `ttt` |
 
 AI tools may require accounts or API keys, may send data to third-party providers, and can produce incorrect output. Review generated code before running it.
