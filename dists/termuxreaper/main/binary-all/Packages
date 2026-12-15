@@ -673,26 +673,26 @@ SHA256: 6f96e4e041263b9f8787c88698c21db5226ca51eb51c5d48d1b277b364a39000
 SHA512: 8ffad1fffedb151c52f5fce1f1811bcae7ab1248b17691baccdf1dcc169a80cdcf6b82a256210782f65fb9798270d2405136aab34c459964b4c068c901892630
 
 Package: errorlang
-Version: 0.2.0
+Version: 1.0.0
 Architecture: all
-Installed-Size: 210
+Installed-Size: 320
 Maintainer: Error
 Depends: python, ca-certificates
 Section: devel
 Priority: optional
 Homepage: https://github.com/mfm965204-cell/termux-reaper
 Description: A small programming language with a big error box
- Errorlang is a tree-walk language with a loader, lexer, parser and
- interpreter that share one structured error format, so a mistake comes back
- as a single box pointing at the exact character. It ships a standard library
- for files, time, JSON, HTTP, OS calls and maths, a REPL, a --check mode and
- runnable examples.
-Filename: dists/termuxreaper/main/binary-all/errorlang_0.2.0_all.deb
-Size: 32052
-MD5Sum: ec98e504eb0d5d9e340143d033825eca
-SHA1: 001bb0406a4ddf4d4f271bca22b272eafae4e8fe
-SHA256: c4b67d1d44569cb064c73e6bc1e7863c54486d119e1e835d47044f167b595506
-SHA512: c5f66b3a3d2504098d52c1171f736800cc67b10dac2239799693895ccff0df43117e40832469623db47ff39ac8b0dc3f3a16b978862c717a36fcbed6ee859d8c
+ Errorlang compiles to bytecode and runs it on its own VM, with a second
+ Python-codegen engine for speed. It ships a standard library for files,
+ time, JSON, HTTP, OS calls and maths, a file sandbox, a REPL, --check,
+ --bytecode and --ast modes, runnable examples and a benchmark folder.
+ Both keyword sets work: fn/give/show or def/return/print.
+Filename: dists/termuxreaper/main/binary-all/errorlang_1.0.0_all.deb
+Size: 48100
+MD5Sum: 3a363521a9f699345ad44375b5269851
+SHA1: d5517c2b2baf1dca75497cbfb0dbaf5ef807230d
+SHA256: 2f5edd5b4321ebffb54b0ae0ed916e36ab067800ea8e8e960811af472a0f86a1
+SHA512: 8be355791813b14af48e275706a1d4af5bc691581e8038197d39e07ac1759f9f90247200c325405d52a43fa204511518f62ac63ec6f98607a203d7566b489fec
 
 Package: evilginx
 Version: 3.3.0
