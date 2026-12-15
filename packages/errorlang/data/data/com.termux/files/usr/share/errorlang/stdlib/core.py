@@ -378,6 +378,6 @@ BUILTINS = {
 }
 
 
-def install(interp):
+def install(vm):
     for name, fn in BUILTINS.items():
-        interp.define_global(name, NativeFn(name, fn, "core"))
+        vm.define(name, NativeFn(name, fn, "core"))

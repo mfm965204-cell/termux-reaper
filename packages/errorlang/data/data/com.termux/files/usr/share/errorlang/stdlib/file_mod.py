@@ -4,6 +4,7 @@ import json as _json
 import os as _os
 import shutil as _shutil
 
+import sandbox
 from errors import NativeError
 from values import NativeFn, to_text, type_name
 
@@ -11,12 +12,7 @@ NAME = "file"
 
 
 def _path(v, what):
-    if not isinstance(v, str):
-        raise NativeError("E202", "%s needs a path string, not a %s."
-                          % (what, type_name(v)))
-    if not v:
-        raise NativeError("E301", "%s needs a path, but got an empty string." % what)
-    return _os.path.expanduser(v)
+    return sandbox.resolve(v, what)
 
 
 def build():
@@ -26,12 +22,12 @@ def build():
             with open(p, "r", encoding=to_text(encoding)) as fh:
                 return fh.read()
         except FileNotFoundError:
-            raise NativeError("E301", "There is no file at '%s'." % p,
+            raise NativeError("E401", "There is no file at '%s'." % p,
                               "check the path, or create it with file.write()")
         except IsADirectoryError:
-            raise NativeError("E301", "'%s' is a folder, not a file." % p)
+            raise NativeError("E401", "'%s' is a folder, not a file." % p)
         except OSError as e:
-            raise NativeError("E301", "Cannot read '%s': %s" % (p, e))
+            raise NativeError("E401", "Cannot read '%s': %s" % (p, e))
 
     def lines(path):
         return read(path).splitlines()
@@ -45,7 +41,7 @@ def build():
             with open(p, "w", encoding=to_text(encoding)) as fh:
                 fh.write(to_text(text))
         except OSError as e:
-            raise NativeError("E301", "Cannot write '%s': %s" % (p, e))
+            raise NativeError("E401", "Cannot write '%s': %s" % (p, e))
         return p
 
     def append(path, text, encoding="utf-8"):
@@ -54,7 +50,7 @@ def build():
             with open(p, "a", encoding=to_text(encoding)) as fh:
                 fh.write(to_text(text))
         except OSError as e:
-            raise NativeError("E301", "Cannot append to '%s': %s" % (p, e))
+            raise NativeError("E401", "Cannot append to '%s': %s" % (p, e))
         return p
 
     def exists(path):
@@ -74,9 +70,9 @@ def build():
             else:
                 _os.remove(p)
         except FileNotFoundError:
-            raise NativeError("E301", "There is nothing at '%s' to remove." % p)
+            raise NativeError("E401", "There is nothing at '%s' to remove." % p)
         except OSError as e:
-            raise NativeError("E301", "Cannot remove '%s': %s" % (p, e))
+            raise NativeError("E401", "Cannot remove '%s': %s" % (p, e))
         return True
 
     def mkdir(path):
@@ -84,7 +80,7 @@ def build():
         try:
             _os.makedirs(p, exist_ok=True)
         except OSError as e:
-            raise NativeError("E301", "Cannot create '%s': %s" % (p, e))
+            raise NativeError("E401", "Cannot create '%s': %s" % (p, e))
         return p
 
     def listdir(path="."):
@@ -92,23 +88,23 @@ def build():
         try:
             return sorted(_os.listdir(p))
         except FileNotFoundError:
-            raise NativeError("E301", "There is no folder at '%s'." % p)
+            raise NativeError("E401", "There is no folder at '%s'." % p)
         except OSError as e:
-            raise NativeError("E301", "Cannot list '%s': %s" % (p, e))
+            raise NativeError("E401", "Cannot list '%s': %s" % (p, e))
 
     def size(path):
         p = _path(path, "file.size()")
         try:
             return _os.path.getsize(p)
         except OSError as e:
-            raise NativeError("E301", "Cannot size '%s': %s" % (p, e))
+            raise NativeError("E401", "Cannot size '%s': %s" % (p, e))
 
     def copy(src, dst):
         a, b = _path(src, "file.copy()"), _path(dst, "file.copy()")
         try:
             _shutil.copy2(a, b)
         except OSError as e:
-            raise NativeError("E301", "Cannot copy '%s': %s" % (a, e))
+            raise NativeError("E401", "Cannot copy '%s': %s" % (a, e))
         return b
 
     def move(src, dst):
@@ -116,7 +112,7 @@ def build():
         try:
             _shutil.move(a, b)
         except OSError as e:
-            raise NativeError("E301", "Cannot move '%s': %s" % (a, e))
+            raise NativeError("E401", "Cannot move '%s': %s" % (a, e))
         return b
 
     def join(*parts):

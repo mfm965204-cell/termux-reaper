@@ -4,17 +4,22 @@ import os as _os
 import platform as _platform
 import subprocess
 
+import sandbox
 from errors import NativeError
 from values import NativeFn, to_text, type_name
 
 NAME = "os"
 
+# the shell is off unless the program was started with --allow-shell
+_SHELL = [False]
+
+
+def allow_shell(flag):
+    _SHELL[0] = bool(flag)
+
 
 def _path(v, what):
-    if not isinstance(v, str):
-        raise NativeError("E202", "%s needs a path string, not a %s."
-                          % (what, type_name(v)))
-    return _os.path.expanduser(v)
+    return sandbox.resolve(v, what)
 
 
 def build():
@@ -38,11 +43,11 @@ def build():
         try:
             _os.chdir(p)
         except OSError as e:
-            raise NativeError("E303", "Cannot enter '%s': %s" % (p, e))
+            raise NativeError("E403", "Cannot enter '%s': %s" % (p, e))
         return _os.getcwd()
 
     def home():
-        return _os.path.expanduser("~")
+        return sandbox.home()
 
     def platform_name():
         return _platform.system().lower()
@@ -59,6 +64,11 @@ def build():
 
     def run(command, timeout=60):
         """Run a shell command. Returns {status, out, err} — it does not raise."""
+        if not _SHELL[0]:
+            raise NativeError("E406",
+                              "os.run() is switched off.",
+                              "start the program with --allow-shell if it really "
+                              "needs to run commands")
         cmd = to_text(command)
         try:
             done = subprocess.run(cmd, shell=True, capture_output=True,

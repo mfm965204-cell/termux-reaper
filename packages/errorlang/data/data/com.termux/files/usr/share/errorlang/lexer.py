@@ -1,42 +1,22 @@
-"""Stage 2 — the lexer: characters in, [Token] out.
+"""Stage 2 — lexer: characters in, [Token] out.
 
-Hand-written scanner. Tracks line and column on every character so errors can
-point at the exact spot. Always emits a final EOF token.
+Hand-written scanner, one pass, line and column tracked on every character so
+errors can point at the exact spot. Comments are `//` or `#`.
 """
 
 from errors import ErrorReport
 from tokens import TT, KEYWORDS, Token
 
 SINGLE = {
-    "(": TT.LPAREN,
-    ")": TT.RPAREN,
-    "{": TT.LBRACE,
-    "}": TT.RBRACE,
-    "[": TT.LBRACKET,
-    "]": TT.RBRACKET,
-    ",": TT.COMMA,
-    ":": TT.COLON,
-    ".": TT.DOT,
-    "+": TT.PLUS,
-    "-": TT.MINUS,
-    "*": TT.STAR,
-    "/": TT.SLASH,
-    "%": TT.PERCENT,
-    "=": TT.EQ,
-    "<": TT.LT,
-    ">": TT.GT,
-    "!": TT.BANG,
+    "(": TT.LPAREN, ")": TT.RPAREN, "{": TT.LBRACE, "}": TT.RBRACE,
+    "[": TT.LBRACKET, "]": TT.RBRACKET, ",": TT.COMMA, ":": TT.COLON,
+    ".": TT.DOT, "+": TT.PLUS, "-": TT.MINUS, "*": TT.STAR, "/": TT.SLASH,
+    "%": TT.PERCENT, "=": TT.EQ, "<": TT.LT, ">": TT.GT, "!": TT.BANG,
 }
 
 DOUBLE = {
-    "==": TT.EQEQ,
-    "!=": TT.NEQ,
-    "<=": TT.LE,
-    ">=": TT.GE,
-    "+=": TT.PLUS_EQ,
-    "-=": TT.MINUS_EQ,
-    "*=": TT.STAR_EQ,
-    "/=": TT.SLASH_EQ,
+    "==": TT.EQEQ, "!=": TT.NEQ, "<=": TT.LE, ">=": TT.GE,
+    "+=": TT.PLUS_EQ, "-=": TT.MINUS_EQ, "*=": TT.STAR_EQ, "/=": TT.SLASH_EQ,
 }
 
 ESCAPES = {"n": "\n", "t": "\t", "r": "\r", "0": "\0", "\\": "\\",
@@ -52,7 +32,6 @@ class Lexer:
         self.col = 1
         self.tokens = []
 
-    # -- character helpers -------------------------------------------------
     def peek(self, n=0):
         i = self.pos + n
         return self.src[i] if i < len(self.src) else ""
@@ -70,14 +49,12 @@ class Lexer:
     def add(self, ttype, lexeme, literal, line, col):
         self.tokens.append(Token(ttype, lexeme, literal, line, col))
 
-    def fail(self, code, message, line=None, col=None, hint=None):
-        raise ErrorReport(code, line if line is not None else self.line,
-                          col if col is not None else self.col,
-                          message, hint, self.filename)
+    def fail(self, code, message, line, col, hint=None):
+        raise ErrorReport(code, line, col, message, hint, self.filename)
 
-    # -- main loop ---------------------------------------------------------
     def tokenize(self):
-        while self.pos < len(self.src):
+        src = self.src
+        while self.pos < len(src):
             ch = self.peek()
             line, col = self.line, self.col
 
@@ -85,13 +62,13 @@ class Lexer:
                 self.advance()
                 continue
 
-            # comment: // to end of line
-            if ch == "/" and self.peek(1) == "/":
-                while self.pos < len(self.src) and self.peek() != "\n":
+            # comments
+            if (ch == "/" and self.peek(1) == "/") or ch == "#":
+                while self.pos < len(src) and self.peek() != "\n":
                     self.advance()
                 continue
 
-            # number: 42, 3.14
+            # numbers
             if ch.isdigit():
                 start = self.pos
                 while self.peek().isdigit():
@@ -102,7 +79,7 @@ class Lexer:
                     self.advance()
                     while self.peek().isdigit():
                         self.advance()
-                text = self.src[start:self.pos]
+                text = src[start:self.pos]
                 try:
                     value = float(text) if is_float else int(text)
                 except ValueError:
@@ -110,21 +87,21 @@ class Lexer:
                 self.add(TT.NUMBER, text, value, line, col)
                 continue
 
-            # string: "..." or '...'
+            # strings
             if ch in "\"'":
                 quote = ch
                 self.advance()
                 buf = []
                 closed = False
-                while self.pos < len(self.src):
+                while self.pos < len(src):
                     c = self.advance()
                     if c == "\\":
                         nxt = self.peek()
                         if nxt in ESCAPES:
                             buf.append(ESCAPES[nxt])
                             self.advance()
-                        elif nxt == "u" and len(self.src) >= self.pos + 5:
-                            hexpart = self.src[self.pos + 1:self.pos + 5]
+                        elif nxt == "u" and len(src) >= self.pos + 5:
+                            hexpart = src[self.pos + 1:self.pos + 5]
                             try:
                                 buf.append(chr(int(hexpart, 16)))
                                 for _ in range(5):
@@ -143,24 +120,24 @@ class Lexer:
                         break
                     buf.append(c)
                 if not closed:
-                    self.fail("E002", "This string is never closed with %s." % quote,
+                    self.fail("E002",
+                              "This string is never closed with %s." % quote,
                               line, col,
-                              "every string needs a closing %s on the same line" % quote)
+                              "every string needs its closing %s on the same line"
+                              % quote)
                 self.add(TT.STRING, "".join(buf), "".join(buf), line, col)
                 continue
 
-            # identifier or keyword
+            # names and keywords
             if ch.isalpha() or ch == "_":
                 start = self.pos
                 while self.peek().isalnum() or self.peek() == "_":
                     self.advance()
-                text = self.src[start:self.pos]
-                ttype = KEYWORDS.get(text, TT.IDENT)
-                self.add(ttype, text, None, line, col)
+                text = src[start:self.pos]
+                self.add(KEYWORDS.get(text, TT.IDENT), text, None, line, col)
                 continue
 
-            # two-character operators first
-            pair = self.src[self.pos:self.pos + 2]
+            pair = src[self.pos:self.pos + 2]
             if pair in DOUBLE:
                 self.advance()
                 self.advance()
@@ -175,8 +152,8 @@ class Lexer:
             hint = None
             if ch in "&|":
                 hint = "use 'and' / 'or' instead of %s" % ch
-            elif ch == "#":
-                hint = "comments start with // in Errorlang"
+            elif ch == ";":
+                hint = "Errorlang does not need semicolons — one statement per line"
             self.fail("E001", "I don't know the character '%s'." % ch, line, col, hint)
 
         self.add(TT.EOF, "", None, self.line, self.col)

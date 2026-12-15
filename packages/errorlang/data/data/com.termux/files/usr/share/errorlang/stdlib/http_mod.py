@@ -18,7 +18,7 @@ USER_AGENT = "Errorlang/0.2 (+https://github.com/)"
 
 def _url(v):
     if not isinstance(v, str) or not v:
-        raise NativeError("E202", "http needs a URL string.")
+        raise NativeError("E302", "http needs a URL string.")
     if "://" not in v:
         v = "https://" + v
     return v
@@ -28,7 +28,7 @@ def _headers(value):
     if value is None:
         return {}
     if not isinstance(value, dict):
-        raise NativeError("E202", "Headers must be a map like {\"Accept\": \"text/plain\"}.")
+        raise NativeError("E302", "Headers must be a map like {\"Accept\": \"text/plain\"}.")
     return {to_text(k): to_text(v) for k, v in value.items()}
 
 
@@ -39,7 +39,7 @@ def _body(value):
         return value.encode("utf-8")
     if isinstance(value, (dict, list)):
         return _json.dumps(value).encode("utf-8")
-    raise NativeError("E202", "The body must be a string or a map, not a %s."
+    raise NativeError("E302", "The body must be a string or a map, not a %s."
                       % type_name(value))
 
 
@@ -72,7 +72,7 @@ def _send(method, url, body=None, headers=None, timeout=15):
             "url": target,
         }
     except urllib.error.URLError as e:
-        raise NativeError("E302", "Could not reach %s: %s" % (target, e.reason),
+        raise NativeError("E402", "Could not reach %s: %s" % (target, e.reason),
                           "check the URL and your internet connection")
     except Exception as e:
         raise NativeError("E302", "The request to %s failed: %s" % (target, e))
@@ -109,7 +109,7 @@ def build():
         try:
             result["data"] = _json.loads(result["body"])
         except ValueError as e:
-            raise NativeError("E304", "The reply from %s is not JSON: %s"
+            raise NativeError("E404", "The reply from %s is not JSON: %s"
                               % (url, e))
         return result
 

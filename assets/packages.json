@@ -325,10 +325,10 @@
   },
   {
     "name": "errorlang",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "section": "devel",
     "title": "A small programming language with a big error box",
-    "description": "Errorlang is a tree-walk language with a loader, lexer, parser and interpreter that share one structured error format, so a mistake comes back as a single box pointing at the exact character. It ships a standard library for files, time, JSON, HTTP, OS calls and maths, a REPL, a --check mode and runnable examples.",
+    "description": "Errorlang compiles to bytecode and runs it on its own VM, with a second Python-codegen engine for speed. It ships a standard library for files, time, JSON, HTTP, OS calls and maths, a file sandbox, a REPL, --check, --bytecode and --ast modes, runnable examples and a benchmark folder. Both keyword sets work: fn/give/show or def/return/print.",
     "depends": "python, ca-certificates",
     "homepage": "https://github.com/mfm965204-cell/termux-reaper"
   },

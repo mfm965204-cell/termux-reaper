@@ -1,377 +1,258 @@
-# Errorlang v0.2.0
+# Errorlang v1.0
 
-A small programming language with a big error box — now with a standard library,
-so you can build real tools with it: calculators, a banking system, billing,
-HTTP clients.
-
-```
-error.el  ->  LOADER  ->  LEXER  ->  PARSER  ->  INTERPRETER  ->  output
-              text       tokens      AST         tree-walk
-```
-
-Every stage raises the same structured error, so a mistake always comes back as
-one readable box pointing at the exact character:
+A small language you can read and write like Python, with a real standard
+library, two execution engines, a file sandbox, and one error box that points at
+the exact character that went wrong.
 
 ```
-╔═ ERRORLANG ══════════════════════════════════════════════╗
-║ E201 · RUNTIME ERROR                                      ║
-║ at banking.el:6:8                                         ║
-║                                                           ║
-║    5 |     let name = trim(input("name> "))               ║
-║ >  6 |     show nmae                                      ║
-║              ^                                            ║
-║                                                           ║
-║  'nmae' was never declared.                               ║
-║  Hint: did you mean 'name'?                               ║
-╚═══════════════════════════════════════════════════════════╝
+   source .el
+       │
+       ▼
+   ┌────────┐   ┌────────┐   ┌────────┐   ┌───────────┐   ┌──────────────┐
+   │ LEXER  │──▶│ PARSER │──▶│  AST   │──▶│ COMPILER  │──▶│  VM (stack)  │
+   └────────┘   └────────┘   └────────┘   └─────┬─────┘   └──────────────┘
+        tokens       tree         nodes          │
+                                                 │  or, with --fast
+                                                 ▼
+                                          ┌──────────────┐   ┌───────────┐
+                                          │ PYTHON CODEGEN│──▶│  CPython  │
+                                          └──────────────┘   └───────────┘
 ```
+
+Two engines, one language, one test suite (143 cases) that runs against both.
 
 ---
 
 ## 1. Install on Termux (Android)
 
-Open Termux and paste this:
-
 ```bash
 pkg update
-pkg install python git ca-certificates
-cd ~
-# put the errorlang folder here, then:
-cd errorlang
+pkg install python ca-certificates
+cd ~/errorlang          # the folder you unzipped
 bash install.sh
-```
-
-`install.sh` copies the interpreter to `$PREFIX/share/errorlang` and puts the
-`errorlang` command in `$PREFIX/bin`, which is already on your PATH. Now:
-
-```bash
 errorlang --version
-errorlang examples/hello.el
-errorlang examples/calculator.el
-errorlang examples/banking.el
-errorlang examples/billing.el
-errorlang examples/http.el
-errorlang                      # REPL: type code line by line
 ```
 
-If you downloaded a zip instead of a folder:
+From a zip:
 
 ```bash
 pkg install unzip
-unzip errorlang-v0.2.0.zip -d ~
+unzip errorlang-v1.0.0.zip -d ~
 cd ~/errorlang && bash install.sh
 ```
 
-`ca-certificates` is the one extra package that matters: without it
-`http.get("https://...")` cannot check the certificate.
+`install.sh` puts the interpreter in `$PREFIX/share/errorlang` and the
+`errorlang` command in `$PREFIX/bin`, which is already on your PATH.
 
-## 2. Install on Linux / macOS
+On Linux or macOS the same script installs to `~/.local/share/errorlang` and
+`~/.local/bin`.
 
-```bash
-bash install.sh          # installs to ~/.local/share/errorlang + ~/.local/bin
-```
-
-or just run it in place without installing:
+## 2. First five commands
 
 ```bash
-python3 main.py examples/hello.el
-./errorlang examples/hello.el
+errorlang examples/hello.el          # a tour of the language
+errorlang examples/calculator.el     # a calculator that stays open
+errorlang examples/banking.el        # accounts saved to a JSON file
+errorlang examples/billing.el        # an invoice with GST
+errorlang                            # the REPL
 ```
 
----
+Speed, when you want it:
 
-## 3. The language in ten minutes
+```bash
+errorlang --fast examples/hello.el   # Python-codegen engine, 2-5x faster
+errorlang --bytecode examples/hello.el   # see what the VM will run
+errorlang --python examples/hello.el     # see the Python --fast generates
+```
 
-### Values
+## 3. Two syntaxes, one language
 
-| kind | example |
+Write it the Python way or the original way — every pair below is an alias.
+
+| Python style | Errorlang style |
 |---|---|
-| number | `42`, `3.14`, `-7` |
-| string | `"hello"`, `'hello'`, `"line\nbreak"` |
-| yes / no | `yes`, `no` |
-| nothing | `nothing` |
-| list | `[1, 2, 3]`, `["a", "b"]` |
-| map | `{"name": "Asha", "total": 250}` |
+| `def add(a, b) { return a + b }` | `fn add(a, b) { give a + b }` |
+| `print "total: " + str(n)` | `show "total: " + str(n)` |
+| `let x = 1` / `var x = 1` | `let x = 1` |
+| `if x { } elif y { } else { }` | `if x { } else if y { } else { }` |
+| `while x { }` | `while x { }` |
+| `break` / `continue` | `stop` / `skip` |
+| `True` / `False` / `None` | `yes` / `no` / `nothing` |
 
-`show 1, "two", yes` prints `1 two yes`. Strings can be indexed:
-`"abc"[1]` is `b`.
+Blocks use braces; statements end at the end of the line; comments are `#` or
+`//`.
 
-### Variables and operators
+```python
+# values
+42   3.14   "text"   True   False   None
+[1, 2, 3]        {"name": "Asha", "total": 250}
 
-```
-let total = 0
-total = total + 5
-total += 5          // also -= *= /=
-```
+# operators
++ - * / %   == != < > <= >=   and or not     x += 1   x -= 1   x *= 1   x /= 1
 
-`+ - * / %`, `== != < > <= >=`, `and or not`.
-`+` joins when either side is a string (`"total: " + 5` -> `total: 5`) and
-concatenates two lists. `and` / `or` return a value, not just yes/no:
-`nothing or "fallback"` gives `"fallback"`.
+# control flow
+if total > 1000 { print "big" } elif total > 100 { print "medium" } else { print "small" }
 
-### Control flow
+for item in items { print item }          # lists, map keys, strings
+loop i from 0 to 5 { print i }            # 0 1 2 3 4 (end not included)
+loop i from 5 to 0 { print i }            # counts down
+while total > 0 { total -= 1 }
 
-```
-if total > 1000 { show "big" } else if total > 100 { show "medium" } else { show "small" }
-
-while total > 0 {
-    total = total - 1
-    if total == 5 { stop }      // break
-    if total % 2 == 0 { skip }  // continue
-}
-
-loop i from 0 to 5 { show i }    // 0 1 2 3 4   (end is not included)
-loop i from 5 to 0 { show i }    // counts down
-for item in items { show item }  // lists, map keys, strings
-```
-
-### Functions
-
-```
-fn add(a, b) {
-    give a + b          // give = return; only allowed inside fn
-}
-
-fn counter() {
+# functions are values and they close over what they use
+def make_counter() {
     let n = 0
-    fn bump() { n = n + 1  give n }   // closes over n
-    give bump
+    return def() { n += 1  return n }
 }
+let next = make_counter()
+print next(), next(), next()              # 1 2 3
 
-let next = counter()
-show next(), next()     // 1 2
+# errors are catchable
+try {
+    print 10 / 0
+} catch err {
+    print err.code, err.message           # E303  Division by zero.
+}
+raise {"message": "not enough money", "code": "BANK01"}
 ```
 
-A function without `give` returns `nothing`. Functions are values: you can put
-them in lists and maps.
-
-### Collections
-
-```
-let fruits = ["mango", "banana"]
-push(fruits, "guava")
-show fruits[0], fruits[-1], len(fruits)
-for f in sort(fruits) { show f }
-
-let person = {"name": "Asha", "age": 28}
-person.age = 29              // dot access on maps
-person["city"] = "Pune"      // or brackets
-show keys(person), has(person, "city")
-```
-
-Comments start with `//`.
-
----
+`+` joins when either side is a string (`"total: " + 5` → `total: 5`), joins two
+lists, and merges two maps. `and` / `or` return a value, not just true/false.
 
 ## 4. Standard library
 
-45 plain builtins plus six modules. Call a module member with a dot:
-`time.now()`, `file.read(path)`, `http.get(url)`.
-
-### core (no prefix)
+45 plain builtins plus six modules. Module members are called with a dot.
 
 | group | functions |
 |---|---|
-| basics | `len str num num_or bool type copy` |
+| basics | `len str num num_or bool type copy input error exit` |
 | numbers | `abs min max sum floor ceil round num_fmt money` |
 | strings | `upper lower trim split join replace contains index_of substr starts_with ends_with repeat pad_left pad_right chr ord` |
 | lists | `push pop sort reverse slice range` |
 | maps | `keys values has get` |
-| program | `input error exit` |
+| `time.*` | `now clock sleep today stamp date time_str format year month day hour minute second weekday elapsed` |
+| `os.*` | `args env set_env cwd chdir home platform prefix is_termux exit run which` |
+| `file.*` | `read lines write append exists is_file is_dir remove mkdir listdir size copy move join basename dirname ext read_json write_json` |
+| `math.*` | `sqrt pow sin cos tan log log10 exp pi e random random_int pick clamp round_to floor ceil round` |
+| `json.*` | `parse stringify keys` |
+| `http.*` | `get post put delete request safe_get get_json download` |
 
-```
-show money(1234567.5)      // ₹12,34,567.50   (Indian grouping)
-show num_fmt(1234567.5)    // 1,234,567.50
-show num_or("abc", 0)      // 0   — safe parse for typed input
-show pad_left("7", 3)      // "  7"   — align table columns
-```
+`money(1234567.5)` → `₹12,34,567.50` (Indian grouping).
+`num_or(input("amount> "), 0)` is `num()` that falls back instead of failing.
 
-### time
+`http.get()` returns a map `{ok, status, body, headers, url}`. A 404 is data, not
+a crash; only a network failure raises, and `http.safe_get()` turns even that
+into `{ok: false, error: "..."}`.
 
-`now clock sleep today stamp date time_str format year month day hour minute second weekday elapsed`
+## 5. Security
 
-```
-let t = time.clock()
-...
-show time.elapsed(t)       // seconds, 3 decimals
-```
+A script can only touch one folder — its sandbox root. Every path from
+`file.*`, `os.chdir` and `http.download` is resolved first, so `../../etc/passwd`,
+an absolute path outside the root, or a symlink pointing out of it all fail with
+E405 instead of opening the file. `os.home()` returns the sandbox root, so a
+script that writes to `"~"` stays in its own folder.
 
-### os
-
-`args env set_env cwd chdir home platform prefix is_termux exit run which`
-
-```
-let who = os.args()                    // errorlang tool.el asha  -> ["asha"]
-let r = os.run("ls -l")                // {status, out, err}, never raises
-if r.status != 0 { show r.err }
-```
-
-### file
-
-`read lines write append exists is_file is_dir remove mkdir listdir size copy move join basename dirname ext read_json write_json`
-
-```
-file.mkdir(folder)
-file.write(path, text)
-let data = file.read_json(path)        // map/list straight from disk
-file.write_json(path, data)            // pretty-printed, safe to edit
+```bash
+errorlang examples/billing.el            # sandboxed to examples/
+errorlang --sandbox ~/data tool.el       # a different folder
+errorlang --no-sandbox tool.el           # off, for your own scripts
 ```
 
-### math
+The shell is off by default: `os.run()` raises E406 unless the program was
+started with `--allow-shell`.
 
-`sqrt pow sin cos tan log log10 exp pi e random random_int pick clamp round_to floor ceil round`
-
-### json
-
-`parse stringify keys`
-
-```
-let reply = json.parse(http.get(url).body)
-show reply.name
-```
-
-### http
-
-`get post put delete request safe_get get_json download`
-
-Every call returns a map:
-
-```
-{ ok: yes, status: 200, body: "...", headers: {...}, url: "..." }
-```
-
-A non-2xx status is data, not a crash — `ok` is `no` and the program keeps
-going. Only a network failure raises E302, and `http.safe_get()` turns even that
-into `{ok: no, error: "..."}`.
-
-```
-let r = http.get("https://api.github.com/zen")
-show r.status, r.body
-
-let repo = http.get_json("https://api.github.com/repos/python/cpython")
-show repo.data.stargazers_count
-
-let form = http.post("https://httpbin.org/post", {"a": 1})
-```
-
----
-
-## 5. Architecture
+## 6. Architecture
 
 ```
 errorlang/
-  errorlang           launcher (bash)          errorlang.bat   launcher (Windows)
-  main.py             loader + CLI: run / REPL / -e / --check / --version
-  tokens.py           TokenType enum + keyword table
-  lexer.py            Scanner                       -> E0xx
-  ast_nodes.py        Expr/Stmt dataclasses (no logic)
-  parser.py           recursive descent             -> E1xx
-  interpreter.py      tree-walker + Environment     -> E2xx
-  values.py           NativeFn, Module, Function, truthiness, printing
-  errors.py           ErrorReport + render() + code map + "did you mean"
-  stdlib/
-    __init__.py       registry: core + MODULES list
-    core.py           the 45 global builtins
-    time_mod.py       time.*
-    os_mod.py         os.*
-    file_mod.py       file.*
-    math_mod.py       math.*
-    json_mod.py       json.*
-    http_mod.py       http.*
-  examples/           hello, calculator, banking, billing, http, files_time
-  tests/run_tests.py  107 cases, all run through the real CLI
+  errorlang / errorlang.bat    launchers
+  main.py                      CLI: run / REPL / -e / --check / --bytecode
+  tokens.py lexer.py           E0xx
+  ast_nodes.py parser.py       E1xx
+  compiler.py bytecode.py      AST -> instructions, disassembler
+  vm.py                        stack machine, frames, upvalues, try/catch
+  codegen.py fast.py           AST -> Python, and the driver for it
+  runtime.py                   operator helpers shared by the fast engine
+  values.py                    what a value is, how it prints
+  sandbox.py                   the one-folder rule
+  errors.py                    ErrorReport, the box, the call stack
+  stdlib/                      core, time, os, file, math, json, http
+  examples/ tests/ bench/
 ```
 
-Two design decisions worth knowing:
+Design notes worth knowing:
 
-- **Signals instead of plumbing.** `give`, `stop` and `skip` are tiny exceptions
-  caught at the function or loop boundary, so `execute()` never has to thread
-  return values through nested blocks.
-- **Libraries register themselves.** A module only needs `NAME` and `build()`
-  returning `{name: python_function}`; `stdlib/__init__.py` wraps each one in a
-  `NativeFn` and puts it in the global scope. Adding a library means adding one
-  file and one line in `MODULES`.
+- **Locals are slots, not dictionaries.** The compiler numbers each local into a
+  frame slot; a captured slot is reserved forever so a closure can never be
+  silently overwritten by a later local.
+- **Closures capture by index** (`upvalues`), the way Lua and clox do.
+- **Errors carry a position and a call stack.** Every instruction has a line and
+  a column beside it, so the caret lands on the right character even though the
+  AST is long gone.
+- **The fast engine exists because a Python VM is not fast.** See the numbers.
+- **Libraries register themselves.** A module is a file with `NAME` and `build()`
+  returning `{name: python_function}`; add it to `MODULES` in `stdlib/__init__.py`.
 
 ### Error codes
 
 | range | stage | examples |
 |---|---|---|
 | E0xx | lexer | E001 unknown character, E002 unterminated string |
-| E1xx | parser | E101 expected `{`, E102 `let` needs a value, E103 `give` outside a function |
-| E2xx | runtime | E201 undefined variable, E202 type mismatch, E203 divide by zero, E204 wrong number of values, E206 index out of range, E207 missing key |
-| E3xx | stdlib | E301 file problem, E302 network failure, E303 system call, E304 bad JSON |
+| E1xx | parser | E101 expected `{`, E103 `return` outside a function, E107 unclosed block |
+| E2xx | compiler | E201 too many locals, E203 `break` outside a loop |
+| E3xx | runtime | E301 undefined name, E302 type mismatch, E303 divide by zero, E306 index out of range, E307 missing key |
+| E4xx | system | E401 file problem, E402 network failure, E404 bad JSON, E405 sandbox blocked, E406 shell off |
 
-Exit code is `1` for any errorlang error, `2` for a missing file, `0` on success.
+Exit codes: `0` success, `1` error, `2` missing file.
 
----
+## 7. Speed
 
-## 6. Build your own tool
-
-The four examples are the templates. Each is one file:
-
-| example | shows you |
-|---|---|
-| `examples/calculator.el` | menu loop, `input()`, safe number parsing, history in a list |
-| `examples/banking.el` | accounts in a JSON file, `fn` per operation, money formatting, transfer |
-| `examples/billing.el` | line items, discount + GST, aligned invoice text saved to a file |
-| `examples/http.el` | GET, JSON API, status handling, offline-safe request |
-| `examples/files_time.el` | write / append / read / listdir / delete, timing a job |
-
-A tool is usually this shape:
+Measured on this machine, Python 3.12, fastest of three runs, startup (about
+60 ms of imports) removed. `--old` is v0.2, the tree-walking interpreter.
 
 ```
-load state from a file      (file.read_json)
-show a menu                 (show, input)
-change the state            (maps, lists, functions)
-save it back                (file.write_json)
-repeat until the user quits (while)
+program          vm (s)   fast (s)    old (s)   fast speedup (work)
+-------------------------------------------------------------------
+fib.el            0.315      0.048      0.252   5.2x     (fib(22), recursion)
+loop.el           1.235      0.110      0.340   3.1x     (200k iterations)
+strings.el        0.194      0.025      0.050   2.1x     (20k strings, join)
 ```
 
-### Add your own library
+Run it yourself:
 
-`stdlib/sqlite_mod.py`:
-
-```python
-from errors import NativeError
-from values import NativeFn
-
-NAME = "sqlite"
-
-def build():
-    def open_db(path):
-        return {"path": path}
-    return {"open": NativeFn("open", open_db, NAME)}
+```bash
+python3 bench/bench.py --old ../old-errorlang/main.py
 ```
 
-then in `stdlib/__init__.py`:
+What the numbers mean, plainly:
 
-```python
-from . import sqlite_mod
-MODULES = [..., sqlite_mod]
-```
-
-and `sqlite.open("x.db")` works. Run `python3 tests/run_tests.py` after any change.
-
----
-
-## 7. What is not there yet
-
-- no `try` / `catch` — a failed file read or a bad number stops the program, so
-  the examples check with `file.exists()` and `num_or()` first
-- no `import` between `.el` files — everything is one file
-- no bytecode, no JIT; it is a tree-walker and it is meant to be readable
-- no classes — maps plus functions cover the same ground for tools this size
-
-Next steps, in the order they would help most: `try { } catch err { }`, `import`
-for splitting a project into files, and string interpolation
-(`"total: {grand}"`).
+- `--fast` is **2-5x faster than v0.2** on the work itself. That is real, and it
+  is what code generation buys: CPython's own bytecode is written in C.
+- The **VM is not faster** than v0.2. A bytecode interpreter written in Python
+  pays a Python-level dispatch per instruction, which cancels out the work it
+  saves. It is the default because it gives precise errors, a disassembler and
+  `--bytecode`, not because it is quick.
+- Neither engine is anywhere near C. Python is the host language; "as fast as
+  C++" needs a C or C++ host, which this phone-friendly build deliberately is
+  not. If you want that next, the compiler already produces bytecode — the VM is
+  the only piece that would have to be rewritten in C.
 
 ## 8. Tests
 
 ```bash
-python3 tests/run_tests.py
+python3 tests/run_tests.py            # bytecode VM
+python3 tests/run_tests.py --fast     # Python-codegen engine
 ```
 
-107 cases through the real command line: values, operators, control flow,
-closures, collections, every library, file round-trips, all four CLI modes and
-one case per error code.
+143 cases each, through the real command line: values, operators, both keyword
+sets, closures, block scope, all seven libraries, try/catch, the sandbox, file
+round-trips, every CLI flag, and one case per error code. Both engines must pass
+the same suite — that is how they stay identical.
+
+## 9. What is not there yet
+
+- no `import` between `.el` files; a program is one file
+- no classes; maps plus functions cover the same ground at this size
+- no string interpolation (`"total: {grand}"`)
+- the sandbox covers files, not network destinations
+- `--fast` and the VM do not share a single implementation, so a new feature has
+  to be added to both; the shared test suite is what keeps them honest

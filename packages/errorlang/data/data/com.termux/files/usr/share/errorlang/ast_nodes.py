@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from typing import Any, List, Optional
 
 
-# ---------------------------------------------------------------- expressions
 @dataclass
 class Literal:
     value: Any
@@ -21,7 +20,7 @@ class ListLit:
 
 @dataclass
 class MapLit:
-    pairs: List[Any]          # list of (key_expr, value_expr)
+    pairs: List[Any]              # [(key_expr, value_expr)]
     line: int
     col: int
 
@@ -74,11 +73,18 @@ class Member:
     col: int
 
 
-# ----------------------------------------------------------------- statements
 @dataclass
 class Let:
     name: str
     value: Any
+    line: int
+    col: int
+
+
+@dataclass
+class FnExpr:
+    params: List[str]
+    body: Any
     line: int
     col: int
 
@@ -150,6 +156,22 @@ class Stop:
 
 @dataclass
 class Skip:
+    line: int
+    col: int
+
+
+@dataclass
+class Try:
+    body: Any
+    err_name: str
+    catch_body: Any
+    line: int
+    col: int
+
+
+@dataclass
+class Raise:
+    value: Any
     line: int
     col: int
 

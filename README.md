@@ -108,9 +108,11 @@ reaper install pedit
 reaper search osint
 ```
 
-`reaper install` only installs what is already published — it never adds a
-package to the repository. If a name is not found, run `reaper update` first,
-then try again.
+`reaper install` never adds a package to the repository. When a name is not in
+your apt index it refreshes the index once, and if that refresh fails — a
+third-party mirror out of sync, for example — it downloads the published `.deb`
+from this repository and installs that file directly, so one command still
+works.
 
 Already installed the repository before this helper existed? Run the setup
 script once more, or fetch it directly:

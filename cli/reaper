@@ -14,6 +14,7 @@ VERSION="1.0"
 BUILD="2026-12-15"
 REPO="mfm965204-cell/termux-reaper"
 JSON_URL="https://raw.githubusercontent.com/${REPO}/main/assets/packages.json"
+DEB_BASE="${REAPER_DEB_BASE:-https://mfm965204-cell.github.io/termux-reaper/dists/termuxreaper/main/binary-all}"
 CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/reaper"
 CACHE_FILE="$CACHE_DIR/packages.json"
 
@@ -141,6 +142,51 @@ ensure_json() {
     [ -f "$CACHE_FILE" ] || refresh_json || true
 }
 
+# refresh the apt index; a broken third-party mirror makes this fail, which is
+# not fatal - the caller falls back to installing the .deb directly
+refresh_index() {
+    if have pkg; then
+        pkg update -y
+    else
+        apt-get update
+    fi
+}
+
+# download <name>_<version>_all.deb from the repository and install that file,
+# which works even when apt cannot refresh its index
+install_from_repo() {
+    local name="$1" row version file target url
+    ensure_json
+    row=$(json_one "$name" || true)
+    [ -n "$row" ] || return 1
+    version=$(printf '%s' "$row" | cut -f2)
+    [ -n "$version" ] || return 1
+
+    file="${name}_${version}_all.deb"
+    url="${DEB_BASE}/${file}"
+    target="${TMPDIR:-/tmp}/${file}"
+
+    have curl || { warn "curl is missing - run: pkg install curl"; return 1; }
+
+    say "fetching $file from the repository"
+    if ! curl -fsSL --retry 3 --max-time 120 -o "$target" "$url"; then
+        warn "could not download $url"
+        rm -f "$target"
+        return 1
+    fi
+
+    say "installing $target"
+    if have pkg; then
+        pkg install "$target" || apt-get install -y "$target" || dpkg -i "$target"
+    else
+        apt-get install -y "$target" || dpkg -i "$target"
+    fi
+    local status=$?
+    rm -f "$target"
+    [ "$status" -eq 0 ] || return 1
+    return 0
+}
+
 # --------------------------------------------------------------------- info --
 cmd_info() {
     local name="$1"
@@ -194,29 +240,36 @@ cmd_install() {
     local name="$1"
     [ -n "$name" ] || die "which package?  reaper install <package>"
 
+    # 1. already known to apt: the normal path
     if ! apt-cache show "$name" >/dev/null 2>&1; then
-        warn "'$name' is not in the local index, refreshing it once"
-        if have pkg; then pkg update -y >/dev/null 2>&1 || true; else apt-get update >/dev/null 2>&1 || true; fi
-    fi
-
-    if ! apt-cache show "$name" >/dev/null 2>&1; then
-        ensure_json
-        if [ -n "$(json_one "$name" || true)" ]; then
-            die "'$name' is in the repository but not in your index yet - run 'reaper update' and try again"
+        say "'$name' is not in the local index, refreshing it"
+        if ! refresh_index; then
+            warn "the package index could not be refreshed (a mirror is out of sync?)"
+            warn "installing the .deb straight from the repository instead"
         fi
-        die "no package named '$name' in any configured repository"
     fi
 
-    local version src
-    version=$(apt_show "$name" | field Version)
-    src=$(source_of "$name")
-    ok "$name $version  (${src})"
-
-    if have pkg; then
-        pkg install "$name"
-    else
-        apt-get install "$name"
+    if apt-cache show "$name" >/dev/null 2>&1; then
+        local version src
+        version=$(apt_show "$name" | field Version)
+        src=$(source_of "$name")
+        ok "$name $version  (${src})"
+        if have pkg; then
+            pkg install "$name"
+        else
+            apt-get install "$name"
+        fi
+        return $?
     fi
+
+    # 2. still unknown to apt: install the published .deb directly
+    if install_from_repo "$name"; then
+        command -v "$name" >/dev/null 2>&1 && ok "$name is installed" ||
+            warn "installed, but '$name' is not on PATH - open a new session"
+        return 0
+    fi
+
+    die "no package named '$name' in the repository or any other configured source"
 }
 
 # ------------------------------------------------------------------- search --
@@ -269,7 +322,12 @@ cmd_list() {
 # ------------------------------------------------------------------- update --
 cmd_update() {
     say "Refreshing the package index..."
-    if have pkg; then pkg update -y; else apt-get update; fi
+    if refresh_index; then
+        ok "apt index refreshed"
+    else
+        warn "the apt index could not be fully refreshed - a mirror is probably out of sync."
+        warn "'reaper install' still works: it fetches the .deb from the repository directly."
+    fi
     if refresh_json; then
         ok "repository list cached in $CACHE_FILE"
     else

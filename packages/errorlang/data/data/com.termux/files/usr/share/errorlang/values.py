@@ -1,6 +1,7 @@
-"""Runtime value helpers: functions, modules, truthiness and printing.
+"""Runtime values shared by the VM and the standard library.
 
-Shared by the interpreter and the stdlib so both agree on how a value looks.
+Everything here is about what a value *is* and how it prints — the VM handles
+what a value *does*.
 """
 
 from errors import ErrorReport, NativeError
@@ -11,7 +12,7 @@ def is_num(v):
 
 
 def truthy(v):
-    """Errorlang truth: no, nothing, 0, "", [] and {} are all false."""
+    """false, nothing, 0, "", [] and {} are all false."""
     if v is None or v is False:
         return False
     if v is True:
@@ -24,7 +25,6 @@ def truthy(v):
 
 
 def to_text(v):
-    """How a value prints with show / str()."""
     if v is None:
         return "nothing"
     if v is True:
@@ -34,21 +34,22 @@ def to_text(v):
     if isinstance(v, int):
         return str(v)
     if isinstance(v, float):
-        if v != v:                                # NaN
+        if v != v:
             return "nan"
         if v in (float("inf"), float("-inf")):
             return "inf" if v > 0 else "-inf"
         if v.is_integer() and abs(v) < 1e16:
             return str(int(v))
-        return ("%.12g" % v)
+        return "%.12g" % v
     if isinstance(v, str):
         return v
     if isinstance(v, list):
-        return "[" + ", ".join(inspect(v2) for v2 in v) + "]"
+        return "[" + ", ".join(inspect(item) for item in v) + "]"
     if isinstance(v, dict):
-        return "{" + ", ".join('"%s": %s' % (k, inspect(v2)) for k, v2 in v.items()) + "}"
-    if isinstance(v, Function):
-        return "<fn %s>" % v.name
+        return "{" + ", ".join('"%s": %s' % (k, inspect(item))
+                               for k, item in v.items()) + "}"
+    if isinstance(v, Closure):
+        return "<fn %s>" % v.proto.name
     if isinstance(v, NativeFn):
         return "<builtin %s>" % v.name
     if isinstance(v, Module):
@@ -57,7 +58,7 @@ def to_text(v):
 
 
 def inspect(v):
-    """Like to_text but strings come back quoted (used inside lists/maps)."""
+    """to_text, but strings come back quoted (for values inside lists/maps)."""
     if isinstance(v, str):
         return '"' + v.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
     return to_text(v)
@@ -76,7 +77,7 @@ def type_name(v):
         return "list"
     if isinstance(v, dict):
         return "map"
-    if isinstance(v, Function):
+    if isinstance(v, Closure):
         return "function"
     if isinstance(v, NativeFn):
         return "builtin"
@@ -93,6 +94,19 @@ def values_equal(a, b):
     if type(a) is not type(b):
         return False
     return a == b
+
+
+class Closure:
+    """A function value: its prototype plus the upvalues it captured."""
+
+    __slots__ = ("proto", "upvalues")
+
+    def __init__(self, proto, upvalues=None):
+        self.proto = proto
+        self.upvalues = upvalues or []
+
+    def __repr__(self):
+        return "<fn %s>" % self.proto.name
 
 
 class NativeFn:
@@ -114,22 +128,20 @@ class NativeFn:
             raise
         except TypeError as e:
             msg = str(e)
-            # hide our Python function names from the user
             py_name = getattr(self.fn, "__name__", "")
             if py_name:
                 msg = msg.replace(py_name + "()", self.name + "()")
             if "positional argument" in msg or "required positional" in msg:
-                raise ErrorReport("E204", line, col,
+                raise ErrorReport("E304", line, col,
                                   "%s() was called with the wrong number of values: %s"
-                                  % (self.name, msg),
-                                  None, filename)
-            raise ErrorReport("E202", line, col,
+                                  % (self.name, msg), None, filename)
+            raise ErrorReport("E302", line, col,
                               "%s() got a value it cannot use: %s" % (self.name, msg),
                               None, filename)
         except ZeroDivisionError:
-            raise ErrorReport("E203", line, col, "Division by zero.", None, filename)
-        except Exception as e:                     # pragma: no cover - safety net
-            raise ErrorReport("E303", line, col,
+            raise ErrorReport("E303", line, col, "Division by zero.", None, filename)
+        except Exception as e:                        # safety net
+            raise ErrorReport("E403", line, col,
                               "%s() failed: %s" % (self.name, e), None, filename)
 
     def __repr__(self):
@@ -137,7 +149,7 @@ class NativeFn:
 
 
 class Module:
-    """A namespace of builtins, e.g. time.now(), file.read(), http.get()."""
+    """A namespace of builtins: time.now(), file.read(), http.get()."""
 
     __slots__ = ("name", "members")
 
@@ -149,60 +161,11 @@ class Module:
         if key in self.members:
             return self.members[key]
         from errors import closest
-        hint = None
         near = closest(key, list(self.members))
-        if near:
-            hint = "did you mean %s.%s?" % (self.name, near)
-        raise ErrorReport("E207", line, col,
+        raise ErrorReport("E307", line, col,
                           "The %s module has no member '%s'." % (self.name, key),
-                          hint, filename)
+                          ("did you mean %s.%s?" % (self.name, near)) if near else None,
+                          filename)
 
     def __repr__(self):
         return "<module %s>" % self.name
-
-
-class Function:
-    """A function written in Errorlang: params, body and the scope it closed over."""
-
-    __slots__ = ("name", "params", "body", "closure")
-
-    def __init__(self, name, params, body, closure):
-        self.name = name
-        self.params = params
-        self.body = body
-        self.closure = closure
-
-    def __repr__(self):
-        return "<fn %s>" % self.name
-
-
-def need_num(v, what, line, col, filename):
-    if not is_num(v):
-        raise ErrorReport("E202", line, col,
-                          "%s needs a number, but got a %s." % (what, type_name(v)),
-                          None, filename)
-    return v
-
-
-def need_str(v, what, line, col, filename):
-    if not isinstance(v, str):
-        raise ErrorReport("E202", line, col,
-                          "%s needs a string, but got a %s." % (what, type_name(v)),
-                          None, filename)
-    return v
-
-
-def need_list(v, what, line, col, filename):
-    if not isinstance(v, list):
-        raise ErrorReport("E202", line, col,
-                          "%s needs a list, but got a %s." % (what, type_name(v)),
-                          None, filename)
-    return v
-
-
-def need_map(v, what, line, col, filename):
-    if not isinstance(v, dict):
-        raise ErrorReport("E202", line, col,
-                          "%s needs a map, but got a %s." % (what, type_name(v)),
-                          None, filename)
-    return v

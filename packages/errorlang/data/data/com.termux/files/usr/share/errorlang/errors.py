@@ -1,16 +1,14 @@
 """Errorlang error system.
 
-One structured ErrorReport is raised by every stage (lexer, parser, interpreter,
-stdlib) and rendered as a single boxed report. This is the signature feature of
-the language, so every error carries a code, a position, a plain-English message
-and an optional hint.
+One ErrorReport for every stage — lexer, parser, compiler, VM, stdlib — rendered
+as one box. A runtime report also carries a call stack, so you can see how the
+program got there.
 """
 
 from __future__ import annotations
 
 import textwrap
 
-# code -> (stage label, short description)
 CODE_INFO = {
     # E0xx lexer
     "E001": ("LEXER ERROR", "Unknown character"),
@@ -19,7 +17,7 @@ CODE_INFO = {
     # E1xx parser
     "E101": ("PARSE ERROR", "Expected '{'"),
     "E102": ("PARSE ERROR", "Missing value"),
-    "E103": ("PARSE ERROR", "'give' outside function"),
+    "E103": ("PARSE ERROR", "'return' outside function"),
     "E104": ("PARSE ERROR", "Unexpected token"),
     "E105": ("PARSE ERROR", "Expected ')'"),
     "E106": ("PARSE ERROR", "Expected a name"),
@@ -27,27 +25,34 @@ CODE_INFO = {
     "E108": ("PARSE ERROR", "Invalid assignment target"),
     "E109": ("PARSE ERROR", "Expected ']'"),
     "E110": ("PARSE ERROR", "Expected ':'"),
-    # E2xx runtime
-    "E201": ("RUNTIME ERROR", "Undefined variable"),
-    "E202": ("RUNTIME ERROR", "Type mismatch"),
-    "E203": ("RUNTIME ERROR", "Division by zero"),
-    "E204": ("RUNTIME ERROR", "Bad arguments"),
-    "E205": ("RUNTIME ERROR", "Not a function"),
-    "E206": ("RUNTIME ERROR", "Index out of range"),
-    "E207": ("RUNTIME ERROR", "Missing key"),
-    "E208": ("RUNTIME ERROR", "Cannot assign"),
-    "E209": ("RUNTIME ERROR", "User error"),
-    # E3xx stdlib / system
-    "E301": ("FILE ERROR", "File problem"),
-    "E302": ("NETWORK ERROR", "Request failed"),
-    "E303": ("SYSTEM ERROR", "System call failed"),
-    "E304": ("DATA ERROR", "Invalid JSON"),
+    "E111": ("PARSE ERROR", "Misplaced keyword"),
+    # E2xx compile
+    "E201": ("COMPILE ERROR", "Too many locals"),
+    "E202": ("COMPILE ERROR", "Too many constants"),
+    "E203": ("COMPILE ERROR", "Loop control outside a loop"),
+    # E3xx runtime
+    "E301": ("RUNTIME ERROR", "Undefined name"),
+    "E302": ("RUNTIME ERROR", "Type mismatch"),
+    "E303": ("RUNTIME ERROR", "Division by zero"),
+    "E304": ("RUNTIME ERROR", "Bad arguments"),
+    "E305": ("RUNTIME ERROR", "Not a function"),
+    "E306": ("RUNTIME ERROR", "Index out of range"),
+    "E307": ("RUNTIME ERROR", "Missing key"),
+    "E308": ("RUNTIME ERROR", "Cannot assign"),
+    "E309": ("RUNTIME ERROR", "Raised by the program"),
+    "E310": ("RUNTIME ERROR", "Recursion too deep"),
+    # E4xx system
+    "E401": ("FILE ERROR", "File problem"),
+    "E402": ("NETWORK ERROR", "Request failed"),
+    "E403": ("SYSTEM ERROR", "System call failed"),
+    "E404": ("DATA ERROR", "Invalid JSON"),
+    "E405": ("SANDBOX ERROR", "Blocked by the sandbox"),
+    "E406": ("SANDBOX ERROR", "Shell is switched off"),
     "E999": ("INTERNAL ERROR", "Interpreter bug"),
 }
 
 
 def levenshtein(a, b):
-    """Small edit-distance used for 'did you mean' hints."""
     if a == b:
         return 0
     if not a:
@@ -64,7 +69,6 @@ def levenshtein(a, b):
 
 
 def closest(word, candidates, limit=2):
-    """Nearest candidate within `limit` edits, or None."""
     best, best_d = None, limit + 1
     for cand in candidates:
         d = levenshtein(word, cand)
@@ -74,10 +78,10 @@ def closest(word, candidates, limit=2):
 
 
 class ErrorReport(Exception):
-    """A structured error: code, position, message, optional hint."""
+    """A structured error: code, position, message, hint, optional call stack."""
 
     def __init__(self, code, line=1, col=1, message="", hint=None,
-                 filename="<input>", length=1):
+                 filename="<input>", length=1, trace=None):
         super().__init__(message)
         self.code = code
         self.line = line if line and line > 0 else 1
@@ -86,6 +90,7 @@ class ErrorReport(Exception):
         self.hint = hint
         self.filename = filename
         self.length = max(1, int(length or 1))
+        self.trace = list(trace or [])
 
     @property
     def stage(self):
@@ -95,7 +100,6 @@ class ErrorReport(Exception):
         return "%s · %s" % (self.code, self.stage)
 
     def render(self, source_lines=None, width=58):
-        """Draw the boxed report. `source_lines` is the original file, split."""
         total = width + 3
 
         def row(text=""):
@@ -129,12 +133,18 @@ class ErrorReport(Exception):
             for para in textwrap.wrap("Hint: " + self.hint, width - 3):
                 out.append(row(" " + para))
 
+        if self.trace:
+            out.append(row())
+            out.append(row(" call stack:"))
+            for name, line in self.trace:
+                out.append(row("   %-18s line %d" % (name, line)))
+
         out.append("╚" + "═" * (total - 2) + "╝")
         return "\n".join(out)
 
 
 class NativeError(Exception):
-    """Raised inside a native (Python) builtin; the caller adds line/col."""
+    """Raised inside a Python builtin; the VM adds position and stack."""
 
     def __init__(self, code, message, hint=None):
         super().__init__(message)

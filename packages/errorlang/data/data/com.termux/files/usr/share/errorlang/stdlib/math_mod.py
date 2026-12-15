@@ -11,7 +11,7 @@ NAME = "math"
 
 def _n(v, what):
     if not is_num(v):
-        raise NativeError("E202", "%s needs a number." % what)
+        raise NativeError("E302", "%s needs a number." % what)
     return v
 
 
@@ -19,7 +19,7 @@ def build():
     def sqrt(v):
         value = _n(v, "math.sqrt()")
         if value < 0:
-            raise NativeError("E202", "math.sqrt() of a negative number has no answer.",
+            raise NativeError("E302", "math.sqrt() of a negative number has no answer.",
                               "square roots only work on 0 or more")
         return _math.sqrt(value)
 
@@ -38,13 +38,13 @@ def build():
     def log(v, base=None):
         value = _n(v, "math.log()")
         if value <= 0:
-            raise NativeError("E202", "math.log() needs a number above 0.")
+            raise NativeError("E302", "math.log() needs a number above 0.")
         return _math.log(value) if base is None else _math.log(value, _n(base, "math.log()"))
 
     def log10(v):
         value = _n(v, "math.log10()")
         if value <= 0:
-            raise NativeError("E202", "math.log10() needs a number above 0.")
+            raise NativeError("E302", "math.log10() needs a number above 0.")
         return _math.log10(value)
 
     def exp(v):
@@ -68,7 +68,7 @@ def build():
 
     def pick(values):
         if not isinstance(values, list) or not values:
-            raise NativeError("E202", "math.pick() needs a list with at least one item.")
+            raise NativeError("E302", "math.pick() needs a list with at least one item.")
         return _random.choice(values)
 
     def clamp(v, low, high):
@@ -77,7 +77,7 @@ def build():
     def round_to(v, step):
         step_value = _n(step, "math.round_to()")
         if step_value == 0:
-            raise NativeError("E202", "math.round_to() needs a step above 0.")
+            raise NativeError("E302", "math.round_to() needs a step above 0.")
         return round(_n(v, "math.round_to()") / step_value) * step_value
 
     def floor(v):

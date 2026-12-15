@@ -1,21 +1,21 @@
-"""Stage 3b — the parser: [Token] in, AST out.
+"""Stage 3b — parser: [Token] in, AST out.
 
-Hand-written recursive descent, one function per grammar rule. Precedence is
-encoded by which rule calls which; there is no precedence table.
-
-Grammar (low -> high):
+Hand-written recursive descent, one function per grammar rule; precedence is
+encoded by which rule calls which, so there is no precedence table to get wrong.
 
     program    -> stmt* EOF
     stmt       -> let | fn | give | show | if | while | loop | for
-                | stop | skip | block | assignment | exprStmt
-    let        -> "let" IDENT "=" expr
-    fn         -> "fn" IDENT "(" params? ")" block
-    give       -> "give" expr?
-    show       -> "show" (expr ("," expr)*)?
-    if         -> "if" expr block ("else" (block | if))?
+                | break | continue | try | raise | block | assignment | exprStmt
+    let        -> ("let"|"var") IDENT "=" expr
+    fn         -> ("def"|"fn") IDENT "(" params? ")" block
+    give       -> ("return"|"give") expr?
+    show       -> ("print"|"show") (expr ("," expr)*)?
+    if         -> "if" expr block (("elif" expr block)* ("else" block)? | "else" block)?
     while      -> "while" expr block
     loop       -> "loop" IDENT "from" expr "to" expr block
     for        -> "for" IDENT "in" expr block
+    try        -> "try" block ("catch" IDENT? block)
+    raise      -> "raise" expr
     block      -> "{" stmt* "}"
     expr       -> or
     or         -> and ("or" and)*
@@ -31,9 +31,9 @@ Grammar (low -> high):
 """
 
 from ast_nodes import (
-    Assign, Binary, Block, Call, ExprStmt, Fn, ForEach, Give, If, Index, Let,
-    ListLit, Literal, Loop, MapLit, Member, Show, Skip, Stop, Unary, Variable,
-    While,
+    Assign, Binary, Block, Call, ExprStmt, Fn, FnExpr, ForEach, Give, If, Index, Let,
+    ListLit, Literal, Loop, MapLit, Member, Raise, Show, Skip, Stop, Try,
+    Unary, Variable, While,
 )
 from errors import ErrorReport
 from tokens import TT
@@ -55,11 +55,7 @@ class Parser:
 
     # -- token helpers -----------------------------------------------------
     def peek(self, n=0):
-        idx = min(self.i + n, len(self.tokens) - 1)
-        return self.tokens[idx]
-
-    def previous(self):
-        return self.tokens[self.i - 1]
+        return self.tokens[min(self.i + n, len(self.tokens) - 1)]
 
     def check(self, *types):
         return self.peek().type in types
@@ -118,29 +114,71 @@ class Parser:
         if t is TT.SKIP:
             self.advance()
             return Skip(tok.line, tok.col)
+        if t is TT.TRY:
+            return self.parse_try()
+        if t is TT.RAISE:
+            return self.parse_raise()
         if t is TT.LBRACE:
             return self.parse_block()
-        if t is TT.ELSE:
-            self.fail("E104", "'else' must follow an if-block.", tok)
+        if t is TT.ELSE or t is TT.ELIF:
+            self.fail("E104", "'%s' must follow an if-block." % tok.lexeme, tok)
+        if t is TT.CATCH:
+            self.fail("E104", "'catch' must follow a try-block.", tok)
         if t is TT.RBRACE:
             self.fail("E104", "There is a '}' here with no matching '{'.", tok)
         return self.parse_expr_stmt()
 
     def parse_let(self):
-        tok = self.advance()                      # let
+        tok = self.advance()
         name = self.consume(TT.IDENT, "E106",
-                            "'let' needs a name after it, like: let total = 0")
+                            "'%s' needs a name after it, like: let total = 0"
+                            % tok.lexeme)
         if not self.match(TT.EQ):
-            self.fail("E102", "'%s' needs a value: let %s = ..." % (name.lexeme, name.lexeme),
+            self.fail("E102",
+                      "'%s' needs a value: %s %s = ..."
+                      % (tok.lexeme, tok.lexeme, name.lexeme),
                       None, "for example: let %s = 0" % name.lexeme)
         value = self.parse_expr()
         return Let(name.lexeme, value, tok.line, tok.col)
 
     def parse_fn(self):
-        tok = self.advance()                      # fn
+        tok = self.advance()
         name = self.consume(TT.IDENT, "E106",
-                            "A function needs a name: fn add(a, b) { ... }")
-        self.consume(TT.LPAREN, "E104", "Expected '(' after the function name %s" % name.lexeme)
+                            "A function needs a name: def add(a, b) { ... }")
+        self.consume(TT.LPAREN, "E104",
+                     "Expected '(' after the function name %s" % name.lexeme)
+        params = []
+        if not self.check(TT.RPAREN):
+            while True:
+                p = self.consume(TT.IDENT, "E106", "Parameter names must be plain names")
+                if any(p.lexeme == existing for existing in params):
+                    self.fail("E104", "The parameter '%s' is listed twice." % p.lexeme,
+                              p, "give each parameter its own name")
+                params.append(p.lexeme)
+                if not self.match(TT.COMMA):
+                    break
+        self.consume(TT.RPAREN, "E105", "Expected ')' after the parameter list")
+        self.fn_depth += 1
+        try:
+            body = self.parse_block()
+        finally:
+            self.fn_depth -= 1
+        return Fn(name.lexeme, params, body, tok.line, tok.col)
+
+    def parse_give(self):
+        tok = self.advance()
+        if self.fn_depth == 0:
+            self.fail("E103",
+                      "'%s' can only be used inside a function." % tok.lexeme,
+                      tok, "declare it with def first, or use print to show a value")
+        if self.check(TT.RBRACE, TT.EOF):
+            return Give(None, tok.line, tok.col)
+        return Give(self.parse_expr(), tok.line, tok.col)
+
+    def parse_fn_expr(self):
+        tok = self.advance()                      # def / fn
+        self.consume(TT.LPAREN, "E104",
+                     "Expected '(' after 'def' when making a function value")
         params = []
         if not self.check(TT.RPAREN):
             while True:
@@ -154,19 +192,10 @@ class Parser:
             body = self.parse_block()
         finally:
             self.fn_depth -= 1
-        return Fn(name.lexeme, params, body, tok.line, tok.col)
-
-    def parse_give(self):
-        tok = self.advance()                      # give
-        if self.fn_depth == 0:
-            self.fail("E103", "'give' can only be used inside a function.",
-                      tok, "declare it with fn first, or use 'show' to print")
-        if self.check(TT.RBRACE, TT.EOF):
-            return Give(None, tok.line, tok.col)
-        return Give(self.parse_expr(), tok.line, tok.col)
+        return FnExpr(params, body, tok.line, tok.col)
 
     def parse_show(self):
-        tok = self.advance()                      # show
+        tok = self.advance()
         values = []
         if not self.check(TT.RBRACE, TT.EOF):
             values.append(self.parse_expr())
@@ -175,25 +204,28 @@ class Parser:
         return Show(values, tok.line, tok.col)
 
     def parse_if(self):
-        tok = self.advance()                      # if
+        tok = self.advance()
         cond = self.parse_expr()
         then_b = self.parse_block()
         else_b = None
-        if self.match(TT.ELSE):
-            if self.check(TT.IF):
+        if self.match(TT.ELIF):
+            self.i -= 1                       # treat 'elif' exactly like 'if'
+            else_b = self.parse_if()
+        elif self.match(TT.ELSE):
+            if self.check(TT.IF):             # 'else if' works too
                 else_b = self.parse_if()
             else:
                 else_b = self.parse_block()
         return If(cond, then_b, else_b, tok.line, tok.col)
 
     def parse_while(self):
-        tok = self.advance()                      # while
+        tok = self.advance()
         cond = self.parse_expr()
         body = self.parse_block()
         return While(cond, body, tok.line, tok.col)
 
     def parse_loop(self):
-        tok = self.advance()                      # loop
+        tok = self.advance()
         var = self.consume(TT.IDENT, "E106", "Expected a loop variable after 'loop'")
         self.consume(TT.FROM, "E104", "Expected 'from' after the loop variable",
                      "the shape is: loop i from 0 to 10 { ... }")
@@ -205,7 +237,7 @@ class Parser:
         return Loop(var.lexeme, start, end, body, tok.line, tok.col)
 
     def parse_for(self):
-        tok = self.advance()                      # for
+        tok = self.advance()
         var = self.consume(TT.IDENT, "E106", "Expected a name after 'for'")
         self.consume(TT.IN, "E104", "Expected 'in' after the name",
                      "the shape is: for item in items { ... }")
@@ -213,15 +245,32 @@ class Parser:
         body = self.parse_block()
         return ForEach(var.lexeme, iterable, body, tok.line, tok.col)
 
+    def parse_try(self):
+        tok = self.advance()
+        body = self.parse_block()
+        if not self.match(TT.CATCH):
+            self.fail("E104", "'try' needs a 'catch' block after it.",
+                      None, "the shape is: try { ... } catch err { ... }")
+        name = "err"
+        if self.check(TT.IDENT):
+            name = self.advance().lexeme
+        catch_body = self.parse_block()
+        return Try(body, name, catch_body, tok.line, tok.col)
+
+    def parse_raise(self):
+        tok = self.advance()
+        value = self.parse_expr()
+        return Raise(value, tok.line, tok.col)
+
     def parse_block(self):
-        tok = self.consume(TT.LBRACE, "E101", "Expected '{' to start a block", None)
+        tok = self.consume(TT.LBRACE, "E101", "Expected '{' to start a block")
         stmts = []
         while not self.check(TT.RBRACE):
             if self.check(TT.EOF):
-                self.fail("E107", "This block is never closed. Add a '}' at the end.",
-                          tok)
+                self.fail("E107",
+                          "This block is never closed. Add a '}' at the end.", tok)
             stmts.append(self.parse_stmt())
-        self.advance()                            # }
+        self.advance()
         return Block(stmts, tok.line, tok.col)
 
     def parse_expr_stmt(self):
@@ -247,16 +296,14 @@ class Parser:
         left = self.parse_and()
         while self.check(TT.OR):
             tok = self.advance()
-            right = self.parse_and()
-            left = Binary(left, "or", right, tok.line, tok.col)
+            left = Binary(left, "or", self.parse_and(), tok.line, tok.col)
         return left
 
     def parse_and(self):
         left = self.parse_equality()
         while self.check(TT.AND):
             tok = self.advance()
-            right = self.parse_equality()
-            left = Binary(left, "and", right, tok.line, tok.col)
+            left = Binary(left, "and", self.parse_equality(), tok.line, tok.col)
         return left
 
     def parse_equality(self):
@@ -264,8 +311,7 @@ class Parser:
         while self.check(TT.EQEQ, TT.NEQ):
             tok = self.advance()
             op = "==" if tok.type is TT.EQEQ else "!="
-            right = self.parse_comparison()
-            left = Binary(left, op, right, tok.line, tok.col)
+            left = Binary(left, op, self.parse_comparison(), tok.line, tok.col)
         return left
 
     def parse_comparison(self):
@@ -273,8 +319,7 @@ class Parser:
         while self.check(TT.LT, TT.GT, TT.LE, TT.GE):
             tok = self.advance()
             op = {TT.LT: "<", TT.GT: ">", TT.LE: "<=", TT.GE: ">="}[tok.type]
-            right = self.parse_term()
-            left = Binary(left, op, right, tok.line, tok.col)
+            left = Binary(left, op, self.parse_term(), tok.line, tok.col)
         return left
 
     def parse_term(self):
@@ -282,8 +327,7 @@ class Parser:
         while self.check(TT.PLUS, TT.MINUS):
             tok = self.advance()
             op = "+" if tok.type is TT.PLUS else "-"
-            right = self.parse_factor()
-            left = Binary(left, op, right, tok.line, tok.col)
+            left = Binary(left, op, self.parse_factor(), tok.line, tok.col)
         return left
 
     def parse_factor(self):
@@ -291,16 +335,14 @@ class Parser:
         while self.check(TT.STAR, TT.SLASH, TT.PERCENT):
             tok = self.advance()
             op = {TT.STAR: "*", TT.SLASH: "/", TT.PERCENT: "%"}[tok.type]
-            right = self.parse_unary()
-            left = Binary(left, op, right, tok.line, tok.col)
+            left = Binary(left, op, self.parse_unary(), tok.line, tok.col)
         return left
 
     def parse_unary(self):
         if self.check(TT.MINUS, TT.NOT):
             tok = self.advance()
             op = "-" if tok.type is TT.MINUS else "not"
-            operand = self.parse_unary()
-            return Unary(op, operand, tok.line, tok.col)
+            return Unary(op, self.parse_unary(), tok.line, tok.col)
         return self.parse_call()
 
     def parse_call(self):
@@ -351,6 +393,8 @@ class Parser:
             expr = self.parse_expr()
             self.consume(TT.RPAREN, "E105", "Expected ')' to close this group")
             return expr
+        if t is TT.FN:
+            return self.parse_fn_expr()
         if t is TT.LBRACKET:
             return self.parse_list()
         if t is TT.LBRACE:
@@ -365,7 +409,7 @@ class Parser:
                   tok, hint)
 
     def parse_list(self):
-        tok = self.advance()                      # [
+        tok = self.advance()
         items = []
         if not self.check(TT.RBRACKET):
             items.append(self.parse_expr())
@@ -377,7 +421,7 @@ class Parser:
         return ListLit(items, tok.line, tok.col)
 
     def parse_map(self):
-        tok = self.advance()                      # {
+        tok = self.advance()
         pairs = []
         if not self.check(TT.RBRACE):
             while True:
@@ -388,8 +432,7 @@ class Parser:
                     key = self.parse_expr()
                 self.consume(TT.COLON, "E110", "Expected ':' after the key in this map",
                              'the shape is: {"name": "asha", "age": 20}')
-                value = self.parse_expr()
-                pairs.append((key, value))
+                pairs.append((key, self.parse_expr()))
                 if not self.match(TT.COMMA):
                     break
                 if self.check(TT.RBRACE):

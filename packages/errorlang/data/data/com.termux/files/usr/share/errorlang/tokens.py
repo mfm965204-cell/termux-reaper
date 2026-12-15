@@ -1,20 +1,28 @@
-"""Token types and the keyword table for Errorlang."""
+"""Token kinds and the keyword table.
+
+Two keyword sets are accepted, so the language reads like Python and like the
+original Errorlang at the same time:
+
+    def / fn      return / give     print / show
+    let / var     break / stop      continue / skip
+    True / true / yes               False / false / no
+    None / nothing / nil            elif / else if
+"""
 
 from enum import Enum, auto
 
 
 class TT(Enum):
-    # literals and names
     NUMBER = auto()
     STRING = auto()
     IDENT = auto()
 
-    # keywords
     LET = auto()
     FN = auto()
     GIVE = auto()
     SHOW = auto()
     IF = auto()
+    ELIF = auto()
     ELSE = auto()
     WHILE = auto()
     LOOP = auto()
@@ -30,8 +38,10 @@ class TT(Enum):
     NOT = auto()
     STOP = auto()
     SKIP = auto()
+    TRY = auto()
+    CATCH = auto()
+    RAISE = auto()
 
-    # punctuation
     LPAREN = auto()
     RPAREN = auto()
     LBRACE = auto()
@@ -42,7 +52,6 @@ class TT(Enum):
     COLON = auto()
     DOT = auto()
 
-    # operators
     PLUS = auto()
     MINUS = auto()
     STAR = auto()
@@ -65,26 +74,27 @@ class TT(Enum):
 
 
 KEYWORDS = {
-    "let": TT.LET,
-    "fn": TT.FN,
-    "give": TT.GIVE,
-    "show": TT.SHOW,
-    "if": TT.IF,
-    "else": TT.ELSE,
-    "while": TT.WHILE,
-    "loop": TT.LOOP,
-    "from": TT.FROM,
-    "to": TT.TO,
-    "for": TT.FOR,
-    "in": TT.IN,
-    "yes": TT.YES,
-    "no": TT.NO,
-    "nothing": TT.NOTHING,
-    "and": TT.AND,
-    "or": TT.OR,
-    "not": TT.NOT,
-    "stop": TT.STOP,
-    "skip": TT.SKIP,
+    # declarations
+    "let": TT.LET, "var": TT.LET,
+    "fn": TT.FN, "def": TT.FN,
+    # output and return
+    "show": TT.SHOW, "print": TT.SHOW,
+    "give": TT.GIVE, "return": TT.GIVE,
+    # control flow
+    "if": TT.IF, "elif": TT.ELIF, "else": TT.ELSE,
+    "while": TT.WHILE, "for": TT.FOR, "in": TT.IN,
+    "loop": TT.LOOP, "from": TT.FROM, "to": TT.TO,
+    "break": TT.STOP, "stop": TT.STOP,
+    "continue": TT.SKIP, "skip": TT.SKIP,
+    # errors
+    "try": TT.TRY, "catch": TT.CATCH, "except": TT.CATCH,
+    "raise": TT.RAISE,
+    # operators
+    "and": TT.AND, "or": TT.OR, "not": TT.NOT,
+    # literals
+    "yes": TT.YES, "true": TT.YES, "True": TT.YES,
+    "no": TT.NO, "false": TT.NO, "False": TT.NO,
+    "nothing": TT.NOTHING, "None": TT.NOTHING, "nil": TT.NOTHING,
 }
 
 

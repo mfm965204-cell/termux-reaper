@@ -19,7 +19,7 @@ from . import core, time_mod, os_mod, file_mod, math_mod, json_mod, http_mod
 MODULES = [time_mod, os_mod, file_mod, math_mod, json_mod, http_mod]
 
 
-def install(interp):
-    core.install(interp)
+def install(vm):
+    core.install(vm)
     for mod in MODULES:
-        interp.define_module(mod.NAME, mod.build())
+        vm.define_module(mod.NAME, mod.build())

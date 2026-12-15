@@ -11,13 +11,13 @@ NAME = "time"
 
 def _num(v, what):
     if not is_num(v):
-        raise NativeError("E202", "%s needs a number of seconds." % what)
+        raise NativeError("E302", "%s needs a number of seconds." % what)
     return v
 
 
 def _fmt(v, what):
     if not isinstance(v, str):
-        raise NativeError("E202", "%s needs a date format string." % what)
+        raise NativeError("E302", "%s needs a date format string." % what)
     return v
 
 
@@ -37,7 +37,7 @@ def build():
     def sleep(seconds):
         value = _num(seconds, "time.sleep()")
         if value < 0:
-            raise NativeError("E202", "time.sleep() cannot sleep a negative time.")
+            raise NativeError("E302", "time.sleep() cannot sleep a negative time.")
         _time.sleep(value)
         return None
 
