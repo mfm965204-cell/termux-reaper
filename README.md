@@ -88,6 +88,37 @@ pkg update && pkg upgrade
 | Install a tool | `pkg install <tool-name>` |
 | Remove a tool | `pkg uninstall <tool-name>` |
 
+### The `reaper` command
+
+The setup script installs a small helper next to `pkg`. It reads the same
+repository index, so it always agrees with what `pkg` would do.
+
+| Command | Does |
+| :--- | :--- |
+| `reaper info <package>` | Version, installed size, section, dependencies, homepage, and which source it comes from |
+| `reaper install <package>` | Checks the package exists, then hands it to `pkg install` |
+| `reaper search <text>` | Searches package names and descriptions in this repository |
+| `reaper list` | Every package in the repository, with version and section |
+| `reaper update` | Refreshes the package index and the cached catalog |
+| `reaper version` | Prints the helper's build stamp |
+
+```bash
+reaper info pedit
+reaper install pedit
+reaper search osint
+```
+
+`reaper install` only installs what is already published — it never adds a
+package to the repository. If a name is not found, run `reaper update` first,
+then try again.
+
+Already installed the repository before this helper existed? Run the setup
+script once more, or fetch it directly:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mfm965204-cell/termux-reaper/main/cli/reaper -o $PREFIX/bin/reaper
+chmod +x $PREFIX/bin/reaper
+```
 
 ### Remove the repository
 

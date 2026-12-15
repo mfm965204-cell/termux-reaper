@@ -129,7 +129,44 @@ run_command "Downloading GPG key" "curl -sL https://github.com/mfm965204-cell/te
 run_command "Updating package repositories" "apt update -y"
 
 
+install_reaper_command() {
+    local dest="$PREFIX/bin/reaper"
+    local src=""
+
+    if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$(dirname "${BASH_SOURCE[0]}")/cli/reaper" ]; then
+        src="$(dirname "${BASH_SOURCE[0]}")/cli/reaper"
+    fi
+
+    if [ -n "$src" ]; then
+        cp "$src" "$dest" || return 1
+    else
+        curl -fsSL --max-time 30 \
+            "https://raw.githubusercontent.com/mfm965204-cell/termux-reaper/main/cli/reaper" \
+            -o "$dest" || return 1
+    fi
+
+    chmod +x "$dest" || return 1
+    "$dest" version >/dev/null 2>&1 || return 1
+    return 0
+}
+
+if [ "$SILENT_MODE" = false ]; then
+    echo -e "${YELLOW}${INFO} Installing the reaper command...${RESET}"
+fi
+if install_reaper_command; then
+    if [ "$SILENT_MODE" = false ]; then
+        echo -e "${GREEN}${CHECK} reaper command installed${RESET}"
+    fi
+else
+    echo -e "${YELLOW}${WARN} Could not install the reaper command, but the repository itself is ready.${RESET}"
+fi
+
 print_header "${GREEN}🎉 Termux Reaper Repository Setup Complete! 🎉${RESET}"
 echo -e "${INFO} You can now install packages from the Termux Reaper repository."
 echo -e "${INFO} Install tools with:  pkg install <tool-name>${RESET}"
+echo -e "${INFO} Or with the new helper:"
+echo -e "      ${CYAN}reaper info <tool-name>${RESET}     what a package is, version, size, dependencies"
+echo -e "      ${CYAN}reaper install <tool-name>${RESET}  check it exists, then install it"
+echo -e "      ${CYAN}reaper list${RESET}                every package in the repository"
+echo -e "      ${CYAN}reaper search <text>${RESET}       search names and descriptions"
 echo -e "\n${INFO} Thank you for using Termux Reaper repository!${RESET}"
