@@ -67,5 +67,8 @@ def write(path, code, data, entry_offset=CODE_OFFSET, heap=0):
     blob = build(code, data, entry_offset, heap=heap)
     with open(path, "wb") as handle:
         handle.write(blob)
-    os.chmod(path, 0o755)
+    try:
+        os.chmod(path, 0o755)
+    except OSError:
+        pass                      # some filesystems (shared storage) refuse this
     return len(blob)

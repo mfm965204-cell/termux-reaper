@@ -325,7 +325,7 @@
   },
   {
     "name": "errorlang",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "section": "devel",
     "title": "A small programming language with a big error box",
     "description": "Errorlang compiles to bytecode and runs it on its own VM, with a second Python-codegen engine for speed. It can also build a standalone native executable that needs no Python at run time, and it has a library system (errorlang lib new/install/list/remove). The standard library covers files, time, JSON, HTTP, OS calls and maths, with a file sandbox, a REPL, --check, --bytecode and --ast modes, runnable examples in English and Urdu, a benchmark folder and both keyword sets: fn/give/show or def/return/print.",

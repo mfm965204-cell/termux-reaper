@@ -28,7 +28,7 @@ from parser import Parser                             # noqa: E402
 from stdlib import os_mod                             # noqa: E402
 from vm import VM                                     # noqa: E402
 
-VERSION = "Errorlang v2.3.0"
+VERSION = "Errorlang v2.3.1"
 
 HELP = """\
 Errorlang — bytecode, a real standard library, and one readable error box.
@@ -343,6 +343,19 @@ def native_command(command, args):
 
     if command == "build":
         print("built %s (%d bytes, native x86-64, no runtime)" % (built, size))
+        if not os.access(built, os.X_OK):
+            sys.stderr.write(
+                "\nwarning: %s was built but is not executable.\n"
+                "  This folder does not let you run programs — Android shared\n"
+                "  storage (/sdcard, ~/storage/shared) refuses the execute bit.\n"
+                "  Build inside your home folder instead:\n"
+                "      cd ~ && errorlang build %s -o %s\n"
+                "  or copy it out and mark it executable:\n"
+                "      cp %s ~/%s && chmod +x ~/%s && ~/%s\n"
+                % (built, os.path.basename(path),
+                   os.path.splitext(os.path.basename(path))[0] or "app",
+                   built, os.path.basename(built), os.path.basename(built),
+                   os.path.basename(built)))
         return 0
 
     if command == "run":
