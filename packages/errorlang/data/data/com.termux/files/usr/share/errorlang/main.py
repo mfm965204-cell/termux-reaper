@@ -28,7 +28,7 @@ from parser import Parser                             # noqa: E402
 from stdlib import os_mod                             # noqa: E402
 from vm import VM                                     # noqa: E402
 
-VERSION = "Errorlang v2.2.0"
+VERSION = "Errorlang v2.3.0"
 
 HELP = """\
 Errorlang — bytecode, a real standard library, and one readable error box.

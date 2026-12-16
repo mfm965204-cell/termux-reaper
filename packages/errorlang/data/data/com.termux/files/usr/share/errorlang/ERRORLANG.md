@@ -31,6 +31,8 @@ describe the v1.0 interpreter; Part I supersedes them where they disagree.
 |---|---|
 | integers (64-bit), booleans, `nothing` | exact integer arithmetic, no overflow check |
 | **strings** | literals, variables, `+` concatenation, `==` `!=`, `len()`, `str()`, printing |
+| **lists** | `[1, 2, 3]`, `xs[i]` read and write, `push`, `pop`, `len`, `for x in xs` — of numbers or of strings |
+| **keyboard input** | `padho()` / `read_int()` reads one integer from stdin |
 | arithmetic, comparison, logic | `+ - * / %`, `< > <= >=`, `and or not` |
 | `maan_lo` / `let`, assignment, `+=` family, `ma … add karo` | |
 | `agar` / `warna` / `warna_agar`, `jab_tak`, `ginti … se … tak`, `ruk_jao`, `jaari_rakho` | |
@@ -45,8 +47,7 @@ describe the v1.0 interpreter; Part I supersedes them where they disagree.
 
 | ❌ refused with E501 (a clear message, never a wrong binary) | why it needs more |
 |---|---|
-| lists, `har … mein`, `ma … daalo`, `se aakhri nikaalo` | needs list objects on the heap |
-| maps | needs a hash table |
+| maps (`{"a": 1}`) | needs a hash table |
 | floating point | needs SSE and a float printer |
 | `koshish` / `pakdo` / `uthao` | needs unwinding and a handler table |
 | closures, functions as values | needs a closure object and an indirect call |
@@ -61,13 +62,13 @@ describe the v1.0 interpreter; Part I supersedes them where they disagree.
 
 | 📅 roadmap | version |
 |---|---|
-| lists, maps, `har … mein`, `ma … daalo` | v2.3 |
-| floats | v2.4 |
-| closures, `koshish`/`pakdo`, stack traces | v2.5 |
-| the v1.0 stdlib modules, natively | v2.6 |
-| compiler written in Errorlang (self-hosting) | v2.7 — §I.14 |
+| maps, `{ }` literals | v2.4 |
+| floats | v2.5 |
+| closures, `koshish`/`pakdo`, stack traces | v2.6 |
+| the v1.0 stdlib modules, natively | v2.7 |
+| compiler written in Errorlang (self-hosting) | v2.8 — §I.14 |
 
-This document describes **v2.2.0 as shipped**: nothing in the 📅 rows exists yet.
+This document describes **v2.3.0 as shipped**: nothing in the 📅 rows exists yet.
 
 **The compiler itself is still a Python program.** That is the one dependency
 left: `pkg install python` is needed to *run the compiler*, never to run what it
@@ -140,8 +141,8 @@ ordinary identifiers. Each desugars to plain Errorlang:
 | `total se 3 nikaalo` | `total = total - 3` |
 | `total ko 4 se zarb do` | `total = total * 4` |
 | `total ko 5 se taqseem karo` | `total = total / 5` |
-| `items ma "x" daalo` | `push(items, "x")` — **lists: E501 natively** |
-| `items se aakhri nikaalo` | `pop(items)` — **lists: E501 natively** |
+| `items ma "x" daalo` | `push(items, "x")` |
+| `items se aakhri nikaalo` | `pop(items)` |
 
 ### The six comparison phrases
 
@@ -472,6 +473,32 @@ nothing.
 Extending the box to a new error is therefore: give the routine a code, a
 message and the same three registers. No table to maintain.
 
+### A real program: the calculator
+
+`examples/urdu/calculator.el` is a menu calculator — input, arithmetic, a
+division-by-zero guard, a history list and a quit path. It compiles to a 6 KB
+static binary and runs with no interpreter:
+
+```bash
+errorlang build examples/urdu/calculator.el -o calc
+./calc
+```
+
+```text
+===== errorlang calculator =====
+  1  jama       (+)      2  nikaalo   (-)
+  3  zarb       (*)      4  taqseem   (/)
+  5  baaqi      (%)      6  power     (^)
+  7  history             8  saaf karo
+  9  band karo
+
+apna chunav likho (1-9):
+history:
+  1. 5 + 3 = 8
+  2. 6 * 7 = 42
+  3. 2 ^ 10 = 1024
+```
+
 ## I.6 Speed and size — measured
 
 Same machine (Debian container, x86-64, CPython 3.12 for the interpreters),
@@ -506,6 +533,13 @@ Beyond the ❌ table in I.0:
   caught — `_rt_alloc` compares against `HEAP_END` and prints an E504 box rather
   than writing off the mapping. There is no collector yet, so a program that
   builds strings in a loop for long enough still stops, just cleanly.
+- **Lists** are `[length][capacity][slots…]`, 8 bytes per slot, allocated on the
+  heap. `push` doubles the capacity when it is full and returns a possibly moved
+  list, which is why the compiler writes the result back into the variable — so
+  `push(x, v)` only works when `x` is a plain name. An empty `[]` is a list of
+  numbers until something string-like is pushed into it.
+- **A list parameter (`: list`) is assumed to hold numbers** inside the function;
+  keep string-list handling in the function that owns the list.
 - **Integers are 64-bit signed** and wrap silently on overflow.
 - **`/` is integer division** natively (`7 / 2` is `3`); the interpreter returns
   `3.5`. Division by zero prints the error box and exits 1.
@@ -621,7 +655,7 @@ with the closures work in v2.3.
 
 | suite | cases | what it proves |
 |---|---|---|
-| `tests/run_native_tests.py` | **68** | the compiler: build a binary, run it, compare output |
+| `tests/run_native_tests.py` | **75** | the compiler: build a binary, run it, compare output |
 | `tests/run_tests.py` | 143 | the bootstrap interpreter (VM engine) |
 | `tests/run_tests.py --fast` | 143 | the bootstrap interpreter (codegen engine) |
 

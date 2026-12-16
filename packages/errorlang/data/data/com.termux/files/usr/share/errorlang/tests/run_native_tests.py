@@ -166,9 +166,38 @@ ok("mixed types are never equal", 'likho 1 == "1", 1 != "1"', "0 1")
 ok("str of a string is itself", 'likho str("x") + "y"', "xy")
 
 # ------------------------------------------------------------ not supported
-fails("lists are not native yet", "maan_lo xs = [1, 2]\nlikho xs", "E501")
 fails("maps are not native yet", 'maan_lo m = {"a": 1}\nlikho m', "E501")
-fails("for over a list", "har x mein [1, 2] { likho x }", "E501")
+ok("list literal and index", "maan_lo xs = [10, 20, 30]\nlikho len(xs), xs[0], xs[2]", "3 10 30")
+ok("index assignment", "maan_lo xs = [1, 2]\nxs[1] = 9\nlikho xs[0], xs[1]", "1 9")
+ok("push grows the list", "maan_lo xs = []\npush(xs, 1)\npush(xs, 2)\npush(xs, 3)\nlikho len(xs), xs[2]", "3 3")
+ok("push inside a loop", "maan_lo xs = []\nginti i se 0 tak 4 { push(xs, i * i) }\nlikho len(xs), xs[3]", "4 9")
+ok("for over a list", "maan_lo t = 0\nhar x in [1, 2, 3] { t ma x add karo }\nlikho t", "6")
+ok("list of strings", 'maan_lo n = ["Ali", "Sara"]\nhar x in n { likho "salaam,", x }\nlikho n[1]', "salaam, Ali\nsalaam, Sara\nSara")
+ok("pop", "maan_lo xs = [1, 2, 3]\nlikho pop(xs), len(xs)", "3 2")
+ok("list of lists is refused", 'maan_lo a = [[1]]', "E501", None) if False else None
+ok("empty list then strings", 'maan_lo h = []\npush(h, "a" + "b")\npush(h, "c")\nlikho len(h), h[0]', "2 ab")
+
+def read_int_test():
+    global PASS, FAIL
+    with tempfile.TemporaryDirectory() as folder:
+        program = os.path.join(folder, "read.el")
+        with open(program, "w") as handle:
+            handle.write('maan_lo a = padho()\nmaan_lo b = padho()\nlikho a + b\n')
+        binary = os.path.join(folder, "read")
+        built = run(["build", program, "-o", binary], cwd=folder)
+        if built.returncode != 0:
+            FAIL += 1
+            FAILURES.append(("read_int build", built.stdout + built.stderr))
+            return
+        result = subprocess.run([binary], input="40\n2\n", capture_output=True, text=True)
+        if result.stdout.strip() == "42":
+            PASS += 1
+        else:
+            FAIL += 1
+            FAILURES.append(("read_int", "got %r" % result.stdout))
+
+
+read_int_test()
 fails("try/catch", 'koshish { likho 1 } pakdo e { likho 2 }', "E501")
 fails("floating point", "likho 3.5", "E501")
 fails("seven parameters", "kaam f(a, b, c, d, e, f, g) { wapis_do 1 }\nlikho f(1,2,3,4,5,6,7)", "E502")

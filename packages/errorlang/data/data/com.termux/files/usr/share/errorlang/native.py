@@ -58,6 +58,7 @@ class NativeCompiler:
         self.fn_returns = {}         # function name -> "string" | "int"
         self.fn_params = {}          # function name -> [types]
         self.heap_slot = None        # data slot holding the heap pointer
+        self.list_hints = {}         # list name -> "list:string" found by prescan
         self.source_name = "<input>"
         self.source_lines = []       # embedded for runtime error messages
 
@@ -240,15 +241,24 @@ class NativeCompiler:
         return functions
 
     # -- types -------------------------------------------------------------
+    @staticmethod
+    def is_list(kind):
+        return kind.startswith("list:")
+
+    @staticmethod
+    def element_of(kind):
+        return kind.split(":", 1)[1] if kind.startswith("list:") else "int"
+
     def type_of(self, node):
         """Static type of an expression: "string" or "int" (the only two)."""
         t = type(node)
         if t is Literal:
             return "string" if isinstance(node.value, str) else "int"
         if t is Variable:
-            if node.name in self.types:
-                return self.types[node.name]
-            return self.global_types.get(node.name, "int")
+            kind = self.types.get(node.name) or self.global_types.get(node.name)
+            if kind in (None, "list:int") and node.name in self.list_hints:
+                return self.list_hints[node.name]
+            return kind or "int"
         if t is Binary:
             if node.op == "+":
                 left, right = self.type_of(node.left), self.type_of(node.right)
@@ -258,9 +268,20 @@ class NativeCompiler:
             return "int"
         if t is Unary:
             return "int"
+        if t is ListLit:
+            if node.items:
+                return "list:" + self.type_of(node.items[0])
+            return "list:int"
+        if t is Index:
+            return self.element_of(self.type_of(node.obj))
         if t is Call:
             if isinstance(node.callee, Variable):
                 name = node.callee.name
+                if name == "push":
+                    return self.type_of(node.args[0]) if node.args else "list:int"
+                if name == "pop":
+                    return self.element_of(self.type_of(node.args[0])) \
+                        if node.args else "int"
                 if name in self.fn_returns:
                     return self.fn_returns[name]
                 return BUILTIN_TYPES.get(name, "int")
@@ -276,7 +297,53 @@ class NativeCompiler:
             self.unsupported(node, "mixing a string with a number without str()")
 
     # -- program -----------------------------------------------------------
+    def prescan_lists(self, statements):
+        """An empty `[]` is list:int until something string-like is pushed into
+        it. Look at the whole program first, so the type does not depend on
+        whether the push is written before or after the loop that reads it."""
+        from dataclasses import fields, is_dataclass
+
+        def walk(node):
+            if isinstance(node, list):
+                for item in node:
+                    yield from walk(item)
+                return
+            yield node
+            if is_dataclass(node):
+                for field in fields(node):
+                    value = getattr(node, field.name)
+                    if isinstance(value, list):
+                        for item in value:
+                            if is_dataclass(item):
+                                yield from walk(item)
+                            elif isinstance(item, tuple):
+                                for part in item:
+                                    if is_dataclass(part):
+                                        yield from walk(part)
+                    elif is_dataclass(value):
+                        yield from walk(value)
+
+        def looks_like_string(node):
+            if isinstance(node, Literal):
+                return isinstance(node.value, str)
+            if isinstance(node, Binary) and node.op == "+":
+                return looks_like_string(node.left) or looks_like_string(node.right)
+            if isinstance(node, Call) and isinstance(node.callee, Variable):
+                if node.callee.name == "str":
+                    return True
+                if node.callee.name == "padho":
+                    return False
+            return False
+
+        for node in walk(statements):
+            if isinstance(node, Call) and isinstance(node.callee, Variable) \
+                    and node.callee.name == "push" and len(node.args) == 2 \
+                    and isinstance(node.args[0], Variable) \
+                    and looks_like_string(node.args[1]):
+                self.list_hints[node.args[0].name] = "list:string"
+
     def compile_program(self, statements):
+        self.prescan_lists(statements)
         all_functions = self.flatten(statements, self.directory)
         statements = [s for s in statements if not isinstance(s, Import)]
 
@@ -293,9 +360,13 @@ class NativeCompiler:
                               "pass a list, or run it on the interpreter")
                 self.functions[stmt.name] = "fn_" + stmt.name
                 types = stmt.param_types or ["koi_bhi"] * len(stmt.params)
-                self.fn_params[stmt.name] = [
-                    "string" if hint in ("string", "lafz") else "int"
-                    for hint in types]
+                def hint_type(hint):
+                    if hint in ("string", "lafz"):
+                        return "string"
+                    if hint in ("list", "fehrist"):
+                        return "list:any"
+                    return "int"
+                self.fn_params[stmt.name] = [hint_type(h) for h in types]
                 self.fn_returns[stmt.name] = (
                     "string" if stmt.return_type in ("string", "lafz") else "int")
 
@@ -349,7 +420,12 @@ class NativeCompiler:
         hints = node.param_types or []
         for index, param in enumerate(node.params):
             hint = hints[index] if index < len(hints) else "koi_bhi"
-            self.types[param] = "string" if hint in ("string", "lafz") else "int"
+            if hint in ("string", "lafz"):
+                self.types[param] = "string"
+            elif hint in ("list", "fehrist"):
+                self.types[param] = "list:int"      # element type unknown: numbers
+            else:
+                self.types[param] = "int"
         for stmt in node.body.stmts:
             self.stmt(stmt)
         self.asm.mov_imm32(RAX, 0)
@@ -377,8 +453,11 @@ class NativeCompiler:
             return
 
         if t is Assign:
+            if isinstance(node.target, Index):
+                self.assign_index(node)
+                return
             if not isinstance(node.target, Variable):
-                self.unsupported(node, "assignment to an item or a field")
+                self.unsupported(node, "assignment to a field")
             self.expr(node.value)
             self.store_var(node.target.name, node)
             kind = self.type_of(node.value)
@@ -452,6 +531,10 @@ class NativeCompiler:
         if t is ExprStmt:
             if not isinstance(node.expr, Call):
                 self.unsupported(node, "an expression used as a statement")
+            if isinstance(node.expr.callee, Variable) \
+                    and node.expr.callee.name == "push":
+                self.do_push(node.expr)
+                return
             self.expr(node.expr)
             return
 
@@ -462,7 +545,43 @@ class NativeCompiler:
             return                      # resolved before code generation
 
         if t is ForEach:
-            self.unsupported(node, "'for ... in ...' (it needs lists)")
+            kind = self.type_of(node.iterable)
+            if not self.is_list(kind):
+                self.unsupported(node,
+                                 "'for ... in ...' over a %s (only lists)" % kind)
+            self.push_scope()
+            list_slot = self.alloc_slot(self.new_label("#iter"), node)
+            index_slot = self.alloc_slot(self.new_label("#idx"), node)
+            self.expr(node.iterable)
+            self.asm.mov_mem_rbp_reg(-list_slot, RAX)
+            self.asm.mov_imm32(RAX, 0)
+            self.asm.mov_mem_rbp_reg(-index_slot, RAX)
+            top = self.new_label("for")
+            end = self.new_label("endfor")
+            step = self.new_label("forstep")
+            self.asm.label(top)
+            self.asm.mov_reg_mem_rbp(RDI, -list_slot)
+            self.asm.call("_rt_list_len")
+            self.asm.mov_reg_mem_rbp(RCX, -index_slot)
+            self.asm.cmp_reg(RCX, RAX)
+            self.asm.jcc("ge", end)
+            self.asm.mov_reg_mem_rbp(RDI, -list_slot)
+            self.asm.mov_reg_mem_rbp(RSI, -index_slot)
+            self.asm.call("_rt_list_get")
+            item_slot = self.alloc_slot(node.var, node)
+            self.asm.mov_mem_rbp_reg(-item_slot, RAX)
+            self.types[node.var] = self.element_of(kind)
+            self.loops.append((step, end))
+            self.block(node.body)
+            self.loops.pop()
+            self.asm.label(step)
+            self.asm.mov_reg_mem_rbp(RAX, -index_slot)
+            self.asm.inc_reg(RAX)
+            self.asm.mov_mem_rbp_reg(-index_slot, RAX)
+            self.asm.jmp(top)
+            self.asm.label(end)
+            self.pop_scope()
+            return
         if t is Try:
             self.unsupported(node, "'try' / 'catch'")
         if t is Raise:
@@ -595,15 +714,78 @@ class NativeCompiler:
             return
 
         if t is ListLit:
-            self.unsupported(node, "lists")
+            self.list_literal(node)
+            return
         if t is MapLit:
             self.unsupported(node, "maps")
         if t is Index:
-            self.unsupported(node, "indexing")
+            kind = self.type_of(node.obj)
+            if not self.is_list(kind):
+                self.unsupported(node, "indexing a %s (only lists have items)" % kind)
+            self.expr(node.index)
+            self.asm.push(RAX)
+            self.expr(node.obj)
+            self.asm.mov_reg(RDI, RAX)
+            self.asm.pop(RSI)
+            self.asm.call("_rt_list_get")
+            return
         if t is Member:
             self.unsupported(node, "field access")
 
         self.unsupported(node, type(node).__name__)
+
+    def assign_index(self, node):
+        target = node.target
+        kind = self.type_of(target.obj)
+        if not self.is_list(kind):
+            self.unsupported(node, "assignment into a %s" % kind)
+        self.expr(node.value)
+        self.asm.push(RAX)
+        self.expr(target.index)
+        self.asm.push(RAX)
+        self.expr(target.obj)
+        self.asm.mov_reg(RDI, RAX)
+        self.asm.pop(RSI)
+        self.asm.pop(RDX)
+        self.asm.call("_rt_list_set")
+
+    def do_push(self, node):
+        """push(list, value) — the list may move, so store it back in the name."""
+        if len(node.args) != 2:
+            self.fail("E304", "push() takes a list and one value.", node)
+        target = node.args[0]
+        kind = self.type_of(target)
+        if not self.is_list(kind):
+            self.fail("E304", "push() needs a list, not a %s." % kind, node)
+        self.expr(node.args[1])          # may call: keep it safe on the stack
+        self.asm.push(RAX)
+        self.expr(target)
+        self.asm.mov_reg(RDI, RAX)
+        self.asm.pop(RSI)
+        self.asm.call("_rt_list_push")
+        if isinstance(target, Variable):
+            # an empty list literal is list:int; the first push decides its type
+            value_kind = self.type_of(node.args[1])
+            if self.element_of(kind) == "int" and value_kind == "string":
+                kind = "list:string"
+            self.store_var(target.name, node)
+            if target.name in self.types:
+                self.types[target.name] = kind
+            else:
+                self.global_types[target.name] = kind
+
+    def list_literal(self, node):
+        slot = self.alloc_slot(self.new_label("#list"), node)
+        self.asm.mov_imm32(RDI, len(node.items))
+        self.asm.call("_rt_list_new")
+        self.asm.mov_mem_rbp_reg(-slot, RAX)
+        for item in node.items:
+            self.expr(item)
+            self.asm.mov_reg(RSI, RAX)
+            self.asm.mov_reg_mem_rbp(RDI, -slot)
+            self.asm.call("_rt_list_push")
+            self.asm.mov_mem_rbp_reg(-slot, RAX)
+        self.asm.mov_reg_mem_rbp(RAX, -slot)
 
     def binary(self, node):
         op = node.op
@@ -693,8 +875,12 @@ class NativeCompiler:
 
     BUILTIN_LABELS = {
         "len": "_rt_len",
+        "pop": "_rt_list_pop",
         "str": "_rt_int_to_str",
+        "padho": "_rt_read_int",
+        "read_int": "_rt_read_int",
     }
+    NULLARY = ("padho", "read_int")
 
     def alias_target(self, node):
         """`m.f(x)` where m is an import alias -> the function name f."""
@@ -720,12 +906,26 @@ class NativeCompiler:
         if isinstance(node.callee, Variable) and node.callee.name in self.BUILTIN_LABELS \
                 and node.callee.name not in self.functions:
             name = node.callee.name
+            if name in self.NULLARY:
+                if node.args:
+                    self.fail("E304", "%s() takes no values." % name, node)
+                self.asm.call(self.BUILTIN_LABELS[name])
+                return
+            if name == "push":
+                self.do_push(node)
+                return
             if len(node.args) != 1:
                 self.fail("E304", "%s() takes one value." % name, node)
+            kind = self.type_of(node.args[0])
             self.expr(node.args[0])
-            if name == "str" and self.type_of(node.args[0]) == "string":
+            if name == "str" and kind == "string":
                 return                       # already a string
             self.asm.mov_reg(RDI, RAX)
+            if name == "len" and self.is_list(kind):
+                self.asm.call("_rt_list_len")
+                return
+            if name in ("pop",) and not self.is_list(kind):
+                self.fail("E304", "pop() needs a list, not a %s." % kind, node)
             self.asm.call(self.BUILTIN_LABELS[name])
             return
         if not isinstance(node.callee, Variable):
@@ -747,6 +947,8 @@ class NativeCompiler:
             if index >= len(params):
                 break
             want, got = params[index], self.type_of(arg)
+            if want == "list:any" and got.startswith("list:"):
+                continue
             if want != got:
                 self.fail("E156",
                           "%s() parameter %d expects a %s but this is a %s."
@@ -991,6 +1193,238 @@ class NativeCompiler:
         asm.call("_rt_print_str")
         asm.ret()
 
+        # ---- read one integer from stdin (padho / read_int)
+        # one byte per syscall, so a pipe with several lines still works
+        asm.label("_rt_read_int")
+        asm.push(RBP)
+        asm.mov_reg(RBP, RSP)
+        asm.sub_rsp(96)
+        asm.mov_imm32(R9, 0)                         # result
+        asm.mov_imm32(R10, 0)                        # negative flag
+        asm.mov_imm32(R8, 0)                         # digits seen
+        read_loop = self.new_label("read_loop")
+        read_finish = self.new_label("read_finish")
+        read_skip = self.new_label("read_skip")
+        read_digit_check = self.new_label("read_digit")
+        asm.label(read_loop)
+        asm.mov_imm32(RDI, 0)                        # stdin
+        asm.mov_reg(RSI, RBP)
+        asm.sub_imm8(RSI, 8)
+        asm.mov_imm32(RDX, 1)
+        asm.mov_imm32(RAX, 0)                        # SYS_read
+        asm.syscall()
+        asm.test_reg(RAX)
+        asm.jcc("z", read_finish)                    # end of input
+        asm.load_byte(RCX, RSI)
+        asm.mov_imm32(RDI, 10)                       # '\n'
+        asm.cmp_reg(RCX, RDI)
+        asm.jcc("e", read_finish)
+        asm.mov_imm32(RDI, 45)                       # '-'
+        asm.cmp_reg(RCX, RDI)
+        asm.jcc("ne", read_digit_check)
+        asm.test_reg(R8)
+        asm.jcc("nz", read_loop)                     # a '-' after digits: ignore
+        asm.mov_imm32(R10, 1)
+        asm.jmp(read_loop)
+        asm.label(read_digit_check)
+        asm.mov_imm32(RDI, 48)                       # '0'
+        asm.cmp_reg(RCX, RDI)
+        asm.jcc("l", read_skip)
+        asm.mov_imm32(RDI, 57)                       # '9'
+        asm.cmp_reg(RCX, RDI)
+        asm.jcc("g", read_skip)
+        asm.sub_imm8(RCX, 48)
+        asm.mov_imm32(RDI, 10)
+        asm.imul_reg(R9, RDI)
+        asm.add_reg(R9, RCX)
+        asm.inc_reg(R8)
+        asm.jmp(read_loop)
+        asm.label(read_skip)                         # spaces, CR, anything else
+        asm.jmp(read_loop)
+        asm.label(read_finish)
+        read_positive = self.new_label("read_pos")
+        asm.test_reg(R10)
+        asm.jcc("z", read_positive)
+        asm.neg_reg(R9)
+        asm.label(read_positive)
+        asm.mov_reg(RAX, R9)
+        asm.mov_reg(RSP, RBP)
+        asm.pop(RBP)
+        asm.ret()
+
+        # ---- lists: [length][capacity][slots...]
+        asm.label("_rt_list_new")                    # rdi = capacity -> rax
+        asm.push(RBP)
+        asm.mov_reg(RBP, RSP)
+        asm.sub_rsp(32)
+        asm.mov_mem_rbp_reg(-8, RDI)
+        asm.mov_imm32(R11, 8)
+        asm.imul_reg(RDI, R11)
+        asm.add_imm8(RDI, 16)
+        asm.call("_rt_alloc")
+        asm.mov_mem_rbp_reg(-16, RAX)
+        asm.mov_imm32(RCX, 0)
+        asm.store_indirect(RCX, RAX)                 # length = 0
+        asm.mov_reg(R8, RAX)
+        asm.add_imm8(R8, 8)
+        asm.mov_reg_mem_rbp(RCX, -8)
+        asm.store_indirect(RCX, R8)                  # capacity
+        asm.mov_reg_mem_rbp(RAX, -16)
+        asm.mov_reg(RSP, RBP)
+        asm.pop(RBP)
+        asm.ret()
+
+        asm.label("_rt_list_len")                    # rdi = list -> rax
+        asm.load_indirect(RAX, RDI)
+        asm.ret()
+
+        asm.label("_rt_list_get")                    # rdi = list, rsi = index
+        asm.push(RBP)
+        asm.mov_reg(RBP, RSP)
+        asm.load_indirect(RAX, RDI)
+        asm.test_reg(RSI)
+        bad_index = self.new_label("bad_index")
+        asm.jcc("l", bad_index)
+        asm.cmp_reg(RSI, RAX)
+        asm.jcc("ge", bad_index)
+        get_ok = self.new_label("get_ok")
+        asm.jmp(get_ok)
+        asm.label(bad_index)
+        asm.call("_rt_err_index")
+        asm.label(get_ok)
+        asm.mov_imm32(R11, 8)
+        asm.mov_reg(R8, RSI)
+        asm.imul_reg(R8, R11)
+        asm.add_imm8(R8, 16)
+        asm.add_reg(R8, RDI)
+        asm.load_indirect(RAX, R8)
+        asm.pop(RBP)
+        asm.ret()
+
+        asm.label("_rt_list_set")                    # rdi = list, rsi = index, rdx = value
+        asm.push(RBP)
+        asm.mov_reg(RBP, RSP)
+        asm.load_indirect(RAX, RDI)
+        asm.test_reg(RSI)
+        bad_set = self.new_label("bad_set")
+        asm.jcc("l", bad_set)
+        asm.cmp_reg(RSI, RAX)
+        asm.jcc("ge", bad_set)
+        set_ok = self.new_label("set_ok")
+        asm.jmp(set_ok)
+        asm.label(bad_set)
+        asm.call("_rt_err_index")
+        asm.label(set_ok)
+        asm.mov_imm32(R11, 8)
+        asm.mov_reg(R8, RSI)
+        asm.imul_reg(R8, R11)
+        asm.add_imm8(R8, 16)
+        asm.add_reg(R8, RDI)
+        asm.store_indirect(RDX, R8)
+        asm.pop(RBP)
+        asm.ret()
+
+        asm.label("_rt_list_push")                   # rdi = list, rsi = value -> rax = list
+        asm.push(RBP)
+        asm.mov_reg(RBP, RSP)
+        asm.sub_rsp(64)
+        asm.mov_mem_rbp_reg(-8, RDI)
+        asm.mov_mem_rbp_reg(-16, RSI)
+        asm.load_indirect(RAX, RDI)
+        asm.mov_reg(R8, RDI)
+        asm.add_imm8(R8, 8)
+        asm.load_indirect(RCX, R8)                   # capacity
+        asm.cmp_reg(RAX, RCX)
+        push_store = self.new_label("push_store")
+        asm.jcc("l", push_store)
+        # grow: new capacity = capacity*2, at least 4
+        asm.mov_imm32(R10, 4)
+        asm.cmp_reg(RCX, R10)
+        push_double = self.new_label("push_double")
+        asm.jcc("ge", push_double)
+        asm.mov_imm32(R10, 4)
+        push_cap = self.new_label("push_cap")
+        asm.jmp(push_cap)
+        asm.label(push_double)
+        asm.mov_reg(R10, RCX)
+        asm.mov_imm32(R11, 2)
+        asm.imul_reg(R10, R11)
+        asm.label(push_cap)
+        asm.mov_mem_rbp_reg(-32, R10)
+        asm.mov_imm32(R11, 8)
+        asm.mov_reg(RDI, R10)
+        asm.imul_reg(RDI, R11)
+        asm.add_imm8(RDI, 16)
+        asm.call("_rt_alloc")
+        asm.mov_mem_rbp_reg(-24, RAX)
+        asm.mov_reg_mem_rbp(RDI, -24)
+        asm.mov_reg_mem_rbp(RSI, -8)
+        asm.load_indirect(RDX, RSI)
+        asm.mov_imm32(R11, 8)
+        asm.imul_reg(RDX, R11)
+        asm.add_imm8(RDX, 16)
+        asm.call("_rt_memcpy")
+        asm.mov_reg_mem_rbp(RDI, -24)
+        asm.mov_reg_mem_rbp(RCX, -8)
+        asm.load_indirect(RAX, RCX)
+        asm.store_indirect(RAX, RDI)
+        asm.mov_reg(R8, RDI)
+        asm.add_imm8(R8, 8)
+        asm.mov_reg_mem_rbp(R10, -32)
+        asm.store_indirect(R10, R8)
+        asm.mov_reg_mem_rbp(RDI, -24)
+        asm.mov_mem_rbp_reg(-8, RDI)
+        asm.label(push_store)
+        asm.mov_reg_mem_rbp(RDI, -8)
+        asm.load_indirect(RAX, RDI)
+        asm.mov_reg(R8, RAX)
+        asm.mov_imm32(R11, 8)
+        asm.imul_reg(R8, R11)
+        asm.add_imm8(R8, 16)
+        asm.add_reg(R8, RDI)
+        asm.mov_reg_mem_rbp(RSI, -16)
+        asm.store_indirect(RSI, R8)
+        asm.load_indirect(RAX, RDI)
+        asm.inc_reg(RAX)
+        asm.store_indirect(RAX, RDI)
+        asm.mov_reg(RAX, RDI)
+        asm.mov_reg(RSP, RBP)
+        asm.pop(RBP)
+        asm.ret()
+
+        asm.label("_rt_list_pop")                    # rdi = list -> rax
+        asm.push(RBP)
+        asm.mov_reg(RBP, RSP)
+        asm.load_indirect(RAX, RDI)
+        asm.test_reg(RAX)
+        pop_bad = self.new_label("pop_bad")
+        asm.jcc("z", pop_bad)
+        asm.dec_reg(RAX)
+        asm.store_indirect(RAX, RDI)
+        asm.mov_reg(R8, RAX)
+        asm.mov_imm32(R11, 8)
+        asm.imul_reg(R8, R11)
+        asm.add_imm8(R8, 16)
+        asm.add_reg(R8, RDI)
+        asm.load_indirect(RAX, R8)
+        pop_ok = self.new_label("pop_ok")
+        asm.jmp(pop_ok)
+        asm.label(pop_bad)
+        asm.call("_rt_err_index")
+        asm.label(pop_ok)
+        asm.pop(RBP)
+        asm.ret()
+
+        # ---- index out of range
+        asm.label("_rt_err_index")
+        asm.push(RBP)
+        asm.mov_reg(RBP, RSP)
+        self.err_text("errorlang: RUNTIME ERROR E306\n")
+        self.err_text("  index out of range\n")
+        asm.mov_imm32(RDI, 1)
+        asm.mov_imm32(RAX, SYS_EXIT)
+        asm.syscall()
+
         # ---- out of memory
         asm.label("_rt_err_oom")
         asm.push(RBP)
@@ -1065,7 +1499,8 @@ class NativeCompiler:
         self.asm.syscall()
 
 
-BUILTIN_TYPES = {"len": "int", "str": "string"}
+BUILTIN_TYPES = {"len": "int", "str": "string",
+                 "padho": "int", "read_int": "int"}
 
 
 def compile_to_elf(statements, filename="<input>", output="a.out",
