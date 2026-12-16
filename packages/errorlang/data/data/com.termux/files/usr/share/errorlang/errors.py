@@ -48,6 +48,16 @@ CODE_INFO = {
     "E404": ("DATA ERROR", "Invalid JSON"),
     "E405": ("SANDBOX ERROR", "Blocked by the sandbox"),
     "E406": ("SANDBOX ERROR", "Shell is switched off"),
+    # E5xx native compiler
+    "E501": ("NATIVE ERROR", "Not supported by the native compiler"),
+    "E502": ("NATIVE ERROR", "Too many parameters"),
+    "E503": ("NATIVE ERROR", "Too many locals"),
+    "E504": ("NATIVE ERROR", "Out of memory"),
+    "E156": ("TYPE ERROR", "Type mismatch"),
+    # E1xx modules
+    "E170": ("MODULE ERROR", "Cyclic import"),
+    "E171": ("MODULE ERROR", "Duplicate function or export"),
+    "E172": ("MODULE ERROR", "Module not found"),
     "E999": ("INTERNAL ERROR", "Interpreter bug"),
 }
 

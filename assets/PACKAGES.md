@@ -233,7 +233,7 @@ The complete catalog of packages in Termux Reaper, an independent third-party Te
 
 | Tool | Version | Description |
 |------|---------|-------------|
-| errorlang | 1.0.0 | Errorlang compiles to bytecode and runs it on its own VM, with a second Python-codegen engine for speed. It ships a standard library for files, time,  |
+| errorlang | 2.2.0 | Errorlang compiles to bytecode and runs it on its own VM, with a second Python-codegen engine for speed, and it can build a standalone native executab |
 | flutter | 3.51.0-0.2.pre | Cross-platform app development with: - Hot reload development - Native ARM64/x86_64 performance - Material/Cupertino widgets - Android/iOS/Linux su... |
 | glibc-nodejs | 26.13.1-1 | Isolated Node.js runtime built for glibc, installed without replacing the Termux system Node.js. Node.js 26.12.1 for ARM64 or x86_64 is downloaded... |
 | pip-basic-depends | 1.0 | Provides all necessary build tools and libraries required for compiling Python packages with pip. This includes: - Compilation tools (build-essenti... |

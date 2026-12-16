@@ -42,6 +42,14 @@ class TT(Enum):
     CATCH = auto()
     RAISE = auto()
 
+    SHAMIL = auto()      # import
+    EXPORT = auto()      # export
+
+    # natural-language statement sugar:  x ma 1 add karo
+    MA = auto()
+    ADD = auto()
+    KARO = auto()
+
     LPAREN = auto()
     RPAREN = auto()
     LBRACE = auto()
@@ -74,6 +82,32 @@ class TT(Enum):
 
 
 KEYWORDS = {
+    # --- Roman-Urdu surface syntax (the primary spelling in v2.0) ---------
+    "maan_lo": TT.LET,          # let / var
+    "kaam": TT.FN,              # def / fn
+    "likho": TT.SHOW,           # print / show
+    "wapis_do": TT.GIVE,        # return / give
+    "agar": TT.IF,              # if
+    "warna": TT.ELSE,           # else
+    "warna_agar": TT.ELIF,      # elif
+    "jab_tak": TT.WHILE,        # while
+    "har": TT.FOR,              # for
+    "mein": TT.IN,              # in
+    "ginti": TT.LOOP,           # loop
+    "se": TT.FROM,              # from
+    "tak": TT.TO,               # to
+    "ruk_jao": TT.STOP,         # break / stop
+    "jaari_rakho": TT.SKIP,     # continue / skip
+    "koshish": TT.TRY,          # try
+    "pakdo": TT.CATCH,          # catch / except
+    "uthao": TT.RAISE,          # raise
+    "haan": TT.YES,             # true / yes
+    "nahi": TT.NO,              # false / no
+    "kuch_nahi": TT.NOTHING,    # none / nothing
+    "aur": TT.AND,              # and
+    "ya": TT.OR,                # or
+    "shamil": TT.SHAMIL, "import": TT.SHAMIL,
+    "export": TT.EXPORT,
     # declarations
     "let": TT.LET, "var": TT.LET,
     "fn": TT.FN, "def": TT.FN,

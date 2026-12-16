@@ -14,6 +14,7 @@
 """
 
 import os
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +28,7 @@ from parser import Parser                             # noqa: E402
 from stdlib import os_mod                             # noqa: E402
 from vm import VM                                     # noqa: E402
 
-VERSION = "Errorlang v1.0.0"
+VERSION = "Errorlang v2.2.0"
 
 HELP = """\
 Errorlang — bytecode, a real standard library, and one readable error box.
@@ -45,6 +46,14 @@ usage:
   errorlang --fast <file.el>         use the Python-codegen engine (fastest)
   errorlang --vm <file.el>           use the bytecode VM (default)
   errorlang --python <file.el>       show the Python the fast engine makes
+  errorlang build <file.el> [-o NAME]   compile to a native executable
+  errorlang run <file.el> [args...]     compile, run the binary, delete it
+  errorlang --emit-asm <file.el>        show the native code layout
+  errorlang lib new NAME               scaffold a library folder
+  errorlang lib install PATH           install a folder or a .elib archive
+  errorlang lib list                   show installed libraries
+  errorlang lib remove NAME            uninstall one
+  errorlang lib pack PATH              package a library to .elib
   errorlang --version | --help
 
 Both keyword sets work:
@@ -218,12 +227,143 @@ def _brace_depth(text):
     return depth
 
 
+def native_check(path):
+    """Compile without writing an executable: syntax, imports and backend limits."""
+    import tempfile
+
+    import native
+
+    source = read_source(path)
+    if source is None:
+        return 2
+    try:
+        tokens = Lexer(source, os.path.basename(path)).tokenize()
+        tree = Parser(tokens, os.path.basename(path)).parse_program()
+        compiler = native.NativeCompiler(os.path.basename(path),
+                                         os.path.dirname(os.path.abspath(path)))
+        handle, temp = tempfile.mkstemp(prefix="el-check-")
+        os.close(handle)
+        try:
+            code, data, _ = compiler.compile_program(tree)
+        finally:
+            try:
+                os.unlink(temp)
+            except OSError:
+                pass
+    except ErrorReport as report:
+        sys.stderr.write(report.render(source.splitlines()) + "\n")
+        return 1
+    print("ok: %s  (%d bytes of code, %d bytes of data)"
+          % (path, len(code), len(data)))
+    for name, resolved in compiler.resolved:
+        print("  import %-14s -> %s" % (name, resolved))
+    return 0
+
+
+def native_command(command, args):
+    """build / run / --emit-asm: the native x86-64 backend."""
+    import native
+
+    if not args:
+        sys.stderr.write("errorlang: %s needs a .el file\n" % command)
+        return 2
+
+    path = args[0]
+    inline = None
+    if path == "-e":
+        if len(args) < 2:
+            sys.stderr.write("errorlang: -e needs code in quotes\n")
+            return 2
+        inline = args[1]
+        args = args[1:]
+        path = "<command line>"
+    output = None
+    rest = []
+    index = 1
+    while index < len(args):
+        item = args[index]
+        if item in ("-o", "--output"):
+            if index + 1 >= len(args):
+                sys.stderr.write("errorlang: -o needs a name\n")
+                return 2
+            output = args[index + 1]
+            index += 2
+            continue
+        rest.append(item)
+        index += 1
+
+    if inline is None and not os.path.exists(path):
+        sys.stderr.write("errorlang: there is no file at '%s'\n" % path)
+        return 2
+
+    source = inline if inline is not None else read_source(path)
+    if source is None:
+        return 2
+
+    try:
+        label = "<command line>" if inline is not None else os.path.basename(path)
+        tokens = Lexer(source, label).tokenize()
+        tree = Parser(tokens, label).parse_program()
+        if command == "--emit-asm":
+            compiler = native.NativeCompiler(os.path.basename(path))
+            code, data, addresses = compiler.compile_program(tree)
+            print("target: x86-64  (Errorlang's own encoder, no assembler)")
+            print("code  : %d bytes, data: %d bytes" % (len(code), len(data)))
+            print("")
+            print("symbols:")
+            for name, address in sorted(addresses.items(),
+                                        key=lambda pair: pair[1]):
+                print("  0x%06x  %s" % (address, name))
+            print("")
+            print("machine code:")
+            for start in range(0, len(code), 16):
+                chunk = code[start:start + 16]
+                print("  %06x  %s" % (start, " ".join("%02x" % b for b in chunk)))
+            return 0
+
+        target = output
+        if target is None:
+            target = os.path.splitext(path)[0]
+        if inline is not None:
+            target = None
+        if command == "run":
+            import tempfile
+            handle, target = tempfile.mkstemp(prefix="errorlang-", suffix=".bin")
+            os.close(handle)
+            os.unlink(target)
+
+        folder = os.getcwd() if inline is not None \
+            else os.path.dirname(os.path.abspath(path))
+        built, size, _addresses = native.compile_to_elf(
+            tree, label, target, folder, source.splitlines())
+
+    except ErrorReport as report:
+        sys.stderr.write(report.render(source.splitlines()) + "\n")
+        return 1
+
+    if command == "build":
+        print("built %s (%d bytes, native x86-64, no runtime)" % (built, size))
+        return 0
+
+    if command == "run":
+        try:
+            result = subprocess.run([built] + rest)
+            return result.returncode
+        finally:
+            try:
+                os.unlink(built)
+            except OSError:
+                pass
+
+    return 0
+
+
 def main(argv):
     args = argv[1:]
     sandbox_root = None
     sandbox_on = True
     allow_shell = False
-    engine = "vm"
+    engine = "native"
     target = None
 
     index = 0
@@ -282,22 +422,29 @@ def main(argv):
             rest = args[index + 2:]
             if item == "--check":
                 sandbox.configure(sandbox_root, sandbox_on)
-                return check_file(value)
+                return native_check(value)
             if item in ("--bytecode", "--ast"):
                 sandbox.configure(sandbox_root, sandbox_on)
                 return dump(value, "bytecode" if item == "--bytecode" else "ast")
             sandbox.configure(sandbox_root, sandbox_on)
             os_mod.allow_shell(allow_shell)
-            try:
-                run_source(value, "<command line>", rest, engine=engine)
-            except ErrorReport as report:
-                sys.stderr.write(report.render(value.splitlines()) + "\n")
-                return 1
-            return 0
+            if engine != "native":
+                try:
+                    run_source(value, "<command line>", rest, engine=engine)
+                except ErrorReport as report:
+                    sys.stderr.write(report.render(value.splitlines()) + "\n")
+                    return 1
+                return 0
+            return native_command("run", ["-e", value])
         if item == "repl":
             sandbox.configure(sandbox_root, sandbox_on)
             os_mod.allow_shell(allow_shell)
             return repl()
+        if item == "lib":
+            import libtool
+            return libtool.run(args[index + 1:])
+        if item in ("build", "run", "--emit-asm"):
+            return native_command(item, args[index + 1:])
         target = item
         break
 
@@ -312,6 +459,8 @@ def main(argv):
         root = sandbox_root or os.path.dirname(os.path.abspath(target))
     sandbox.configure(root, sandbox_on)
     os_mod.allow_shell(allow_shell)
+    if engine == "native":
+        return native_command("run", [target] + args[index + 1:])
     return run_file(target, args[index + 1:], engine=engine)
 
 

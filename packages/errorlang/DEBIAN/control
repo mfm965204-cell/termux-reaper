@@ -1,7 +1,7 @@
 Package: errorlang
-Version: 1.0.0
+Version: 2.2.0
 Architecture: all
-Installed-Size: 320
+Installed-Size: 560
 Maintainer: Error
 Depends: python, ca-certificates
 Section: devel
@@ -9,7 +9,9 @@ Priority: optional
 Homepage: https://github.com/mfm965204-cell/termux-reaper
 Description: A small programming language with a big error box
  Errorlang compiles to bytecode and runs it on its own VM, with a second
- Python-codegen engine for speed. It ships a standard library for files,
- time, JSON, HTTP, OS calls and maths, a file sandbox, a REPL, --check,
- --bytecode and --ast modes, runnable examples and a benchmark folder.
- Both keyword sets work: fn/give/show or def/return/print.
+ Python-codegen engine for speed. It can also build a standalone native
+ executable that needs no Python at run time, and it has a library system
+ (errorlang lib new/install/list/remove). The standard library covers files,
+ time, JSON, HTTP, OS calls and maths, with a file sandbox, a REPL, --check,
+ --bytecode and --ast modes, runnable examples in English and Urdu, a
+ benchmark folder and both keyword sets: fn/give/show or def/return/print.

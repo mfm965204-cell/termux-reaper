@@ -96,6 +96,18 @@ class Fn:
     body: Any
     line: int
     col: int
+    exported: bool = False
+    param_types: Any = None
+    return_type: Any = None
+
+
+@dataclass
+class Import:
+    path: str
+    line: int
+    col: int
+    names: Any = None       # shamil { a, b } from "mod"
+    alias: Any = None       # shamil "mod" as m
 
 
 @dataclass

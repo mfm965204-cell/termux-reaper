@@ -32,11 +32,18 @@ encoded by which rule calls which, so there is no precedence table to get wrong.
 
 from ast_nodes import (
     Assign, Binary, Block, Call, ExprStmt, Fn, FnExpr, ForEach, Give, If, Index, Let,
-    ListLit, Literal, Loop, MapLit, Member, Raise, Show, Skip, Stop, Try,
+    Import, ListLit, Literal, Loop, MapLit, Member, Raise, Show, Skip, Stop, Try,
     Unary, Variable, While,
 )
 from errors import ErrorReport
 from tokens import TT
+
+COMPARISON_WORDS = {
+    "bada": ">", "bada_ya_barabar": ">=", "chhota": "<",
+    "chhota_ya_barabar": "<=", "barabar": "==", "nahi_barabar": "!=",
+}
+
+PHRASE_WORDS = {"ma", "se", "ko"}
 
 ASSIGN_OPS = {
     TT.PLUS_EQ: "+",
@@ -96,6 +103,44 @@ class Parser:
             return self.parse_let()
         if t is TT.FN:
             return self.parse_fn()
+        if t is TT.EXPORT:
+            tok = self.advance()
+            if not self.check(TT.FN):
+                self.fail("E104", "'export' must come before a function declaration.",
+                          tok, "write: export kaam name(...) { ... }")
+            node = self.parse_fn()
+            node.exported = True
+            return node
+        if t is TT.SHAMIL:
+            tok = self.advance()
+            names = None
+            if self.check(TT.LBRACE):
+                self.advance()
+                names = []
+                while True:
+                    name = self.consume(TT.IDENT, "E106", "Expected a name to import")
+                    names.append(name.lexeme)
+                    if not self.match(TT.COMMA):
+                        break
+                self.consume(TT.RBRACE, "E107", "Expected '}' after the name list")
+                word = self.peek()
+                if word.lexeme != "from":
+                    self.fail("E104", "Expected 'from' after the name list", word,
+                              'write: shamil { a, b } from "mod"')
+                self.advance()
+            path = self.consume(TT.STRING, "E104",
+                                "'shamil' needs a module name in quotes",
+                                'write: shamil "mathx"')
+            alias = None
+            word = self.peek()
+            if word.lexeme == "as":
+                self.advance()
+                alias = self.consume(TT.IDENT, "E106",
+                                     "Expected a name after 'as'").lexeme
+            node = Import(path.literal, tok.line, tok.col)
+            node.names = names
+            node.alias = alias
+            return node
         if t is TT.GIVE:
             return self.parse_give()
         if t is TT.SHOW:
@@ -148,6 +193,7 @@ class Parser:
         self.consume(TT.LPAREN, "E104",
                      "Expected '(' after the function name %s" % name.lexeme)
         params = []
+        param_types = []
         if not self.check(TT.RPAREN):
             while True:
                 p = self.consume(TT.IDENT, "E106", "Parameter names must be plain names")
@@ -155,15 +201,27 @@ class Parser:
                     self.fail("E104", "The parameter '%s' is listed twice." % p.lexeme,
                               p, "give each parameter its own name")
                 params.append(p.lexeme)
+                hint = "koi_bhi"
+                if self.match(TT.COLON):        # optional type hint
+                    hint = self.consume(TT.IDENT, "E106",
+                                        "Expected a type name after ':'").lexeme
+                param_types.append(hint)
                 if not self.match(TT.COMMA):
                     break
         self.consume(TT.RPAREN, "E105", "Expected ')' after the parameter list")
+        return_type = None
+        if self.match(TT.COLON):                # optional return type hint
+            return_type = self.consume(TT.IDENT, "E106",
+                                       "Expected a type name after ':'").lexeme
         self.fn_depth += 1
         try:
             body = self.parse_block()
         finally:
             self.fn_depth -= 1
-        return Fn(name.lexeme, params, body, tok.line, tok.col)
+        node = Fn(name.lexeme, params, body, tok.line, tok.col)
+        node.param_types = param_types
+        node.return_type = return_type
+        return node
 
     def parse_give(self):
         tok = self.advance()
@@ -275,6 +333,34 @@ class Parser:
 
     def parse_expr_stmt(self):
         expr = self.parse_expr()
+
+        # natural-language statements, recognised by spelling so that words
+        # like `add`, `ma`, `se` and `ko` stay usable as identifiers
+        if (self.peek().type is TT.IDENT and self.peek().lexeme in PHRASE_WORDS) \
+                or self.peek().type is TT.FROM:      # 'se' is also a loop keyword
+            sugar = self.parse_phrase(expr)
+            if sugar is not None:
+                return sugar
+
+        if self.peek().type is TT.IDENT and self.peek().lexeme == "ma":
+            sugar = self.advance()
+            if not isinstance(expr, (Variable, Index, Member)):
+                self.fail("E108", "'... ma ... add karo' needs a name on the left.",
+                          sugar, "for example: total ma 1 add karo")
+            amount = self.parse_expr()
+            word = self.peek()
+            if not (word.type is TT.IDENT and word.lexeme == "add"):
+                self.fail("E104",
+                          "Expected 'add' in the phrase '<name> ma <value> add karo'",
+                          word)
+            self.advance()
+            word = self.peek()
+            if not (word.type is TT.IDENT and word.lexeme == "karo"):
+                self.fail("E104", "Expected 'karo' to finish the phrase", word)
+            self.advance()
+            return Assign(expr, Binary(expr, "+", amount, sugar.line, sugar.col),
+                          sugar.line, sugar.col)
+
         t = self.peek()
         if t.type is TT.EQ or t.type in ASSIGN_OPS:
             self.advance()
@@ -289,6 +375,72 @@ class Parser:
         return ExprStmt(expr, expr.line, expr.col)
 
     # -- expressions -------------------------------------------------------
+    def parse_phrase(self, target):
+        """x ma 1 add karo | x se 5 nikaalo | x ko 2 se zarb do | ..."""
+        word = self.peek()
+        if not isinstance(target, (Variable, Index, Member)):
+            self.fail("E108",
+                      "The phrase starting with '%s' needs a name on the left."
+                      % word.lexeme, word,
+                      "for example: total ma 1 add karo")
+        self.advance()
+
+        def binary(op, amount):
+            return Assign(target, Binary(target, op, amount, word.line, word.col),
+                          word.line, word.col)
+
+        def expect(text):
+            tok = self.peek()
+            if tok.lexeme != text:          # 'se' lexes as a keyword, so match text
+                self.fail("E104", "Expected '%s' to finish the phrase" % text, tok)
+
+        if word.lexeme == "ma":
+            amount = self.parse_expr()
+            tok = self.peek()
+            if tok.type is TT.IDENT and tok.lexeme == "add":
+                self.advance()
+                expect("karo")
+                self.advance()
+                return binary("+", amount)
+            if tok.type is TT.IDENT and tok.lexeme == "daalo":
+                self.advance()
+                return ExprStmt(Call(Variable("push", word.line, word.col),
+                                     [target, amount], word.line, word.col),
+                                word.line, word.col)
+            self.fail("E104",
+                      "Expected 'add karo' or 'daalo' after '<name> ma <value>'", tok)
+
+        if word.lexeme == "se":
+            tok = self.peek()
+            if tok.type is TT.IDENT and tok.lexeme == "aakhri":
+                self.advance()
+                expect("nikaalo")
+                self.advance()
+                return ExprStmt(Call(Variable("pop", word.line, word.col),
+                                     [target], word.line, word.col),
+                                word.line, word.col)
+            amount = self.parse_expr()
+            expect("nikaalo")
+            self.advance()
+            return binary("-", amount)
+
+        # ko <value> se zarb do | ko <value> se taqseem karo
+        amount = self.parse_expr()
+        expect("se")
+        self.advance()
+        tok = self.peek()
+        if tok.type is TT.IDENT and tok.lexeme == "zarb":
+            self.advance()
+            expect("do")
+            self.advance()
+            return binary("*", amount)
+        if tok.type is TT.IDENT and tok.lexeme == "taqseem":
+            self.advance()
+            expect("karo")
+            self.advance()
+            return binary("/", amount)
+        self.fail("E104", "Expected 'zarb do' or 'taqseem karo'", tok)
+
     def parse_expr(self):
         return self.parse_or()
 
@@ -316,11 +468,21 @@ class Parser:
 
     def parse_comparison(self):
         left = self.parse_term()
-        while self.check(TT.LT, TT.GT, TT.LE, TT.GE):
-            tok = self.advance()
-            op = {TT.LT: "<", TT.GT: ">", TT.LE: "<=", TT.GE: ">="}[tok.type]
-            left = Binary(left, op, self.parse_term(), tok.line, tok.col)
-        return left
+        while True:
+            if self.check(TT.LT, TT.GT, TT.LE, TT.GE):
+                tok = self.advance()
+                op = {TT.LT: "<", TT.GT: ">", TT.LE: "<=", TT.GE: ">="}[tok.type]
+                left = Binary(left, op, self.parse_term(), tok.line, tok.col)
+                continue
+            word = self.peek()
+            if word.type is TT.IDENT and word.lexeme in COMPARISON_WORDS:
+                self.advance()
+                if self.check(TT.IDENT) and self.peek().lexeme == "hai":
+                    self.advance()
+                op = COMPARISON_WORDS[word.lexeme]
+                left = Binary(left, op, self.parse_term(), word.line, word.col)
+                continue
+            return left
 
     def parse_term(self):
         left = self.parse_factor()

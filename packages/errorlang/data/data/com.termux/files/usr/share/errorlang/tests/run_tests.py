@@ -21,7 +21,8 @@ FAIL = 0
 FAILURES = []
 
 
-ENGINE = ["--fast"] if "--fast" in sys.argv else []
+# the interpreter is the bootstrap debug path now; be explicit about the engine
+ENGINE = ["--fast"] if "--fast" in sys.argv else ["--vm"]
 
 
 def run(args, stdin="", cwd=None):
@@ -261,7 +262,7 @@ def cli():
             FAILURES.append((name, detail))
 
     version = run(["--version"])
-    record("--version", version.returncode == 0 and "Errorlang v1" in version.stdout,
+    record("--version", version.returncode == 0 and "Errorlang v" in version.stdout,
            version.stdout + version.stderr)
 
     with tempfile.TemporaryDirectory() as tmp:
