@@ -29,6 +29,7 @@ data/data/com.termux/files/usr/share/errorlang/errors.py                        
 data/data/com.termux/files/usr/share/errorlang/examples/banking.el               errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/billing.el               errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/calculator.el            errorlang
+data/data/com.termux/files/usr/share/errorlang/examples/errorlang-bills/bill-20261216-151138.txt errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/files_time.el            errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/hello.el                 errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/http.el                  errorlang
@@ -53,6 +54,7 @@ data/data/com.termux/files/usr/share/errorlang/runtime.py                       
 data/data/com.termux/files/usr/share/errorlang/sandbox.py                        errorlang
 data/data/com.termux/files/usr/share/errorlang/stdlib/__init__.py                errorlang
 data/data/com.termux/files/usr/share/errorlang/stdlib/core.py                    errorlang
+data/data/com.termux/files/usr/share/errorlang/stdlib/extra.py                   errorlang
 data/data/com.termux/files/usr/share/errorlang/stdlib/file_mod.py                errorlang
 data/data/com.termux/files/usr/share/errorlang/stdlib/http_mod.py                errorlang
 data/data/com.termux/files/usr/share/errorlang/stdlib/json_mod.py                errorlang

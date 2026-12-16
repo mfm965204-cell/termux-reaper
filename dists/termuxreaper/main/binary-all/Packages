@@ -673,9 +673,9 @@ SHA256: 6f96e4e041263b9f8787c88698c21db5226ca51eb51c5d48d1b277b364a39000
 SHA512: 8ffad1fffedb151c52f5fce1f1811bcae7ab1248b17691baccdf1dcc169a80cdcf6b82a256210782f65fb9798270d2405136aab34c459964b4c068c901892630
 
 Package: errorlang
-Version: 2.3.1
+Version: 3.0.0
 Architecture: all
-Installed-Size: 580
+Installed-Size: 620
 Maintainer: Error
 Depends: python, ca-certificates
 Section: devel
@@ -689,12 +689,12 @@ Description: A small programming language with a big error box
  time, JSON, HTTP, OS calls and maths, with a file sandbox, a REPL, --check,
  --bytecode and --ast modes, runnable examples in English and Urdu, a
  benchmark folder and both keyword sets: fn/give/show or def/return/print.
-Filename: dists/termuxreaper/main/binary-all/errorlang_2.3.1_all.deb
-Size: 98224
-MD5Sum: d6957df8b3d80da4bdea7ea0846608a5
-SHA1: 417a75685dfc232de7511f170cdadaffaae8766b
-SHA256: 16c51ee7160d5272dbf9e24f10f13fdc19bf066cfd595358c561593bebd48c21
-SHA512: 9e3803245b131139e6fc43c92d2f8c82e63bb2d40df0228c4b4946e866a03990c99b917e485b5a48ea5e7349353bac61eb66a33298311c243669ccf8f8ed55b1
+Filename: dists/termuxreaper/main/binary-all/errorlang_3.0.0_all.deb
+Size: 109056
+MD5Sum: b9bc079a51fe1df1b75858c0ef0a6505
+SHA1: 2ed1621ee519c5f673a82cb464a19703d9e14984
+SHA256: 2df82c5f8fcfc1d712f151ede9264af51805fc913291258826b92803e3b509e6
+SHA512: 32c55df7863897720f9b1d5b9db5591c47ca08edc3393858b5000f6f2d71719e044058753c9dbf0cd077a9be1c9aeea6a89048e3033b641bf5a516f9e0b441b2
 
 Package: evilginx
 Version: 3.3.0
