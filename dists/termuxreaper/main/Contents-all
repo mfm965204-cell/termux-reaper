@@ -13,7 +13,9 @@ data/data/com.termux/files/usr/share/error-dex2c/AGENT_PROMPT.md                
 data/data/com.termux/files/usr/share/error-dex2c/COMMANDS.md                     error-dex2c
 data/data/com.termux/files/usr/share/error-dex2c/error-dex2c.jar                 error-dex2c
 data/data/com.termux/files/usr/bin/errorlang                                     errorlang
+data/data/com.termux/files/usr/share/errorlang/ERRORLANG.md                      errorlang
 data/data/com.termux/files/usr/share/errorlang/README.md                         errorlang
+data/data/com.termux/files/usr/share/errorlang/asm.py                            errorlang
 data/data/com.termux/files/usr/share/errorlang/ast_nodes.py                      errorlang
 data/data/com.termux/files/usr/share/errorlang/bench/bench.py                    errorlang
 data/data/com.termux/files/usr/share/errorlang/bench/fib.el                      errorlang
@@ -22,6 +24,7 @@ data/data/com.termux/files/usr/share/errorlang/bench/strings.el                 
 data/data/com.termux/files/usr/share/errorlang/bytecode.py                       errorlang
 data/data/com.termux/files/usr/share/errorlang/codegen.py                        errorlang
 data/data/com.termux/files/usr/share/errorlang/compiler.py                       errorlang
+data/data/com.termux/files/usr/share/errorlang/elf.py                            errorlang
 data/data/com.termux/files/usr/share/errorlang/errors.py                         errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/banking.el               errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/billing.el               errorlang
@@ -31,10 +34,19 @@ data/data/com.termux/files/usr/share/errorlang/examples/hello.el                
 data/data/com.termux/files/usr/share/errorlang/examples/http.el                  errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/python_style.el          errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/try_catch.el             errorlang
+data/data/com.termux/files/usr/share/errorlang/examples/urdu/fib.el              errorlang
+data/data/com.termux/files/usr/share/errorlang/examples/urdu/hello.el            errorlang
+data/data/com.termux/files/usr/share/errorlang/examples/urdu/invoice.el          errorlang
+data/data/com.termux/files/usr/share/errorlang/examples/urdu/libs.el             errorlang
 data/data/com.termux/files/usr/share/errorlang/fast.py                           errorlang
 data/data/com.termux/files/usr/share/errorlang/interpreter.py                    errorlang
 data/data/com.termux/files/usr/share/errorlang/lexer.py                          errorlang
+data/data/com.termux/files/usr/share/errorlang/lib/mathx.el                      errorlang
+data/data/com.termux/files/usr/share/errorlang/lib/money.el                      errorlang
+data/data/com.termux/files/usr/share/errorlang/lib/rand.el                       errorlang
+data/data/com.termux/files/usr/share/errorlang/libtool.py                        errorlang
 data/data/com.termux/files/usr/share/errorlang/main.py                           errorlang
+data/data/com.termux/files/usr/share/errorlang/native.py                         errorlang
 data/data/com.termux/files/usr/share/errorlang/parser.py                         errorlang
 data/data/com.termux/files/usr/share/errorlang/runtime.py                        errorlang
 data/data/com.termux/files/usr/share/errorlang/sandbox.py                        errorlang
@@ -46,6 +58,7 @@ data/data/com.termux/files/usr/share/errorlang/stdlib/json_mod.py               
 data/data/com.termux/files/usr/share/errorlang/stdlib/math_mod.py                errorlang
 data/data/com.termux/files/usr/share/errorlang/stdlib/os_mod.py                  errorlang
 data/data/com.termux/files/usr/share/errorlang/stdlib/time_mod.py                errorlang
+data/data/com.termux/files/usr/share/errorlang/tests/run_native_tests.py         errorlang
 data/data/com.termux/files/usr/share/errorlang/tests/run_tests.py                errorlang
 data/data/com.termux/files/usr/share/errorlang/tokens.py                         errorlang
 data/data/com.termux/files/usr/share/errorlang/values.py                         errorlang
