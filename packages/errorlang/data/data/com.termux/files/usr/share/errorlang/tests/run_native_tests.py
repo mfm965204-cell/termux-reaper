@@ -264,6 +264,39 @@ def error_box():
 
 error_box()
 
+# ------------------------------------------------------- architecture guard
+def arch_guard():
+    global PASS, FAIL
+    import os as _os
+    with tempfile.TemporaryDirectory() as folder:
+        program = _os.path.join(folder, "p.el")
+        with open(program, "w") as handle:
+            handle.write('likho "on any cpu"\n')
+        env = dict(_os.environ, _ERRORLANG_FORCE_ARCH="aarch64")
+
+        # a build on a non-x86 machine must refuse, with an explanation
+        built = subprocess.run([sys.executable, MAIN, "build", program,
+                                "-o", _os.path.join(folder, "p")],
+                               capture_output=True, text=True, env=env)
+        if built.returncode == 1 and "x86-64" in built.stderr and "aarch64" in built.stderr:
+            PASS += 1
+        else:
+            FAIL += 1
+            FAILURES.append(("arch guard: build refuses", built.stderr[:300]))
+
+        # and running the file must still work, on the interpreter
+        ran = subprocess.run([sys.executable, MAIN, program],
+                             capture_output=True, text=True, env=env)
+        if ran.returncode == 0 and ran.stdout.strip() == "on any cpu":
+            PASS += 1
+        else:
+            FAIL += 1
+            FAILURES.append(("arch guard: runs on the interpreter",
+                             ran.stdout + ran.stderr))
+
+
+arch_guard()
+
 # --------------------------------------------------------------- binary
 def binary_checks():
     global PASS, FAIL

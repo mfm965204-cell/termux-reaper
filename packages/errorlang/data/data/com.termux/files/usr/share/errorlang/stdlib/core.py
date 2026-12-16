@@ -309,6 +309,18 @@ def _range(*args):
 
 
 # --------------------------------------------------------------------- misc
+def _padho():
+    """Read one integer from the keyboard — the same name the native runtime uses."""
+    try:
+        line = input("")
+    except EOFError:
+        return 0
+    try:
+        return _num(line)
+    except NativeError:
+        return 0
+
+
 def _input(prompt=""):
     try:
         return input(to_text(prompt))
@@ -373,11 +385,31 @@ BUILTINS = {
     "get": _get,
     "range": _range,
     "input": _input,
+    "padho": _padho,
+    "read_int": _padho,
     "error": _error,
     "exit": _exit,
+}
+
+
+ROMAN = {
+    "lambai": "len", "daalo": "push", "nikaalo": "pop",
+    "kunjiyan": "keys", "qeemtein": "values", "maujood_hai": "has",
+    "tarteeb": "sort", "ulta_kar": "reverse", "jama": "sum",
+    "chhota": "min", "bada": "max", "mutlaq": "abs",
+    "gol_karo": "round", "farsh": "floor", "chhat": "ceil",
+    "jazar": "sqrt", "taaqat": "pow", "ittefaqi": "random",
+    "adad_mein": "num", "lafz_mein": "str",
+    "bade_harf": "upper", "chhote_harf": "lower",
+    "kaato": "trim", "todo_lafz": "split", "jodo": "join",
+    "badlo": "replace", "hissa": "substr",
+    "rupaye": "money", "padho_line": "input",
 }
 
 
 def install(vm):
     for name, fn in BUILTINS.items():
         vm.define(name, NativeFn(name, fn, "core"))
+    for roman, english in ROMAN.items():
+        if english in BUILTINS:
+            vm.define(roman, NativeFn(roman, BUILTINS[english], "core"))

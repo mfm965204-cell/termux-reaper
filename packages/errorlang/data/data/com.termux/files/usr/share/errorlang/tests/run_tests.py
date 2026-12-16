@@ -192,6 +192,40 @@ ok("try does not leak", 'try { raise "x" } catch e { }\ntry { print "ok" } catch
 ok("error after catch", 'try { raise "x" } catch e { }\nprint 2 + 2', "4")
 ok("break out of try", 'loop i from 0 to 5 { try { if i == 1 { break } } catch e { } }\nprint "done"', "done")
 
+# ------------------------------------------------------- v3.0 new syntax
+ok("interpolation", 'let naam = "Ali"\nlet umr = 21\nprint "Salaam, {naam}! Aap {umr} saal ke."', "Salaam, Ali! Aap 21 saal ke.")
+ok("interpolation escapes", 'print "brace: {{x}}"', "brace: {x}")
+ok("power", "print 2 ** 10, 3 ** 3", "1024 27")
+ok("range", "print 1..5, len(1..10)", "[1, 2, 3, 4, 5] 10")
+ok("range in for", "let t = 0\nhar i mein 1..4 { t = t + i }\nprint t", "10")
+ok("dohrao", 'dohrao 3 dafa { print "x" }', "x\nx\nx")
+ok("slices", "let xs = [10,20,30,40]\nprint xs[1:3], xs[2:], xs[0:2]", "[20, 30] [30, 40] [10, 20]")
+ok("destructuring", "maan_lo [a, b] = [7, 8]\nprint a, b", "7 8")
+ok("chained compare", 'agar 1 < 5 < 10 { print "yes" }', "yes")
+ok("chained compare false", 'agar 1 < 15 < 10 { print "yes" } else { print "no" }', "no")
+
+# --------------------------------------------------------- Roman keywords
+ok("roman declare and print", 'rakho x = 5\ndikhao x', "5")
+ok("roman function", 'amal dohra(n) { wapas_do n * 2 }\nlikho dohra(21)', "42")
+ok("roman while", "rakho i = 0\njabtak i < 2 { likho i  i += 1 }", "0\n1")
+ok("roman loop control", "ginti i se 0 tak 5 { agar i == 2 { todo }\n likho i }", "0\n1")
+ok("roman not", "likho ulta jhoot, sach", "yes yes")
+ok("roman builtins", "likho lambai([1,2,3]), jama([1,2]), lafz_mein(9)", "3 3 9")
+ok("roman list ops", "rakho xs = []\ndaalo(xs, 1)\ndaalo(xs, 2)\nlikho nikaalo(xs), tarteeb([3,1])", "2 [1, 3]")
+ok("roman modules", "likho waqt.aaj() == waqt.today()", "yes")
+
+# --------------------------------------------------------- v3.0 libraries
+ok("text module", 'likho text.title_case("salam duniya"), text.count("aab", "a")', "Salam Duniya 2")
+ok("fehrist module", "likho fehrist.unique([1,1,2]), fehrist.chunk([1,2,3], 2)", "[1, 2] [[1, 2], [3]]")
+ok("naqsha module", 'likho naqsha.get_path({"a": {"b": 7}}, "a.b")', "7")
+ok("regex module", 'likho regex.match("[0-9]+", "ab12cd"), regex.test("^a", "abc")', "12 yes")
+ok("hash module", 'likho len(hash.sha256("abc"))', "64")
+ok("unicode module", 'likho unicode.char_count("سلام"), unicode.urdu_digits(42)', "4 ۴۲")
+ok("stats module", "likho stats.mean([1,2,3]), stats.median([3,1,2])", "2 2")
+ok("decimal module", 'likho decimal.to_str(decimal.round(decimal.mul("1345.50", "1.18"), 2))', "1587.69")
+ok("csv module", 'likho csv.stringify([["a","b"],["1","2"]])', "a,b\n1,2")
+ok("sqlite module", 'sqlite.open(":memory:")\nsqlite.execute("CREATE TABLE t (n INTEGER)")\nsqlite.execute("INSERT INTO t VALUES (?)", [5])\nlikho sqlite.query("SELECT n FROM t")', '[{"n": 5}]')
+
 # ------------------------------------------------------------------ errors
 fails("undefined", "print z", "E301")
 fails("undefined in fn", "def f() { return y }\nprint f()", "E301")

@@ -14,6 +14,7 @@
 """
 
 import os
+import platform
 import subprocess
 import sys
 
@@ -28,7 +29,21 @@ from parser import Parser                             # noqa: E402
 from stdlib import os_mod                             # noqa: E402
 from vm import VM                                     # noqa: E402
 
-VERSION = "Errorlang v2.3.1"
+VERSION = "Errorlang v3.0.0"
+
+NATIVE_ARCHES = ("x86_64", "amd64")
+
+
+def host_arch():
+    forced = os.environ.get("_ERRORLANG_FORCE_ARCH")
+    if forced:
+        return forced
+    return platform.machine().lower()
+
+
+def native_available():
+    """The native backend emits x86-64 machine code, so it only runs there."""
+    return host_arch() in NATIVE_ARCHES
 
 HELP = """\
 Errorlang — bytecode, a real standard library, and one readable error box.
@@ -264,6 +279,23 @@ def native_command(command, args):
     """build / run / --emit-asm: the native x86-64 backend."""
     import native
 
+    if not native_available() and "--force" not in args:
+        if command == "run" and args and args[0] != "-e" and os.path.exists(args[0]):
+            sys.stderr.write(
+                "note: this device is %s; the native compiler emits x86-64 code,\n"
+                "      so this file runs on the interpreter instead.\n"
+                "      (the arm64 backend is not written yet)\n" % host_arch())
+            return run_file(args[0], args[1:], engine="vm")
+        sys.stderr.write(
+            "errorlang: this device is %s, and the native compiler only produces\n"
+            "           x86-64 machine code. A binary built here would not run.\n"
+            "\n"
+            "  run the program instead:      errorlang --vm %s\n"
+            "  or cross-compile on purpose:  errorlang build %s --force\n"
+            % (host_arch(), args[0] if args else "file.el",
+               args[0] if args else "file.el"))
+        return 1
+
     if not args:
         sys.stderr.write("errorlang: %s needs a .el file\n" % command)
         return 2
@@ -376,18 +408,29 @@ def main(argv):
     sandbox_root = None
     sandbox_on = True
     allow_shell = False
-    engine = "native"
+    engine = "fast"          # v3.0: the Python-codegen engine is the default
+    force = False
     target = None
 
     index = 0
     while index < len(args):
         item = args[index]
-        if item == "--version" or item == "-v":
+        if item in ("--version", "-version", "-v"):
             print(VERSION)
+            print("  machine: %s" % host_arch())
+            if native_available():
+                print("  native: yes — builds x86-64 machine code here")
+            else:
+                print("  native: no  — this build emits x86-64 only, so programs")
+                print("                run on the portable interpreter (--vm)")
             return 0
-        if item in ("--help", "-h", "help"):
+        if item in ("--help", "-help", "-h", "help"):
             print(HELP)
             return 0
+        if item == "--force":
+            force = True
+            index += 1
+            continue
         if item == "--no-sandbox":
             sandbox_on = False
             index += 1
@@ -396,12 +439,8 @@ def main(argv):
             allow_shell = True
             index += 1
             continue
-        if item == "--fast":
-            engine = "fast"
-            index += 1
-            continue
-        if item == "--vm":
-            engine = "vm"
+        if item in ("--fast", "--native", "--vm"):
+            engine = {"--fast": "fast", "--vm": "vm", "--native": "native"}[item]
             index += 1
             continue
         if item == "--python":

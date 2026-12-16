@@ -36,6 +36,7 @@ from ast_nodes import (
     Unary, Variable, While,
 )
 from errors import ErrorReport
+from lexer import Lexer
 from tokens import TT
 
 COMPARISON_WORDS = {
@@ -159,6 +160,17 @@ class Parser:
         if t is TT.SKIP:
             self.advance()
             return Skip(tok.line, tok.col)
+        if t is TT.DOHRAO:
+            tok = self.advance()
+            count = self.parse_expr()
+            word = self.peek()
+            if word.lexeme != "dafa":
+                self.fail("E104", "Expected 'dafa' after the count", word,
+                          "write: dohrao 3 dafa { ... }")
+            self.advance()
+            body = self.parse_block()
+            return Loop("#dafa", Literal(0, tok.line, tok.col), count, body,
+                        tok.line, tok.col)
         if t is TT.TRY:
             return self.parse_try()
         if t is TT.RAISE:
@@ -175,6 +187,28 @@ class Parser:
 
     def parse_let(self):
         tok = self.advance()
+        if self.check(TT.LBRACKET):              # maan_lo [a, b] = xs
+            self.advance()
+            names = []
+            while True:
+                names.append(self.consume(TT.IDENT, "E106",
+                                          "Expected a name in the pattern"))
+                if not self.match(TT.COMMA):
+                    break
+            self.consume(TT.RBRACKET, "E109", "Expected ']' after the names")
+            self.consume(TT.EQ, "E102", "Destructuring needs a value: [a, b] = ...")
+            value = self.parse_expr()
+            temp = "#destructure_%d" % len(names)
+            stmts = [Let(temp, value, tok.line, tok.col)]
+            for position, name in enumerate(names):
+                stmts.append(Let(name.lexeme,
+                                 Index(Variable(temp, tok.line, tok.col),
+                                       Literal(position, tok.line, tok.col),
+                                       tok.line, tok.col),
+                                 tok.line, tok.col))
+            block = Block(stmts, tok.line, tok.col)
+            block.scoped = False          # a, b belong to the enclosing scope
+            return block
         name = self.consume(TT.IDENT, "E106",
                             "'%s' needs a name after it, like: let total = 0"
                             % tok.lexeme)
@@ -442,7 +476,14 @@ class Parser:
         self.fail("E104", "Expected 'zarb do' or 'taqseem karo'", tok)
 
     def parse_expr(self):
-        return self.parse_or()
+        left = self.parse_or()
+        if self.check(TT.DOTDOT):                 # 1..10  ->  range(1, 11)
+            tok = self.advance()
+            right = self.parse_or()
+            return Call(Variable("range", tok.line, tok.col),
+                        [left, Binary(right, "+", Literal(1, tok.line, tok.col),
+                                      tok.line, tok.col)], tok.line, tok.col)
+        return left
 
     def parse_or(self):
         left = self.parse_and()
@@ -468,6 +509,32 @@ class Parser:
 
     def parse_comparison(self):
         left = self.parse_term()
+        chain = []
+        while True:
+            if self.check(TT.LT, TT.GT, TT.LE, TT.GE, TT.EQEQ, TT.NEQ) and not chain:
+                tok = self.advance()
+                op = {TT.LT: "<", TT.GT: ">", TT.LE: "<=", TT.GE: ">=",
+                      TT.EQEQ: "==", TT.NEQ: "!="}[tok.type]
+                right = self.parse_term()
+                chain.append(Binary(left, op, right, tok.line, tok.col))
+                left = right
+                if self.check(TT.LT, TT.GT, TT.LE, TT.GE, TT.EQEQ, TT.NEQ):
+                    continue
+                return chain[0]
+            if chain and self.check(TT.LT, TT.GT, TT.LE, TT.GE, TT.EQEQ, TT.NEQ):
+                tok = self.advance()
+                op = {TT.LT: "<", TT.GT: ">", TT.LE: "<=", TT.GE: ">=",
+                      TT.EQEQ: "==", TT.NEQ: "!="}[tok.type]
+                right = self.parse_term()
+                chain.append(Binary(left, op, right, tok.line, tok.col))
+                left = right
+                continue
+            if chain:
+                node = chain[0]
+                for piece in chain[1:]:
+                    node = Binary(node, "and", piece, piece.line, piece.col)
+                return node
+            break
         while True:
             if self.check(TT.LT, TT.GT, TT.LE, TT.GE):
                 tok = self.advance()
@@ -494,8 +561,13 @@ class Parser:
 
     def parse_factor(self):
         left = self.parse_unary()
-        while self.check(TT.STAR, TT.SLASH, TT.PERCENT):
+        while self.check(TT.STAR, TT.SLASH, TT.PERCENT, TT.STARSTAR):
             tok = self.advance()
+            if tok.type is TT.STARSTAR:           # a ** b  ->  math.pow(a, b)
+                left = Call(Member(Variable("math", tok.line, tok.col), "pow",
+                                   tok.line, tok.col),
+                            [left, self.parse_unary()], tok.line, tok.col)
+                continue
             op = {TT.STAR: "*", TT.SLASH: "/", TT.PERCENT: "%"}[tok.type]
             left = Binary(left, op, self.parse_unary(), tok.line, tok.col)
         return left
@@ -521,9 +593,22 @@ class Parser:
                 expr = Call(expr, args, tok.line, tok.col)
             elif self.check(TT.LBRACKET):
                 tok = self.advance()
-                index = self.parse_expr()
+                start = self.parse_expr()
+                if self.check(TT.COLON):          # xs[a:b] -> slice(xs, a, b)
+                    self.advance()
+                    end = None
+                    if not self.check(TT.RBRACKET):
+                        end = self.parse_expr()
+                    self.consume(TT.RBRACKET, "E109",
+                                 "Expected ']' to close this slice")
+                    args = [expr, start] if end is not None else [expr, start, Literal(None, tok.line, tok.col)]
+                    if end is not None:
+                        args = [expr, start, end]
+                    expr = Call(Variable("slice", tok.line, tok.col), args,
+                                tok.line, tok.col)
+                    continue
                 self.consume(TT.RBRACKET, "E109", "Expected ']' to close this index")
-                expr = Index(expr, index, tok.line, tok.col)
+                expr = Index(expr, start, tok.line, tok.col)
             elif self.check(TT.DOT):
                 tok = self.advance()
                 name = self.consume(TT.IDENT, "E106", "Expected a field name after '.'")
@@ -535,8 +620,13 @@ class Parser:
         tok = self.peek()
         t = tok.type
 
-        if t is TT.NUMBER or t is TT.STRING:
+        if t is TT.NUMBER:
             self.advance()
+            return Literal(tok.literal, tok.line, tok.col)
+        if t is TT.STRING:
+            self.advance()
+            if "{" in tok.literal:
+                return self.interpolate(tok)
             return Literal(tok.literal, tok.line, tok.col)
         if t is TT.YES:
             self.advance()
@@ -569,6 +659,50 @@ class Parser:
             hint = "the file ends in the middle of an expression"
         self.fail("E104", "I did not expect '%s' here." % (tok.lexeme or tok.type.name),
                   tok, hint)
+
+    def interpolate(self, tok):
+        """'Salaam, {naam}!' -> 'Salaam, ' + str(naam) + '!'"""
+        text = tok.literal
+        pieces = []
+        buffer = ""
+        index = 0
+        while index < len(text):
+            ch = text[index]
+            nxt = text[index + 1] if index + 1 < len(text) else ""
+            if ch in "{}" and nxt == ch:          # {{ and }} are literal braces
+                buffer += ch
+                index += 2
+                continue
+            if ch == "{" and "}" in text[index:]:
+                end = text.index("}", index)
+                inner = text[index + 1:end].strip()
+                if buffer:
+                    pieces.append(Literal(buffer, tok.line, tok.col))
+                    buffer = ""
+                if inner:
+                    tokens = Lexer(inner, self.filename).tokenize()
+                    pieces.append(Parser(tokens, self.filename).parse_expr())
+                index = end + 1
+                continue
+            if ch == "}" and index + 1 < len(text) and text[index + 1] == "}":
+                buffer += "}"
+                index += 2
+                continue
+            buffer += ch
+            index += 1
+        if buffer:
+            pieces.append(Literal(buffer, tok.line, tok.col))
+        if not pieces:
+            return Literal("", tok.line, tok.col)
+        node = None
+        for piece in pieces:
+            if isinstance(piece, Literal):
+                part = piece
+            else:
+                part = Call(Variable("str", tok.line, tok.col), [piece],
+                            tok.line, tok.col)
+            node = part if node is None else Binary(node, "+", part, tok.line, tok.col)
+        return node
 
     def parse_list(self):
         tok = self.advance()

@@ -287,7 +287,11 @@ class Compiler:
             self.emit(Op.RAISE, line, col)
 
         elif t is Block:
-            self.compile_block(stmt)
+            if getattr(stmt, "scoped", True):
+                self.compile_block(stmt)
+            else:                       # destructuring: names stay visible
+                for inner in stmt.stmts:
+                    self.compile_stmt(inner)
 
         elif t is Assign:
             self.compile_assign(stmt)

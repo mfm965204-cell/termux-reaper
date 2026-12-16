@@ -208,3 +208,4 @@ class Block:
     stmts: List[Any]
     line: int
     col: int
+    scoped: bool = True      # False: names stay in the enclosing scope

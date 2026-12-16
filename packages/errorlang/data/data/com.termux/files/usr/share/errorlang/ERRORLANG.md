@@ -86,6 +86,99 @@ produces. §19 is the bootstrap plan that removes it.
 | errors | box at run time | box at **compile time**, compact box at run time |
 | speed (fib 30) | 12.4 s (VM) / 2.06 s (fast) | **0.006 s** |
 
+## I.0b What v3.0 changed
+
+**One engine, every machine.** `errorlang app.el` runs on the Python-codegen
+engine on any CPU — arm64 phone, x86-64 laptop, anything CPython runs on. There
+is no build step and nothing architecture-specific in your source. `--native`
+still exists for x86-64 if you want a 3 KB binary; it is no longer the default.
+
+**New syntax** (all desugared in the parser, so both engines run it):
+
+| you write | it becomes |
+|---|---|
+| `"Salaam, {naam}!"` | `"Salaam, " + str(naam) + "!"` |
+| `2 ** 10` | `math.pow(2, 10)` |
+| `1..5` | `range(1, 6)` — a list |
+| `har i mein 1..3 { }` | iterate that list |
+| `dohrao 3 dafa { }` | `loop #dafa from 0 to 3` |
+| `xs[1:3]`, `xs[2:]` | `slice(xs, 1, 3)` |
+| `maan_lo [a, b] = xs` | two lets reading `xs[0]`, `xs[1]` |
+| `agar 1 < x < 10 { }` | `(1 < x) and (x < 10)` |
+| `{{` and `}}` in a string | a literal brace |
+
+**The Roman dictionary grew.** New keyword spellings: `rakho` `banao` (let),
+`amal` (def), `wapas_do` `lauta_do` (return), `dikhao` `chhapo` (print),
+`nahi_to` (else), `jabtak` (while), `todo` (break), `aage_barho` (continue),
+`ulta` (not), `sach` / `jhoot` (true/false), `lao` (import), `bhejo` (export),
+`dohrao` (repeat n times).
+
+Roman builtin names: `lambai` `daalo` `nikaalo` `kunjiyan` `qeemtein`
+`maujood_hai` `tarteeb` `ulta_kar` `jama` `chhota` `bada` `mutlaq` `gol_karo`
+`farsh` `chhat` `jazar` `taaqat` `ittefaqi` `adad_mein` `lafz_mein` `bade_harf`
+`chhote_harf` `kaato` `todo_lafz` `jodo` `badlo` `hissa` `rupaye` `padho_line`.
+
+Roman module names: `waqt` (time), `fail` (file), `hisab` (math), `naqsha`
+(json), `web` (http), `nizaam` (os) — and Roman members inside them, e.g.
+`waqt.aaj()`, `waqt.ab()`, `fail.padho()`, `naqsha.kholo()`.
+
+**Library: 25 modules, 334 functions.** The 14 new ones:
+
+| module | contents |
+|---|---|
+| `text` | pad_start, pad_end, title_case, capitalize, count, find_all, lines, words, chars, is_alpha, is_digit, is_space, reverse, base64_encode/decode, hex_encode/decode, escape, unescape, format |
+| `fehrist` | flatten, unique, zip, chunk, group_by, shuffle, sample, find, find_index, any, all, reduce, take, drop, rotate, insert_at, remove_at, remove_value, index_of, count_value, sort_by |
+| `naqsha` | merge, pick, omit, invert, items, from_list, to_list, has_all, has_any, get_path, set_path, delete_path |
+| `regex` | match, test, find_all, replace, split, groups |
+| `csv` | parse, stringify, read, write, select |
+| `hash` | sha256, sha1, md5, hmac, uuid4, random_bytes |
+| `unicode` | char_count, codepoint, char, is_letter, is_digit, is_urdu, normalize, reverse, width, urdu_digits |
+| `stats` | mean, median, mode, variance, stddev |
+| `decimal` | create, add, sub, mul, div, compare, round, to_str, format — exact money, no float error |
+| `sqlite` | open, close, execute, query, tables, table_exists |
+| `archive` | zip_create, zip_extract, zip_list |
+| `log` | debug, info, warn, error, set_level, to_file |
+| `cli` | args, flags, prompt, confirm, choose, table, color |
+| `bench` | now, time, time_many |
+
+**Still queued** (asked for, not built yet): `match`, default/named/variadic
+arguments, comprehensions, records and enums, `const`, `finally`, typed catch,
+method sugar, spread, loop labels, expression-`if`, `--trace`, `errorlang test`,
+`errorlang fmt`, doc generator, the Python bridge, and the REPL upgrade. They are
+the next push, not forgotten.
+
+## I.1b Which machines run what
+
+Machine code is per-architecture, so "runs everywhere" needs one backend per CPU
+family. Today there is one:
+
+| machine | native `errorlang build` | `errorlang app.el` | `errorlang --vm app.el` |
+|---|---|---|---|
+| x86-64 / amd64 (PC, most servers) | ✅ builds a binary | ✅ native | ✅ interpreter |
+| arm64 / aarch64 (every modern phone, Termux, Apple silicon) | ❌ refuses, with an explanation | ✅ interpreter, automatically | ✅ interpreter |
+| anything else (RISC-V, 32-bit ARM) | ❌ refuses | ✅ interpreter | ✅ interpreter |
+
+`errorlang --version` prints which case you are in. On arm64 the CLI prints one
+line before running, so it is never silent:
+
+```
+note: this device is aarch64 and the native compiler emits x86-64 code,
+      so this program runs on the interpreter.
+      (the native backend for arm64 is not written yet)
+```
+
+The interpreter is the portable path: the same source, the same language, every
+CPU, no compilation step. It is 300–2000× slower than a native binary, and it
+needs Python — that is the trade.
+
+**Why arm64 is not there yet, honestly:** an AArch64 backend is a second
+instruction encoder, a second calling convention and a second ELF machine type
+(`e_machine = 183` instead of `0x3E`). It can be written, but it cannot be
+verified in the environment this project was built in — no aarch64 emulator and
+no aarch64 disassembler were available — and shipping untested machine code is
+how you get another `Exec format error`. It is the next backend, and the tests
+for it must run on real hardware.
+
 ## I.2 Install and use
 
 ```bash
@@ -655,9 +748,9 @@ with the closures work in v2.3.
 
 | suite | cases | what it proves |
 |---|---|---|
-| `tests/run_native_tests.py` | **75** | the compiler: build a binary, run it, compare output |
-| `tests/run_tests.py` | 143 | the bootstrap interpreter (VM engine) |
-| `tests/run_tests.py --fast` | 143 | the bootstrap interpreter (codegen engine) |
+| `tests/run_native_tests.py` | **77** | the compiler: build a binary, run it, compare output |
+| `tests/run_tests.py` | **171** | the interpreter (VM engine) |
+| `tests/run_tests.py --fast` | **171** | the interpreter (codegen engine, the default) |
 
 The 62 native cases cover, per feature:
 

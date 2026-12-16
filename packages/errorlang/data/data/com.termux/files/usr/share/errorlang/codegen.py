@@ -224,7 +224,14 @@ class Gen:
             self.emit("raise _make_fault(%s)" % self.expr(node.value), line, col)
 
         elif t is Block:
-            self.body(node)
+            # a standalone block adds no indentation; destructuring also keeps
+            # its names in the enclosing scope
+            if getattr(node, "scoped", True):
+                self.begin_block()
+            for inner in node.stmts:
+                self.stmt(inner)
+            if getattr(node, "scoped", True):
+                self.end_block()
 
         elif t is Assign:
             self.assign(node)

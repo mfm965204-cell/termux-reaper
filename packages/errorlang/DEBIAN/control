@@ -1,7 +1,7 @@
 Package: errorlang
-Version: 2.3.1
+Version: 3.0.0
 Architecture: all
-Installed-Size: 580
+Installed-Size: 620
 Maintainer: Error
 Depends: python, ca-certificates
 Section: devel

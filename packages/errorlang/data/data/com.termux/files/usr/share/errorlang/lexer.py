@@ -15,6 +15,8 @@ SINGLE = {
 }
 
 DOUBLE = {
+    "..": TT.DOTDOT,
+    "**": TT.STARSTAR,
     "==": TT.EQEQ, "!=": TT.NEQ, "<=": TT.LE, ">=": TT.GE,
     "+=": TT.PLUS_EQ, "-=": TT.MINUS_EQ, "*=": TT.STAR_EQ, "/=": TT.SLASH_EQ,
 }

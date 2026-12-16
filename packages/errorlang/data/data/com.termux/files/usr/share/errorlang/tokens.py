@@ -38,6 +38,7 @@ class TT(Enum):
     NOT = auto()
     STOP = auto()
     SKIP = auto()
+    DOHRAO = auto()
     TRY = auto()
     CATCH = auto()
     RAISE = auto()
@@ -59,6 +60,8 @@ class TT(Enum):
     COMMA = auto()
     COLON = auto()
     DOT = auto()
+    DOTDOT = auto()
+    STARSTAR = auto()
 
     PLUS = auto()
     MINUS = auto()
@@ -106,6 +109,18 @@ KEYWORDS = {
     "kuch_nahi": TT.NOTHING,    # none / nothing
     "aur": TT.AND,              # and
     "ya": TT.OR,                # or
+    # --- more Roman spellings (every one is an alias, nothing is removed) ---
+    "rakho": TT.LET, "banao": TT.LET,
+    "amal": TT.FN,
+    "wapas_do": TT.GIVE, "lauta_do": TT.GIVE,
+    "dikhao": TT.SHOW, "chhapo": TT.SHOW,
+    "nahi_to": TT.ELSE,
+    "jabtak": TT.WHILE,
+    "todo": TT.STOP, "aage_barho": TT.SKIP,
+    "ulta": TT.NOT,
+    "sach": TT.YES, "jhoot": TT.NO,
+    "lao": TT.SHAMIL, "bhejo": TT.EXPORT,
+    "dohrao": TT.DOHRAO,
     "shamil": TT.SHAMIL, "import": TT.SHAMIL,
     "export": TT.EXPORT,
     # declarations
