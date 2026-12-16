@@ -34,6 +34,7 @@ data/data/com.termux/files/usr/share/errorlang/examples/hello.el                
 data/data/com.termux/files/usr/share/errorlang/examples/http.el                  errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/python_style.el          errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/try_catch.el             errorlang
+data/data/com.termux/files/usr/share/errorlang/examples/urdu/calculator.el       errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/urdu/fib.el              errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/urdu/hello.el            errorlang
 data/data/com.termux/files/usr/share/errorlang/examples/urdu/invoice.el          errorlang
